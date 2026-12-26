@@ -86,6 +86,17 @@ nav{position:fixed;left:0;right:0;bottom:0;background:rgba(5,10,14,.96);border-t
 nav .in{max-width:430px;margin:0 auto;display:flex}
 nav a{flex:1;text-align:center;color:#8aa0b4;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.09em;padding:13px 0 15px;text-transform:uppercase}
 nav a.on{color:#00e676}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:#0d1822;border:1px solid #23405a;color:#dcebf7;border-radius:99px;padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.on{background:linear-gradient(90deg,#00e676,#00c2ff);color:#001018;border-color:transparent}
+.q{padding:13px 0;border-bottom:1px solid #1a2a38}
+.q:last-child{border:0}
+.q b{font-size:14px}
+.q .chips{margin-top:9px}
+.q .chip{padding:8px 12px;font-size:12.5px}
+.bigbtn{display:block;width:100%;margin-top:16px;background:linear-gradient(90deg,#00e676,#00c2ff);color:#001018;border:0;border-radius:99px;padding:14px;font-size:14px;font-weight:900;cursor:pointer;font-family:inherit}
+.saved{color:#4dffab;font-size:12.5px;margin-top:10px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -131,6 +142,15 @@ nav a.on{color:#00e676}
     </div>
   </section>
 
+
+  <h2 class="sec">AI Coach — Morning Briefing</h2>
+  <p class="hint">Subah ka coach sirf aaj ke measured HRV, recovery, neend aur saans par — dhyaan ki salah ke saath.</p>
+  <section class="card">
+    <div class="insight" id="morning-head">Morning briefing load ho rahi hai…</div>
+    <p class="why" id="morning-why"></p>
+    <div id="morning-lines" style="margin-top:8px"></div>
+  </section>
+
   <h2 class="sec">Aaj Ke Measured Signal<span class="tagchip measured">Garmin Measured</span></h2>
   <p class="hint">Ye number seedha Garmin 165 sensor se hain. Jo nahi mila, wahan saaf “Data unavailable” likha hai — fake number kabhi nahi.</p>
   <div class="grid">
@@ -162,6 +182,30 @@ nav a.on{color:#00e676}
       <div class="row"><span>Naadi Score <span class="tagchip traditional">Traditional</span></span><b id="v-naadi">–</b></div>
       <div class="row"><span>Bimari risk signal</span><b id="v-risk">–</b></div>
     </div>
+  </section>
+
+
+  <h2 class="sec">Traditional Nadi — Ida / Pingala<span class="tagchip traditional">Traditional</span></h2>
+  <p class="hint">Parampara mein <b class="blue">Ida = Chandra = baayi (left) naak</b>, shaant aur thandi; <b class="orange">Pingala = Surya = daayi (right) naak</b>, garam aur sakriya. Upar wala Chandra/Surya Garmin pattern ka andaza hai — neeche tum khud naak check karke asli record karo. Ye tumhara manual record hai, Garmin data nahi.</p>
+  <section class="card">
+    <div class="lbl">Abhi kaun si naak zyada khuli hai?</div>
+    <div class="chips" id="nostril-chips">
+      <button type="button" class="chip" data-n="left">☾ Left · Ida</button>
+      <button type="button" class="chip" data-n="right">☀ Right · Pingala</button>
+      <button type="button" class="chip" data-n="both">Dono barabar</button>
+      <button type="button" class="chip" data-n="uncertain">Pata nahi</button>
+    </div>
+    <p class="saved" id="nostril-saved">Record phone mein save hoga, sirf tumhare liye.</p>
+    <div id="nostril-history" style="margin-top:6px"></div>
+  </section>
+
+  <h2 class="sec">Ayurveda Module<span class="tagchip traditional">Traditional</span></h2>
+  <p class="hint">Dosha questionnaire — tumhare jawab se Vata/Pitta/Kapha ki pravritti ka paramparik andaza. Ye medical diagnosis nahi hai, aur Garmin measured data se alag hai.</p>
+  <section class="card">
+    <div id="dosha-quiz"></div>
+    <button type="button" class="bigbtn" id="dosha-btn">Mera Dosha Dekho</button>
+    <p class="saved" id="dosha-result"></p>
+    <div id="dosha-plan"></div>
   </section>
 
   <h2 class="sec" id="journey">Aura Journey</h2>
@@ -290,6 +334,29 @@ async function load() {
     : d.illnessRisk === "Watch" ? '<span class="yellow">Dhyaan do</span>'
     : d.illnessRisk === "High" ? '<span class="red">Zyada · Aaram karo</span>' : "Data unavailable";
 
+
+  inferredDominant = d.dominant || null; renderNostril();
+  // Morning AI Coach — measured HRV/recovery/sleep/breathing se
+  if (has(d.hrvMs) && has(d.recovery) && has(d.sleepScore) && has(d.breathPerMin)) {
+    const med = d.dominant === "Chandra"
+      ? ["Dhyaan: 20 min gehri saans", "Chandra pravritti (traditional) + saans " + d.breathPerMin + "/min — man pehle se shaant hai, aaj dhyaan gehra jayega."]
+      : d.stress >= 50
+      ? ["Dhyaan: 10 min lambi saans chhodo", "Stress " + d.stress + " zyada hai — pehle 4 gin kar saans lo, 6 gin kar chhodo, phir 10 min shaant baitho."]
+      : ["Dhyaan: 15 min shaant baithna", "Saans " + d.breathPerMin + "/min sthir hai — aam dhyaan ka sahi din hai."];
+    $("morning-head").textContent = d.recovery >= 67 ? "Subah tagdi hai bhai — aaj aura badhega"
+      : d.recovery >= 34 ? "Subah sambhal ke — halka din, gehra dhyaan" : "Subah aaram maang rahi hai";
+    $("morning-why").textContent = "HRV " + d.hrvMs + " ms · Recovery " + d.recovery + "% · Sleep " +
+      d.sleepScore + "% · Saans " + d.breathPerMin + "/min · Resting HR " + d.restingHr + " bpm — sab Garmin measured.";
+    const ml = [med,
+      d.recovery < 67 ? ["Shareer: zor kam", "Recovery " + d.recovery + "% — bhaari exercise taal do, halki chaal sahi rahegi."]
+                       : ["Shareer: taiyaar", "Recovery hara hai — aaj kaam aur sadhna dono chalenge."],
+      ["Neend ki lay", "Aaj dopahar baad caffeine band, raat samay par sona — kal HRV upar rakhna hai."]];
+    $("morning-lines").innerHTML = ml.map((l,i) =>
+      '<div class="line"><div class="n">' + (i+1) + '</div><div><b>' + l[0] + '</b><p>' + l[1] + '</p></div></div>').join("");
+  } else {
+    $("morning-head").textContent = "Morning briefing ke liye data unavailable hai.";
+  }
+
   // Journey — sirf asli history
   let hist = Array.isArray(d.history) && d.history.length ? d.history
     : [{ date: d.date, auraScore: d.auraScore }];
@@ -322,6 +389,91 @@ async function load() {
     : an.flags.length ? an.flags.join(" · ")
     : "Koi anomaly nahi — aaj ke signal 7-din baseline ke andar hain.";
 }
+
+// ---- Traditional Nadi manual nostril record (self-recorded, local only) ----
+const NOSTRIL_LABEL = {left:"☾ Left · Ida (Chandra)", right:"☀ Right · Pingala (Surya)",
+  both:"Dono barabar · Santulan", uncertain:"Pata nahi"};
+let inferredDominant = null;
+function nostrilHistory() {
+  try { return JSON.parse(localStorage.getItem("nadi-ved-nostril") || "[]"); } catch(e){ return []; }
+}
+function renderNostril() {
+  const hist = nostrilHistory();
+  const today = new Date().toLocaleDateString("en-CA", {timeZone:"Asia/Kolkata"});
+  const todays = hist.filter(h => h.date === today);
+  document.querySelectorAll("#nostril-chips .chip").forEach(c =>
+    c.classList.toggle("on", todays.length && todays[todays.length-1].side === c.dataset.n));
+  if (todays.length) {
+    const last = todays[todays.length-1];
+    let agree = "";
+    if (inferredDominant && last.side !== "uncertain" && last.side !== "both")
+      agree = (last.side === "left") === (inferredDominant === "Chandra")
+        ? " Garmin andaza aur tumhara record mil raha hai."
+        : " Garmin andaza (" + inferredDominant + ") aur tumhara record alag hai — tumhara record hi asli mana jayega.";
+    $("nostril-saved").textContent = "Aaj ka record: " + NOSTRIL_LABEL[last.side] +
+      " · " + last.time + " IST." + agree;
+  }
+  $("nostril-history").innerHTML = hist.slice(-7).reverse().map(h =>
+    '<div class="row"><span>' + h.date + ' · ' + h.time + '</span><b>' + NOSTRIL_LABEL[h.side] + '</b></div>').join("");
+}
+document.querySelectorAll("#nostril-chips .chip").forEach(c => c.addEventListener("click", () => {
+  const now = new Date();
+  const rec = { date: now.toLocaleDateString("en-CA", {timeZone:"Asia/Kolkata"}),
+    time: now.toLocaleTimeString("en-IN", {hour:"numeric", minute:"2-digit", hour12:true, timeZone:"Asia/Kolkata"}),
+    side: c.dataset.n };
+  const hist = nostrilHistory(); hist.push(rec);
+  try { localStorage.setItem("nadi-ved-nostril", JSON.stringify(hist.slice(-90))); } catch(e){}
+  renderNostril();
+}));
+
+// ---- Ayurveda dosha questionnaire (traditional, self-answered) ----
+const DOSHA_Q = [
+  ["Shareer kaisa hai?", ["Patla, halka", "Beech ka, garam", "Bhaari, majboot"]],
+  ["Bhookh kaisi rehti hai?", ["Kabhi tez kabhi kam", "Tez, samay par khana chahiye", "Halki, der se lagti hai"]],
+  ["Neend kaisi hai?", ["Halki, jaldi toot ti hai", "Beech ki, garmi mein kam", "Gehri, lambi"]],
+  ["Man ka bhaav?", ["Chanchal, chinta zyada", "Tez, gussa jaldi", "Shaant, dheere badalta hai"]],
+  ["Mausam kaun sa pareshan karta hai?", ["Thand aur hawa", "Garmi", "Thand aur nami"]],
+  ["Kaam ki gati?", ["Tez shuru, jaldi thak jata hu", "Lakshya par tik kar", "Dheere par lagatar"]]
+];
+const doshaAns = {};
+$("dosha-quiz").innerHTML = DOSHA_Q.map((q, qi) =>
+  '<div class="q"><b>' + (qi+1) + '. ' + q[0] + '</b><div class="chips">' +
+  q[1].map((o, oi) => '<button type="button" class="chip" data-q="' + qi + '" data-o="' + oi + '">' + o + '</button>').join("") +
+  '</div></div>').join("");
+document.querySelectorAll("#dosha-quiz .chip").forEach(c => c.addEventListener("click", () => {
+  doshaAns[c.dataset.q] = +c.dataset.o;
+  document.querySelectorAll('#dosha-quiz .chip[data-q="' + c.dataset.q + '"]')
+    .forEach(x => x.classList.toggle("on", x === c));
+}));
+const DOSHA_PLAN = [
+  ["Vata", "Garam, tel-yukt, samay par khana. Thandi hawa se bacho.",
+   "Roz ek hi samay uthna-sona, garam paani, halki tel maalish.",
+   "Raat 10 baje tak sona, sone se pehle phone band — neend gehri hogi."],
+  ["Pitta", "Thanda, halka, kam mirch-masala. Nariyal paani, chaas.",
+   "Dopahar ki tez dhoop kam, shaam ki halki chaal, thanda paani.",
+   "Thande kamre mein sona, der raat khana nahi."],
+  ["Kapha", "Halka, garam, kam meetha-tala. Adrak wali chai subah.",
+   "Subah jaldi uthna, roz paseena aane wali movement.",
+   "Zyada sona kam karo, din mein jhapki nahi."]
+];
+$("dosha-btn").addEventListener("click", () => {
+  const ans = Object.values(doshaAns);
+  if (ans.length < DOSHA_Q.length) {
+    $("dosha-result").textContent = "Saare " + DOSHA_Q.length + " sawal ke jawab do — abhi " + ans.length + " hue hain.";
+    return;
+  }
+  const score = [0,0,0]; ans.forEach(o => score[o]++);
+  const top = score.indexOf(Math.max(...score));
+  const plan = DOSHA_PLAN[top];
+  try { localStorage.setItem("nadi-ved-dosha", JSON.stringify({score, date:new Date().toISOString()})); } catch(e){}
+  $("dosha-result").textContent = "Tumhari pravritti: " + plan[0] + "-pradhan (Vata " + score[0] +
+    " · Pitta " + score[1] + " · Kapha " + score[2] + ") — questionnaire andaza hai, diagnosis nahi.";
+  $("dosha-plan").innerHTML =
+    [["Khana", plan[1]], ["Routine", plan[2]], ["Neend", plan[3]]].map((l, i) =>
+    '<div class="line"><div class="n">' + (i+1) + '</div><div><b>' + l[0] + '</b><p>' + l[1] + '</p></div></div>').join("");
+});
+
+renderNostril();
 load();
 </script>
 </body>
