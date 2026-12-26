@@ -1,59 +1,31 @@
-# NADI VED — Nadi Analysis Engine
+# NADI VED — Garmin 165
 
-**HRV + Breath + Physiological pattern analysis**
-**Nadi Ved Wellness Report — Personalized state analysis**
+**Focus: Spiritual progress + Aura extend.**
+Sirf **Garmin Forerunner 165** ka data — manual entry kuch nahi,
+sab HRV + saans + sensor data se auto.
 
-Focus: **Spiritual progress + Aura extend.** Manual entry kuch nahi —
-sab chuni hui watch — Garmin ya Apple Watch — ke sensor / HRV / breathing data se auto.
+Site: https://hareshb001-byte.github.io/GARMIN-AYURVEDA/
 
-## Kya hai isme
+## Page par kya hai (simple Whoop design)
 
-- **Watch Connect Karo** — do option: **Garmin** (Forerunner 165 · Garmin Connect) aur **Apple Watch** (iPhone · Apple Health). Ek samay par ek main watch; tap karne par uska connect tareeka dikhta hai aur choice yaad rehti hai
+- **Recovery / Sleep / Body Battery rings** — Whoop-style, kaala theme
+- **Aura Score** — recovery, neend, HRV, saans mila kar
+- **Naadi** — Chandra / Surya Nadi, Naadi Score, HRV, saans, RHR, stress
+- **Garmin Coach** — aaj kya karna hai, asli number ke hisaab se
+- **Bimari Warning** — HRV gira + saans tez + RHR bada = pehle alert
 
-- **Recovery / Strain / Sleep rings** (Whoop-style theme: kaala, hara, laal, neela)
-- **Aura Score** — roz aura badha ya gira
-- **Nadi Analysis Engine** — HRV + saans + body pattern mila kar state
-- **Naadi Score** — Ayurveda naadi ka digital andaz
-- **Chandra / Surya Nadi** — saans, HRV aur heart rate pattern se spiritual andaz
-- **Ayurveda Dosha Haal** — Vata / Pitta / Kapha
-- **Garmin Coach** — aaj ka faisla, kyun, 3 priority, din ka plan,
-  diet, vitamins/supplement ki sachi salah
-- **Nadi Ved Wellness Report** — personalized state, ek report mein
-- **Bimari Warning** — HRV gira + saans badli + RHR bada = 1–2 din pehle alert
-- **Spiritual Progress 7 din** — jaap tracker nahi hai
+Jaap tracker nahi hai.
 
-## Files
+## Data kaise aata hai
 
-| File | Kaam |
-|---|---|
-| `index.html` | Pura dashboard (single file, GitHub Pages ready) |
-| `assets/engine.js` | Nadi Analysis Engine logic |
-| `data/sample-garmin.json` | Sample demo data (asli data nahi) |
-| `.nojekyll` | GitHub Pages ke liye |
-
-## GitHub par lagana (jab bolo tab)
-
-1. GitHub par naya repo banao (naam sujhaya: `nadi-ved`)
-2. Is folder ki saari files repo mein dalo
-3. Settings → Pages → Branch `main`, folder `/(root)` → Save
-4. Link milega: `https://<username>.github.io/nadi-ved/`
-
-> Abhi publish nahi kiya gaya hai — ye sirf preview + taiyaar files hain.
-> Repo banana tumhare haath mein hai; Muse GitHub App naya repo nahi bana sakta.
-
-## Asli watch auto-sync (agla step)
-
-- **Garmin:** Garmin Connect ki secure permission se sync hoga — HRV, saans, stress, Body Battery, neend
-- **Apple Watch:** data iPhone ke Apple Health se aayega; website seedha watch se nahi jud sakti, isliye iPhone app / shortcut setup lagega. Apple mein Body Battery nahi hota — Recovery/Aura HRV + neend + heart rate se banega
-- Kisi bhi account ka password/token **kabhi repo ya chat mein nahi** dalna
-- Sync secure tareeke se hoga, phir roz ka data
-  `data/sample-garmin.json` ki jagah asli values se update hoga
-- Baseline (7–14 din) banne par Chandra/Surya, Dosha aur
-  bimari warning aur sahi honge
+- `.github/workflows/garmin-sync.yml` roz subah 7 + shaam 7 baje IST chalta hai
+- `scripts/sync_garmin.py` official Garmin Personal API se data la kar
+  `data/garmin.json` likhta hai; page wahi padhti hai
+- API key sirf GitHub secret `GARMIN_PERSONAL_API_KEY` mein hai —
+  password/key kabhi repo ya chat mein nahi dalna
 
 ## Sachi baat
 
 Ye spiritual / wellness andaza hai, **medical diagnosis nahi**.
-Garmin Forerunner 165 mein skin temperature nahi hai, isliye bimari
-signal HRV + saans + resting heart rate + neend se pakda jayega.
-Supplement hamesha khoon test aur doctor ke baad.
+Garmin 165 mein skin temperature nahi hai. Supplement hamesha
+khoon test aur doctor ke baad.

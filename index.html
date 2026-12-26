@@ -3,419 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NADI VED — Nadi Analysis Engine</title>
-<meta name="description" content="HRV + Breath + Physiological pattern analysis se personalized Nadi Ved Wellness Report.">
+<title>NADI VED — Garmin 165</title>
+<meta name="description" content="Garmin HRV + saans se Aura, Naadi aur Chandra-Surya — spiritual progress ke liye.">
 <meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#000;color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:430px;margin:0 auto;padding:20px 18px 36px;background:#000}
+body{background:#000;color:#fff;font-family:-apple-system,system-ui,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:430px;margin:0 auto;padding:18px 16px 96px}
 .top{display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:800;letter-spacing:.28em;font-size:15px}
-.sync{font-size:11px;color:#8a8a8a;display:flex;align-items:center;gap:6px}
-.sync i{width:7px;height:7px;border-radius:50%;background:#00e676;display:inline-block;box-shadow:0 0 8px #00e676}
-.date{color:#8a8a8a;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:22px}
-h1{font-size:26px;font-weight:800;line-height:1.15;margin-top:6px}
-.sub{color:#8a8a8a;font-size:13px;line-height:1.5;margin-top:6px}
-
-/* Watch connect — Apple / Garmin */
-.connect-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.watch-card{position:relative;text-align:left;background:#111;border:1px solid #262626;border-radius:20px;padding:16px 14px 14px;color:#fff;font:inherit;cursor:pointer;min-height:218px;display:flex;flex-direction:column}
-.watch-card:active{transform:scale(.985)}
-.watch-card.selected{border-color:#00e676;box-shadow:0 0 0 1px #00e676 inset,0 0 22px rgba(0,230,118,.14)}
-.watch-card.apple.selected{border-color:#409cff;box-shadow:0 0 0 1px #409cff inset,0 0 22px rgba(64,156,255,.16)}
-.watch-check{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;display:none;place-items:center;background:#00e676;color:#000;font-size:14px;font-weight:900}
-.watch-card.apple .watch-check{background:#409cff;color:#fff}
-.watch-card.selected .watch-check{display:grid}
-.watch-icon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#1c1c1c;border:1px solid #2c2c2c;margin-bottom:12px}
-.watch-icon svg{width:27px;height:27px;fill:none;stroke:#00e676;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.watch-card.apple .watch-icon svg{stroke:#fff}
-.watch-name{display:block;font-size:19px;font-weight:800;line-height:1.15;padding-right:24px}
-.watch-model{display:block;color:#8a8a8a;font-size:12px;margin-top:4px;line-height:1.4}
-.watch-data{display:block;color:#c7c7c7;font-size:11.5px;line-height:1.55;margin-top:12px}
-.watch-status{display:flex;align-items:center;gap:6px;color:#8a8a8a;font-size:11px;font-weight:700;margin-top:12px}
-.watch-status i{width:7px;height:7px;border-radius:50%;background:#555;display:inline-block}
-.watch-card.selected .watch-status{color:#00e676}
-.watch-card.apple.selected .watch-status{color:#409cff}
-.watch-card.selected .watch-status i{background:currentColor;box-shadow:0 0 8px currentColor}
-.connect-btn{display:block;text-align:center;margin-top:auto;padding-top:14px}
-.connect-btn span{display:block;background:#00e676;color:#000;border-radius:99px;padding:11px 8px;font-size:12.5px;font-weight:900;line-height:1.2}
-.watch-card.apple .connect-btn span{background:#fff;color:#000}
-.connect-detail{margin-top:12px;background:#0d1117;border:1px solid #1f2a3a;border-radius:20px;padding:16px}
-.connect-detail h3{font-size:16px;font-weight:800;line-height:1.35}
-.connect-detail p{color:#a8a8a8;font-size:12.5px;line-height:1.6;margin-top:6px}
-.connect-steps{margin-top:8px}
-.connect-steps .step{padding:10px 0}
-.connect-safe{color:#777;font-size:11px;line-height:1.6;margin-top:10px;text-align:center}
-@media(max-width:360px){.watch-card{padding:14px 11px 12px;min-height:226px}.watch-name{font-size:17px}.connect-btn span{font-size:11.5px}}
-
-/* Whoop-style three rings */
-.rings{display:flex;justify-content:space-between;margin:26px 2px 6px}
+.brand{font-weight:800;letter-spacing:.3em;font-size:14px}
+.pill{display:flex;align-items:center;gap:6px;background:#111;border:1px solid #222;border-radius:99px;padding:6px 11px;font-size:11px;color:#bdbdbd;font-weight:600}
+.pill i{width:7px;height:7px;border-radius:50%;background:#00e676;box-shadow:0 0 8px #00e676}
+.date{color:#8a8a8a;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:24px;font-weight:700}
+h1{font-size:25px;font-weight:800;line-height:1.2;margin-top:6px}
+.sync{color:#8a8a8a;font-size:12px;margin-top:6px}
+/* Whoop rings */
+.rings{display:flex;justify-content:space-between;margin:26px 0 4px}
 .ringbox{text-align:center;width:31%}
-.ring{width:104px;height:104px;margin:0 auto;border-radius:50%;display:grid;place-items:center;position:relative}
-.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#000}
-.ring b{position:relative;font-size:25px;font-weight:800}
-.ring small{position:relative;display:block;font-size:10px;color:#8a8a8a;margin-top:1px}
-.r-green{background:conic-gradient(#00e676 0 86%,#1c1c1c 86% 100%)}
-.r-red{background:conic-gradient(#ff3b30 0 59%,#1c1c1c 59% 100%)}
-.r-blue{background:conic-gradient(#0a84ff 0 92%,#1c1c1c 92% 100%)}
-.ringbox span{display:block;margin-top:10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c7c7c7;font-weight:700}
+.ring{width:102px;height:102px;margin:0 auto;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:800}
+.ring .val small{font-size:12px;color:#8a8a8a;font-weight:700}
+.ringbox span{display:block;margin-top:9px;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#d6d6d6;font-weight:700}
 .ringbox em{display:block;font-style:normal;font-size:11px;color:#8a8a8a;margin-top:3px}
-/* Aura hero */
-.hero{margin-top:24px;background:#111;border:1px solid #1f1f1f;border-radius:24px;padding:24px 18px;text-align:center}
-.hero .lbl{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8a8a8a;font-weight:700}
-.aura{width:190px;height:190px;margin:16px auto 8px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#00e676 0 55%,#0a84ff 55% 82%,#1c1c1c 82% 100%)}
-.aura:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#111}
-.aura b{position:relative;font-size:62px;font-weight:800;line-height:1}
-.aura small{position:relative;display:block;font-size:11px;letter-spacing:.2em;color:#8a8a8a;margin-top:5px}
-.up{display:inline-block;margin-top:8px;color:#00e676;font-weight:800;font-size:13px}
-.hero p{color:#c7c7c7;font-size:13.5px;line-height:1.55;margin-top:10px}
 /* Cards */
-.section{margin-top:26px}
-.section h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#fff}
-.section .hint{color:#8a8a8a;font-size:12px;margin-top:4px}
-.card{margin-top:12px;background:#111;border:1px solid #1f1f1f;border-radius:20px;padding:6px 16px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #1c1c1c;font-size:13.5px}
-.row:last-child{border:0}
+.card{background:#111;border:1px solid #1e1e1e;border-radius:18px;padding:18px 16px;margin-top:14px}
+.lbl{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a8a8a;font-weight:800}
+.aura-row{display:flex;align-items:center;gap:18px}
+.aura-ring{width:118px;height:118px;position:relative;flex:0 0 118px}
+.aura-ring svg{transform:rotate(-90deg)}
+.aura-ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.aura-ring b{font-size:40px;font-weight:800;line-height:1}
+.aura-ring small{display:block;font-size:9px;letter-spacing:.18em;color:#8a8a8a;margin-top:3px;font-weight:700}
+.aura-txt h2{font-size:19px;font-weight:800;line-height:1.3}
+.aura-txt p{color:#a8a8a8;font-size:13px;line-height:1.55;margin-top:6px}
+h2.sec{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:26px 0 0}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #1c1c1c;font-size:14px}
+.row:last-child{border:0;padding-bottom:2px}
 .row span{color:#a8a8a8}
-.row b{font-weight:700;text-align:right}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#00e676;margin-right:8px;box-shadow:0 0 7px rgba(0,230,118,.8)}
-.green{color:#00e676}.red{color:#ff453a}.blue{color:#409cff}.grey{color:#8a8a8a;font-weight:500;font-size:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.tile{background:#111;border:1px solid #1f1f1f;border-radius:20px;padding:16px}
-.tile small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a;font-weight:700}
-.tile b{display:block;font-size:27px;font-weight:800;margin:8px 0 3px}
-.tile p{color:#8a8a8a;font-size:12px;line-height:1.4}
-.bar{height:6px;border-radius:99px;background:#222;overflow:hidden;margin-top:12px}
-.bar i{display:block;height:100%;border-radius:99px}
-/* Dosha */
-.dosha{margin-top:12px;background:#111;border:1px solid #1f1f1f;border-radius:20px;padding:16px}
-.drow{display:flex;align-items:center;gap:12px;margin:10px 0;font-size:13px}
-.drow span{width:52px;color:#a8a8a8}
-.drow .bar{flex:1;margin:0}
-.drow b{width:42px;text-align:right}
-.trend{margin-top:12px;background:#111;border:1px solid #1f1f1f;border-radius:20px;padding:16px}
-.note{margin-top:24px;color:#666;font-size:11px;line-height:1.6;text-align:center}
-/* Garmin Coach — proper detailed */
-.coach{margin-top:12px;background:#111;border:1px solid #1f1f1f;border-radius:20px;padding:18px 16px}
-.coach .verdict{font-size:21px;font-weight:800;line-height:1.3}
-.coach .why{color:#a8a8a8;font-size:13px;line-height:1.6;margin-top:8px}
-.coach h3{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:20px 0 4px}
-.coach h3:first-of-type{margin-top:18px}
-.prio{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #1c1c1c}
-.prio:last-child{border:0}
-.prio .n{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#1c1c1c}
-.prio b{font-size:13.5px}
-.prio p{color:#8a8a88;font-size:12.5px;line-height:1.55;margin-top:2px}
-.plan{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #1c1c1c;font-size:13px}
-.plan:last-child{border:0}
-.plan time{flex:0 0 86px;color:#409cff;font-weight:700}
-.plan div b{display:block;font-size:13.5px}
-.plan div span{color:#8a8a8a;font-size:12.5px;line-height:1.5}
-.crow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #1c1c1c;font-size:13px}
-.crow:last-child{border:0}
-.crow span{color:#a8a8a8;flex:0 0 38%}
-.crow b{text-align:right;font-weight:600;line-height:1.5}
-.crow b small{display:block;color:#8a8a8a;font-weight:500;font-size:12px}
-.avoid{background:#1a0f0f;border:1px solid #3a1a1a;border-radius:14px;padding:12px 14px;color:#ffb3ab;font-size:12.5px;line-height:1.6;margin-top:14px}
-.okbox{background:#0a1a10;border:1px solid #14351f;border-radius:14px;padding:12px 14px;color:#b7f4cd;font-size:12.5px;line-height:1.6;margin-top:14px}
-/* Nadi Analysis Engine + Nadi Ved Report */
-.engine{margin-top:12px;background:#0d1117;border:1px solid #1f2a3a;border-radius:20px;padding:18px 16px}
-.engine .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;margin:14px 0}
-.engine .node{background:#111;border:1px solid #223;border-radius:14px;padding:12px 6px;text-align:center}
-.engine .node b{display:block;font-size:15px}
-.engine .node small{color:#8a8a8a;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-.engine .arrow{color:#409cff;font-weight:800}
-.engine .out{background:#0a1a10;border:1px solid #14351f;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.6;color:#b7f4cd}
-.step{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #1c1c1c}
-.step:last-child{border:0}
-.step .n{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:#12233a;color:#409cff}
-.step b{font-size:13.5px}.step p{color:#8a8a8a;font-size:12.5px;line-height:1.55;margin-top:2px}
-.report{margin-top:12px;background:linear-gradient(180deg,#101827,#0d0d0d);border:1px solid #24344d;border-radius:22px;padding:20px 16px}
-.report .kicker{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#409cff;font-weight:800}
-.report .state{font-size:24px;font-weight:800;line-height:1.3;margin-top:8px}
-.report .summary{color:#c7c7c7;font-size:13.5px;line-height:1.65;margin-top:8px}
-.report .meta{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:11px;color:#8a8a8a}
-.report .meta b{color:#fff}
-.conf{height:6px;background:#222;border-radius:99px;overflow:hidden;margin-top:8px}
-.conf i{display:block;height:100%;background:#00e676;border-radius:99px}
+.row b{font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px}
+.green{color:#00e676}.yellow{color:#ffd60a}.red{color:#ff453a}.blue{color:#409cff}.orange{color:#ff9f0a}
+.nadi-big{font-size:28px;font-weight:800;margin:10px 0 4px}
+.sub{color:#a8a8a8;font-size:13px;line-height:1.55}
+.bar{height:10px;border-radius:99px;display:flex;overflow:hidden;background:#2a1c05;margin-top:16px}
+.bar i{display:block;height:100%}
+.bar-lbl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-top:9px}
+.coach-line{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #1c1c1c}
+.coach-line:last-child{border:0;padding-bottom:2px}
+.coach-line .n{flex:0 0 25px;width:25px;height:25px;border-radius:50%;background:#1c1c1c;display:grid;place-items:center;font-size:12px;font-weight:800;color:#00e676}
+.coach-line b{font-size:14px}
+.coach-line p{color:#8a8a8a;font-size:12.5px;line-height:1.55;margin-top:2px}
+.note{color:#666;font-size:11px;line-height:1.6;text-align:center;margin-top:24px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,10,.96);border-top:1px solid #1e1e1e}
+nav .in{max-width:430px;margin:0 auto;display:flex}
+nav a{flex:1;text-align:center;color:#8a8a8a;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.08em;padding:13px 0 15px;text-transform:uppercase}
+nav a.on{color:#00e676}
 </style>
 </head>
-<body><main class="wrap">
-<div class="top"><div class="brand">NADI VED</div><div class="sync"><i></i><span id="sync-label">Garmin 165 · Demo</span></div></div>
-<div class="date">Aaj · Ravivaar</div>
-<h1>Spiritual progress,<br>aura extend ho raha hai</h1>
-<p class="sub"><b style="color:#fff">Nadi Analysis Engine</b> — HRV + Breath + Physiological pattern analysis. Manual kuch nahi, sab chuni hui watch ke sensor se auto.</p>
-
-
-<section class="section" aria-label="Watch connect karo"><h2>Watch Connect Karo</h2><p class="hint">Ek main watch chuno — usi ka data auto aayega, manual entry nahi.</p>
-<div class="connect-grid">
-  <button type="button" class="watch-card selected" id="watch-garmin" aria-pressed="true" onclick="selectWatch('garmin')">
-    <span class="watch-check" aria-hidden="true">✓</span>
-    <span class="watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6l1 4H8L9 2Z"/><rect x="6" y="6" width="12" height="12" rx="4"/><path d="M8 18h8l-1 4H9l-1-4Z"/><path d="M9.5 12h2l1-2 1.4 4 1-2h1.6"/></svg></span>
-    <span class="watch-name">Garmin</span>
-    <span class="watch-model">Forerunner 165 · Garmin Connect</span>
-    <span class="watch-data">HRV · Saans · Sleep<br>Stress · Body Battery</span>
-    <span class="watch-status"><i></i><span id="status-garmin">Demo mein chuna hua</span></span>
-    <span class="connect-btn"><span>Garmin Connect Karo</span></span>
-  </button>
-  <button type="button" class="watch-card apple" id="watch-apple" aria-pressed="false" onclick="selectWatch('apple')">
-    <span class="watch-check" aria-hidden="true">✓</span>
-    <span class="watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6l1 4H8L9 2Z"/><rect x="6" y="6" width="12" height="12" rx="4"/><path d="M8 18h8l-1 4H9l-1-4Z"/><path d="M18 9.5h1.5M18 12.5h1"/></svg></span>
-    <span class="watch-name">Apple Watch</span>
-    <span class="watch-model">iPhone · Apple Health se</span>
-    <span class="watch-data">HRV · Saans · Sleep<br>Heart Rate · Activity</span>
-    <span class="watch-status"><i></i><span id="status-apple">Connect ke liye chuno</span></span>
-    <span class="connect-btn"><span>Apple Watch Connect Karo</span></span>
-  </button>
-</div>
-<div class="connect-detail" id="connect-detail" aria-live="polite">
-  <h3 id="connect-title">Garmin — auto sync aise hoga</h3>
-  <p id="connect-intro">Tumhari Forerunner 165 is system ke liye sabse sahi hai, kyunki HRV, saans, stress aur Body Battery sab milta hai.</p>
-  <div class="connect-steps" id="connect-steps">
-    <div class="step"><div class="n">1</div><div><b>Garmin Connect Karo dabao</b><p>Secure connect page khulega.</p></div></div>
-    <div class="step"><div class="n">2</div><div><b>Garmin par permission do</b><p>Login sirf Garmin ki secure jagah par hoga, yahan password nahi manga jayega.</p></div></div>
-    <div class="step"><div class="n">3</div><div><b>Roz data auto aayega</b><p>Neend ke baad HRV, saans, stress aur Body Battery se Aura + Nadi Ved Report banegi.</p></div></div>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div class="brand">NADI VED</div>
+    <div class="pill"><i></i>Garmin 165 Connected</div>
   </div>
-  <p id="connect-note"><b style="color:#fff">Dhyaan do:</b> Abhi ye demo hai, asli Garmin abhi connect nahi hua. Number sample hain.</p>
-</div>
-<p class="connect-safe">Password chat ya GitHub repo mein kabhi nahi bhejna.<br>Ek samay par ek hi main watch rakhenge, taaki data double na ho.</p>
-</section>
 
-<div class="rings">
-  <div class="ringbox"><div class="ring r-green"><div><b>86<small>%</small></b></div></div><span>Recovery</span><em>Hara · Taiyaar</em></div>
-  <div class="ringbox"><div class="ring r-red"><div><b>12.4</b></div></div><span>Strain</span><em>Laal · Halka zor</em></div>
-  <div class="ringbox"><div class="ring r-blue"><div><b>92<small>%</small></b></div></div><span>Sleep</span><em>Neela · 7h 42m</em></div>
-</div>
+  <div class="date" id="date">Aaj</div>
+  <h1 id="headline">Data load ho raha hai…</h1>
+  <p class="sync" id="sync">Garmin se auto sync · manual kuch nahi</p>
 
-<section class="hero">
-  <div class="lbl">Aura Score</div>
-  <div class="aura"><div><b>82</b><small>AURA EXTEND</small></div></div>
-  <div class="up">↑ Kal se +6</div>
-  <p>Shareer shaant hai, man sthir hai. Aaj dhyaan aur gehri saans se aura aur bada hoga.</p>
-</section>
-
-<section class="section"><h2>Nadi Analysis Engine</h2><p class="hint">HRV + Breath + Physiological pattern — teen signal mila kar ek faisla.</p>
-<div class="engine">
-  <div class="flow">
-    <div class="node"><small>HRV</small><b id="eng-hrv">58 ms</b></div><div class="arrow">+</div>
-    <div class="node"><small>Breath</small><b id="eng-breath">14.2/min</b></div><div class="arrow">+</div>
-    <div class="node"><small>Body Pattern</small><b id="eng-body">RHR 52</b></div>
+  <!-- Whoop style 3 rings -->
+  <div class="rings">
+    <div class="ringbox">
+      <div class="ring"><svg width="102" height="102" viewBox="0 0 102 102"><circle cx="51" cy="51" r="44" fill="none" stroke="#1c1c1c" stroke-width="9"/><circle id="ring-recovery" cx="51" cy="51" r="44" fill="none" stroke="#00e676" stroke-width="9" stroke-linecap="round"/></svg><div class="val"><div><span id="v-recovery">–</span><small>%</small></div></div></div>
+      <span>Recovery</span><em id="e-recovery">Shareer taiyaar?</em>
+    </div>
+    <div class="ringbox">
+      <div class="ring"><svg width="102" height="102" viewBox="0 0 102 102"><circle cx="51" cy="51" r="44" fill="none" stroke="#1c1c1c" stroke-width="9"/><circle id="ring-sleep" cx="51" cy="51" r="44" fill="none" stroke="#0a84ff" stroke-width="9" stroke-linecap="round"/></svg><div class="val"><div><span id="v-sleep">–</span><small>%</small></div></div></div>
+      <span>Sleep</span><em>Neend score</em>
+    </div>
+    <div class="ringbox">
+      <div class="ring"><svg width="102" height="102" viewBox="0 0 102 102"><circle cx="51" cy="51" r="44" fill="none" stroke="#1c1c1c" stroke-width="9"/><circle id="ring-battery" cx="51" cy="51" r="44" fill="none" stroke="#ffd60a" stroke-width="9" stroke-linecap="round"/></svg><div class="val"><div><span id="v-battery">–</span></div></div></div>
+      <span>Body Battery</span><em>Din ki energy</em>
+    </div>
   </div>
-  <div class="step"><div class="n">1</div><div><b>Signal padho</b><p>Chuni hui watch se HRV, saans rate, resting heart rate, stress / activity, neend aur recovery signal auto aata hai.</p></div></div>
-  <div class="step"><div class="n">2</div><div><b>Apne baseline se tulna</b><p>Number akela nahi dekha jata — tumhare pichhle 7–14 din ke normal se upar/neeche kitna hai, ye dekha jata hai.</p></div></div>
-  <div class="step"><div class="n">3</div><div><b>Pattern milao</b><p>Saans dheere + HRV upar + dil sthir = Chandra. Saans tez + HRV gira + RHR bada = Surya / thakan / bimari signal.</p></div></div>
-  <div class="step"><div class="n">4</div><div><b>State banao</b><p>Aura, Naadi, Dosha, Recovery aur Risk — sab ek personalized state mein badal jata hai.</p></div></div>
-  <div class="out" style="margin-top:14px"><b>Engine output:</b> <span id="eng-output">Chandra Nadi 68% · Naadi 84 · Aura 82 · Risk Kam</span></div>
-</div></section>
 
-<section class="section"><h2>Naadi Score</h2><p class="hint">Ayurveda wali naadi — HRV + saans + resting heart rate se auto.</p>
-<div class="grid">
-  <div class="tile"><small>Naadi</small><b class="green">84</b><p>Sthir aur majboot</p><div class="bar"><i style="width:84%;background:#00e676"></i></div></div>
-  <div class="tile"><small>Shaanti / Dhyaan</small><b class="blue">88</b><p>Saans aur HRV sthir</p><div class="bar"><i style="width:88%;background:#0a84ff"></i></div></div>
-</div>
-<div class="card">
-  <div class="row"><span><i class="dot"></i>HRV</span><b>58 ms <span class="grey">· normal se upar</span></b></div>
-  <div class="row"><span><i class="dot"></i>Saans rate</span><b>14.2 /min <span class="grey">· shaant</span></b></div>
-  <div class="row"><span><i class="dot"></i>Resting heart rate</span><b>52 bpm <span class="grey">· sthir</span></b></div>
-  <div class="row"><span><i class="dot"></i>Stress</span><b>24 <span class="grey">· shaant zone</span></b></div>
-  <div class="row"><span><i class="dot"></i>Body Battery</span><b>91 <span class="grey">· full charge</span></b></div>
-</div></section>
+  <!-- Aura -->
+  <section class="card" id="aaj">
+    <div class="aura-row">
+      <div class="aura-ring">
+        <svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="51" fill="none" stroke="#1c1c1c" stroke-width="10"/><circle id="ring-aura" cx="59" cy="59" r="51" fill="none" stroke="#00e676" stroke-width="10" stroke-linecap="round"/></svg>
+        <div class="val"><div><b id="v-aura">–</b><small>AURA SCORE</small></div></div>
+      </div>
+      <div class="aura-txt">
+        <div class="lbl">Spiritual Progress</div>
+        <h2 id="aura-head" style="margin-top:6px">Aura load ho raha hai</h2>
+        <p id="aura-text">Recovery, neend, HRV aur saans mila kar aura banta hai.</p>
+      </div>
+    </div>
+  </section>
 
-<section class="section"><h2>Saans — Chandra / Surya Nadi</h2><p class="hint">Watch ki breathing + HRV + heart rate pattern se spiritual andaza.</p>
-<div class="dosha" style="text-align:center;padding:20px 16px">
-  <div style="font-size:11px;letter-spacing:.22em;color:#8a8a8a;font-weight:700">ABHI KI NADI</div>
-  <div style="font-size:30px;font-weight:800;margin:10px 0 4px;color:#409cff">☾ Chandra Nadi</div>
-  <p style="color:#c7c7c7;font-size:13px;line-height:1.55">Saans dheere, dil shaant — man dhyaan ke liye taiyaar hai.</p>
-  <div style="display:flex;justify-content:space-between;font-size:12px;margin:18px 0 8px"><b style="color:#409cff">☾ Chandra 68%</b><b style="color:#ff9f0a">Surya 32% ☀</b></div>
-  <div class="bar" style="height:10px;margin:0;display:flex;background:#3a2408"><i style="width:68%;background:#0a84ff;border-radius:99px 0 0 99px"></i><i style="width:32%;background:#ff9f0a;border-radius:0 99px 99px 0"></i></div>
-  <div class="row" style="margin-top:10px"><span>Saans rate</span><b>14.2 /min · dheere</b></div>
-  <div class="row"><span>HRV</span><b>58 ms · shaant</b></div>
-  <div class="row"><span>Heart rate</span><b>52 bpm · sthir</b></div>
-  <div class="row" style="border:0"><span>Surya badhe toh</span><b>Kaam / exercise ka samay</b></div>
-</div></section>
+  <!-- Nadi -->
+  <h2 class="sec" id="naadi">Naadi — Saans Se</h2>
+  <section class="card">
+    <div class="lbl">Abhi ki Nadi</div>
+    <div class="nadi-big" id="nadi-name">–</div>
+    <p class="sub" id="nadi-text">HRV + saans + dil ki gati se andaza.</p>
+    <div class="bar"><i id="bar-chandra" style="background:#0a84ff;width:50%"></i><i id="bar-surya" style="background:#ff9f0a;width:50%"></i></div>
+    <div class="bar-lbl"><span class="blue" id="lbl-chandra">☾ Chandra –%</span><span class="orange" id="lbl-surya">Surya –% ☀</span></div>
+    <div style="margin-top:8px">
+      <div class="row"><span><i class="dot" style="background:#00e676"></i>Naadi Score</span><b id="v-naadi">–</b></div>
+      <div class="row"><span><i class="dot" style="background:#00e676"></i>HRV</span><b id="v-hrv">–</b></div>
+      <div class="row"><span><i class="dot" style="background:#409cff"></i>Saans rate</span><b id="v-breath">–</b></div>
+      <div class="row"><span><i class="dot" style="background:#ff453a"></i>Resting heart rate</span><b id="v-rhr">–</b></div>
+      <div class="row"><span><i class="dot" style="background:#ffd60a"></i>Stress</span><b id="v-stress">–</b></div>
+    </div>
+  </section>
 
-<section class="section"><h2>Ayurveda — Dosha Haal</h2><p class="hint">Watch pattern se auto andaz, manual entry nahi.</p>
-<div class="dosha">
-  <div class="drow"><span>Vata</span><div class="bar"><i style="width:32%;background:#409cff"></i></div><b>32%</b></div>
-  <div class="drow"><span>Pitta</span><div class="bar"><i style="width:41%;background:#ff453a"></i></div><b>41%</b></div>
-  <div class="drow"><span>Kapha</span><div class="bar"><i style="width:27%;background:#00e676"></i></div><b>27%</b></div>
-  <div class="row" style="border:0;padding-bottom:2px"><span>Aaj ka bhaav</span><b>Pitta thoda garam</b></div>
-  <div class="row" style="border:0;padding-top:2px"><span>Auto salah</span><b>Thanda paani, halka khana</b></div>
-</div></section>
+  <!-- Coach -->
+  <h2 class="sec" id="coach">Garmin Coach — Aaj Kya Karna Hai</h2>
+  <section class="card" id="coach-card"></section>
 
-<section class="section"><h2>Garmin Coach</h2><p class="hint">Sirf number nahi — data mila kar aaj ka faisla, kyun, aur kya karna hai.</p>
-<div class="coach">
-  <div class="verdict">Aaj ka faisla: <span class="green">Dhyaan + halka din</span></div>
-  <p class="why"><b style="color:#fff">Kyun?</b> Recovery 86% aur Body Battery 91 — shareer taiyaar hai. Neend 7h 42m (92%) achhi hai, isliye neend par zor nahi, use <b style="color:#fff">banaye rakhna</b> hai. Dhyaan dene wali baat sirf ek hai: Pitta 41% thoda garam aur Strain 12.4 pehle se chadha hai — aaj zyada zor ya garam khana aura gira dega. Chandra Nadi 68% hai, matlab man shaant hai — ye dhyaan ka sahi samay hai.</p>
+  <!-- Risk -->
+  <h2 class="sec">Bimari Warning</h2>
+  <section class="card">
+    <div class="row" style="padding-top:2px"><span>Risk</span><b id="v-risk">–</b></div>
+    <p class="sub" style="margin-top:8px">HRV gire + saans tez ho + resting heart rate badhe, toh 1–2 din pehle warning milegi.</p>
+  </section>
 
-  <h3>Aaj ki 3 Priority</h3>
-  <div class="prio"><div class="n" style="color:#409cff">1</div><div><b>Dhyaan — Chandra Nadi ka fayda uthao</b><p>Saans 14.2/min dheere, HRV 58 ms, stress sirf 24. Subah ya shaam 15–20 min gehri saans / dhyaan. Yehi aaj aura sabse zyada badhayega.</p></div></div>
-  <div class="prio"><div class="n" style="color:#ff9f0a">2</div><div><b>Pitta thanda rakho</b><p>Thanda paani, halka sattvic khana, dopahar ki tez dhoop aur zyada mirch-masala kam. Pitta garam raha toh stress badhega, neend halki hogi.</p></div></div>
-  <div class="prio"><div class="n" style="color:#00e676">3</div><div><b>Neend ki lay mat todo</b><p>Kal ki neend achhi thi. Aaj caffeine dopahar baad band aur raat ko usi samay sona — kal Recovery hara rehne ka yehi raasta hai.</p></div></div>
-
-  <h3>Din Ka Plan</h3>
-  <div class="plan"><time>Subah</time><div><b>Dhoop + halki chaal</b><span>15–20 min subah ki dhoop (Vitamin D) aur halki walk. Bhaari exercise aaj nahi — Strain pehle se 12.4 hai.</span></div></div>
-  <div class="plan"><time>Dopahar</time><div><b>Halka khana, caffeine band</b><span>2 baje ke baad chai/coffee nahi, warna raat ki neend aur HRV girega.</span></div></div>
-  <div class="plan"><time>Shaam</time><div><b>Dhyaan / gehri saans</b><span>Chandra Nadi shaam ko aur gehri hoti hai. 15–20 min shaant baithna, phone door.</span></div></div>
-  <div class="plan"><time>Raat</time><div><b>Halka khana, jaldi sona</b><span>Sone se 2 ghante pehle khana khatam. Lakshya: 7.5 ghante neend, taaki kal Aura 82 se upar jaye.</span></div></div>
-
-  <h3>Diet — Aaj Kya Khaye</h3>
-  <div class="crow"><span>Plate</span><b>Dal, sabzi, dahi, chawal/roti<small>Halka, thanda, sattvic — Pitta ke hisaab se</small></b></div>
-  <div class="crow"><span>Protein</span><b>Dal, dahi, paneer, chana<small>Recovery ke liye, khane se pehle supplement nahi</small></b></div>
-  <div class="crow"><span>Thanda peya</span><b>Nariyal paani / chaas<small>Pitta thanda karega</small></b></div>
-  <div class="crow"><span>Paani</span><b>2.5–3 litre din bhar<small>Ek saath zyada nahi, ghunt-ghunt karke</small></b></div>
-  <div class="crow"><span>Caffeine</span><b>Dopahar 2 baje baad band<small>Neend aur HRV bachane ke liye</small></b></div>
-
-  <h3>Vitamins / Supplement — Sachi Salah</h3>
-  <div class="crow"><span>Vitamin D</span><b>Subah ki dhoop 15–20 min<small>Kami hai ya nahi, ye khoon test se pata chalega</small></b></div>
-  <div class="crow"><span>Vitamin B12</span><b>Test karwana sahi rahega<small>Thakan / kamzori lage toh pehle test, andaz se goli nahi</small></b></div>
-  <div class="crow"><span>Protein</span><b>Khane se pura karo<small>Khana kam pade tabhi powder socho</small></b></div>
-  <div class="crow"><span>Magnesium</span><b>Doctor se poochh kar hi<small>Neend ke liye log lete hain, par har kisi ke liye sahi nahi</small></b></div>
-  <p class="why" style="margin-top:10px">Garmin data kami pakka nahi bata sakta — woh sirf ishara deta hai. Supplement hamesha test aur doctor ke baad.</p>
-
-  <div class="avoid"><b>Aaj ye mat karo:</b> bhaari exercise, der raat khana, dopahar baad chai/coffee, zyada mirch-masala aur tez dhoop mein lamba kaam. Ye sab Pitta aur Strain badha kar kal ki Recovery laal kar sakta hai.</div>
-  <div class="okbox"><b>Kal subah coach kya dekhega:</b> HRV 58 se upar raha aur neend 7.5 ghante mili, toh Aura badhega. HRV gira + saans tez + resting heart rate bada, toh bimari warning pehle milegi.</div>
-</div>
-</section>
-
-<section class="section"><h2>Nadi Ved Wellness Report</h2><p class="hint">Personalized state analysis — aaj tumhari asal sthiti, ek report mein.</p>
-<div class="report">
-  <div class="kicker">Nadi Ved · Personalized State</div>
-  <div class="state" id="report-state">Chandra-dominant,<br><span class="green">aura extend ho raha hai</span></div>
-  <p class="summary" id="report-summary">Shareer recovery mein hai, saans dheere aur HRV baseline se upar hai — man dhyaan ke liye taiyaar hai. Ek hi dhyaan wali baat hai: Pitta halka garam hai, isliye aaj zor ki jagah shaanti, thanda khana aur neend ki lay.</p>
-  <div class="meta"><span>Data quality <b id="report-quality">92%</b></span><span>Baseline <b>14 din</b></span><span>Confidence <b id="report-confidence">High</b></span></div>
-  <div class="conf"><i id="report-conf-bar" style="width:92%"></i></div>
-  <div style="margin-top:16px">
-    <div class="row"><span>Shareer</span><b class="green">Recovery 86% · Taiyaar</b></div>
-    <div class="row"><span>Man / Shaanti</span><b class="blue">88 / 100 · Sthir</b></div>
-    <div class="row"><span>Saans / Nadi</span><b>☾ Chandra 68% · Surya 32%</b></div>
-    <div class="row"><span>Dosha</span><b>Pitta 41% · Halka garam</b></div>
-    <div class="row"><span>Neend</span><b>92% · 7h 42m</b></div>
-    <div class="row" style="border:0"><span>Bimari risk</span><b class="green">Kam · Safe</b></div>
-  </div>
-  <div class="okbox"><b>Aaj ka saar:</b> Dhyaan karo, Pitta thanda rakho, caffeine dopahar baad band. Kal HRV aur neend bane rahe toh Aura 82 se upar jayega.</div>
-  <p class="why" style="color:#8a8a8a;font-size:12px;line-height:1.6;margin-top:12px">Ye spiritual / wellness andaza hai, medical diagnosis nahi. Bimari ke lakshan ho toh doctor ko dikhao.</p>
-</div></section>
-
-<section class="section"><h2>Bimari Warning</h2><p class="hint">HRV gira + saans badli + RHR bada = 1–2 din pehle alert.</p>
-<div class="card">
-  <div class="row"><span>Risk</span><b class="green">Kam · Safe</b></div>
-  <div class="row"><span>Thakan signal</span><b>Nahi dikha</b></div>
-  <div class="row"><span>Caffeine asar</span><b>Neend par halka</b></div>
-</div></section>
-
-<section class="section"><h2>Spiritual Progress · 7 Din</h2><p class="hint">Jaap tracker nahi — sirf shareer aur man ki sthiti.</p>
-<div class="trend">
-<svg viewBox="0 0 360 90" width="100%" height="90">
-  <polyline points="10,68 65,60 120,64 175,48 230,42 285,30 345,18" fill="none" stroke="#00e676" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="345" cy="18" r="5" fill="#00e676"/>
-</svg>
-<div class="row"><span>Aura trend</span><b class="green">↑ Badh raha hai</b></div>
-<div class="row"><span>Brahma muhurta uthna</span><b>5 din streak</b></div>
-<div class="row"><span>Man ki sthirta</span><b>88 / 100</b></div>
-</div></section>
-
-<p class="note">Demo preview hai — number sample hain, asli watch data nahi.<br>Asli version mein Garmin Connect ya Apple Health sync lagega. Ye medical salah nahi hai.</p>
+  <p class="note">Sirf Garmin 165 ka data, roz subah-shaam auto sync.<br>Ye spiritual / wellness andaza hai, medical diagnosis nahi.</p>
 </main>
+
+<nav><div class="in">
+  <a href="#aaj" class="on">Aaj</a><a href="#naadi">Naadi</a><a href="#coach">Coach</a>
+</div></nav>
+
 <script>
-// Nadi Analysis Engine — sample data. Asli version mein ye object
-// Garmin Connect / Apple Health auto-sync se aayega; password/token kabhi is file mein nahi hoga.
-const GARMIN_SAMPLE = {
-  hrvMs: 58, breathPerMin: 14.2, restingHr: 52, stress: 24,
-  bodyBattery: 91, sleepScore: 92, recovery: 86, strain: 12.4,
-  naadiScore: 84, auraScore: 82, dataQuality: 92
-};
-function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-
-const WATCH_SOURCES = {
-  garmin: {
-    syncLabel: "Garmin 165 · Demo",
-    title: "Garmin — auto sync aise hoga",
-    intro: "Tumhari Forerunner 165 is system ke liye sabse sahi hai, kyunki HRV, saans, stress aur Body Battery sab milta hai.",
-    steps: [
-      ["Garmin Connect Karo dabao", "Secure connect page khulega."],
-      ["Garmin par permission do", "Login sirf Garmin ki secure jagah par hoga, yahan password nahi manga jayega."],
-      ["Roz data auto aayega", "Neend ke baad HRV, saans, stress aur Body Battery se Aura + Nadi Ved Report banegi."]
-    ],
-    note: "Abhi ye demo hai, asli Garmin abhi connect nahi hua. Number sample hain."
-  },
-  apple: {
-    syncLabel: "Apple Watch · Demo",
-    title: "Apple Watch — Apple Health se aise hoga",
-    intro: "Apple Watch ka data iPhone ke Apple Health mein aata hai. Wahi HRV, saans, neend aur heart rate Nadi Analysis Engine padhega.",
-    steps: [
-      ["Apple Watch Connect Karo dabao", "iPhone par Apple Health permission ka setup khulega."],
-      ["Health data ki permission do", "HRV, saans, sleep aur heart rate share karne ki anumati doge. Password yahan nahi manga jayega."],
-      ["Roz data auto aayega", "iPhone app / shortcut setup ke baad roz ka data Nadi Ved mein update hoga."]
-    ],
-    note: "Website seedha Apple Watch se nahi jud sakti, isliye asli Apple sync ke liye iPhone Health setup lagega. Apple mein Body Battery nahi hota — Recovery aur Aura hum HRV + neend + heart rate se banayenge. Abhi ye demo hai, asli Apple Watch connect nahi hui."
-  }
-};
-function selectWatch(source, save = true) {
-  const data = WATCH_SOURCES[source];
-  if (!data) return;
-  ["garmin", "apple"].forEach((key) => {
-    const card = document.getElementById("watch-" + key);
-    const status = document.getElementById("status-" + key);
-    const selected = key === source;
-    if (card) {
-      card.classList.toggle("selected", selected);
-      card.setAttribute("aria-pressed", selected ? "true" : "false");
-    }
-    if (status) status.textContent = selected ? "Demo mein chuna hua" : "Connect ke liye chuno";
-  });
-  const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-  set("sync-label", data.syncLabel);
-  set("connect-title", data.title);
-  set("connect-intro", data.intro);
-  const steps = document.getElementById("connect-steps");
-  if (steps) {
-    steps.innerHTML = data.steps.map((step, i) =>
-      '<div class="step"><div class="n">' + (i + 1) + '</div><div><b>' + step[0] + '</b><p>' + step[1] + '</p></div></div>'
-    ).join("");
-  }
-  const note = document.getElementById("connect-note");
-  if (note) note.innerHTML = '<b style="color:#fff">Dhyaan do:</b> ' + data.note;
-  if (save) {
-    try { localStorage.setItem("nadi-ved-watch", source); } catch (e) {}
-  }
+const $ = id => document.getElementById(id);
+function ring(id, pct, r) {
+  const c = 2 * Math.PI * r, el = $(id);
+  el.style.strokeDasharray = c;
+  el.style.strokeDashoffset = c * (1 - Math.max(0, Math.min(100, pct)) / 100);
 }
-
-function analyseNadi(d) {
-  // Chandra = saans dheere + HRV upar + dil sthir + stress kam
-  const chandra = Math.round(clamp(
-    50 + (15 - d.breathPerMin) * 7 + (d.hrvMs - 50) * 0.7
-       + (55 - d.restingHr) * 1.2 + (35 - d.stress) * 0.25, 5, 95));
-  return { chandra, surya: 100 - chandra,
-           dominant: chandra >= 55 ? "Chandra" : (chandra <= 45 ? "Surya" : "Santulan") };
+function fmtSync(s) {
+  if (!s) return "";
+  const d = new Date(s);
+  if (isNaN(d)) return s;
+  return d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
 }
-async function render() {
-  let d = GARMIN_SAMPLE, real = false;
+async function load() {
+  let d = null;
   try {
-    const res = await fetch("data/garmin.json", { cache: "no-store" });
-    if (res.ok) { const g = await res.json(); if (g && g.source) { d = { ...GARMIN_SAMPLE, ...g }; real = true; } }
+    const res = await fetch("data/garmin.json?t=" + Date.now(), { cache: "no-store" });
+    if (res.ok) d = await res.json();
   } catch (e) {}
-  const r = analyseNadi(d);
-  const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-  set("eng-hrv", d.hrvMs + " ms");
-  set("eng-breath", d.breathPerMin + "/min");
-  set("eng-body", "RHR " + d.restingHr);
-  set("eng-output", r.dominant + " Nadi " + r.chandra + "% · Naadi " + d.naadiScore +
-      " · Aura " + d.auraScore + " · Risk Kam");
-  set("report-quality", d.dataQuality + "%");
-  let savedWatch = "garmin";
-  try { savedWatch = localStorage.getItem("nadi-ved-watch") || "garmin"; } catch (e) {}
-  selectWatch(WATCH_SOURCES[savedWatch] ? savedWatch : "garmin", false);
-  const bar = document.getElementById("report-conf-bar");
-  if (bar) bar.style.width = d.dataQuality + "%";
-  if (real) {
-    set("sync-label", "Garmin 165 · Live sync " + (d.syncedAt || d.date || ""));
-    set("status-garmin", "Connect ho gaya · auto sync");
-    const note = document.getElementById("connect-note");
-    if (note) note.innerHTML = "<b style=\"color:#fff\">Live hai:</b> Asli Garmin data aa raha hai, roz subah-shaam auto sync.";
+  if (!d || !d.source) {
+    $("headline").textContent = "Garmin data abhi nahi aaya";
+    $("sync").textContent = "Watch Garmin app se sync karo, phir page refresh karo.";
+    return;
   }
+  const rec = d.recovery, sleep = d.sleepScore, batt = d.bodyBattery, aura = d.auraScore;
+  $("date").textContent = new Date(d.date + "T00:00:00").toLocaleDateString("en-IN",
+    { weekday: "long", day: "numeric", month: "long" });
+  $("sync").textContent = "Garmin 165 · Live sync " + fmtSync(d.syncedAt) + " · manual kuch nahi";
+
+  ring("ring-recovery", rec, 44); ring("ring-sleep", sleep, 44);
+  ring("ring-battery", batt, 44); ring("ring-aura", aura, 51);
+  $("v-recovery").textContent = rec; $("v-sleep").textContent = sleep;
+  $("v-battery").textContent = batt; $("v-aura").textContent = aura;
+  $("ring-recovery").style.stroke = rec >= 67 ? "#00e676" : rec >= 34 ? "#ffd60a" : "#ff453a";
+  $("e-recovery").textContent = rec >= 67 ? "Hara · Taiyaar" : rec >= 34 ? "Peela · Sambhal ke" : "Laal · Aaram karo";
+
+  $("headline").textContent = rec >= 67 ? "Shareer taiyaar hai, aura badhao"
+    : rec >= 34 ? "Aaj sambhal ke, aura banao" : "Aaj aaram ka din hai";
+  $("aura-head").textContent = aura >= 75 ? "Aura majboot hai" : aura >= 55 ? "Aura ban raha hai" : "Aura kamzor hai, dhyaan do";
+  $("aura-text").textContent = "Recovery " + rec + "%, neend " + sleep + "%, HRV " + d.hrvMs +
+    " ms aur saans " + d.breathPerMin + "/min mila kar aura " + aura + " hai.";
+
+  const ch = d.chandra, su = d.surya, dom = d.dominant;
+  $("nadi-name").innerHTML = dom === "Chandra" ? '<span class="blue">☾ Chandra Nadi</span>'
+    : dom === "Surya" ? '<span class="orange">☀ Surya Nadi</span>' : "Santulan Nadi";
+  $("nadi-text").textContent = dom === "Chandra"
+    ? "Saans dheere, man shaant — dhyaan ka sahi samay hai."
+    : dom === "Surya" ? "Shareer garam, energy zyada — kaam / exercise ka samay hai."
+    : "Dono nadi barabar — santulan bana hai.";
+  $("bar-chandra").style.width = ch + "%"; $("bar-surya").style.width = su + "%";
+  $("lbl-chandra").textContent = "☾ Chandra " + ch + "%";
+  $("lbl-surya").textContent = "Surya " + su + "% ☀";
+  $("v-naadi").textContent = d.naadiScore + " / 100";
+  $("v-hrv").textContent = d.hrvMs + " ms";
+  $("v-breath").textContent = d.breathPerMin + " /min";
+  $("v-rhr").textContent = d.restingHr + " bpm";
+  $("v-stress").textContent = d.stress + (d.stress <= 25 ? " · shaant" : d.stress <= 50 ? " · halka" : " · zyada");
+
+  const risk = d.illnessRisk || "Low";
+  $("v-risk").innerHTML = risk === "Low" ? '<span class="green">Kam · Safe</span>'
+    : risk === "Medium" ? '<span class="yellow">Beech mein · Dhyaan do</span>'
+    : '<span class="red">Zyada · Aaram karo</span>';
+
+  // Coach — sirf asli number se, 3 saaf baatein
+  const lines = [];
+  if (dom === "Chandra") lines.push(["Dhyaan karo", "Chandra Nadi " + ch + "% hai — 15–20 min gehri saans / dhyaan, aura sabse zyada badhega."]);
+  else lines.push(["Halki movement karo", "Surya Nadi zyada hai — halki walk / exercise se energy sahi jagah lagegi."]);
+  if (rec < 67) lines.push(["Zor mat lagao", "Recovery " + rec + "% aur Body Battery " + batt + " hai — aaj bhaari kaam / exercise taal do, halka din rakho."]);
+  else lines.push(["Din ka fayda uthao", "Recovery " + rec + "% hara hai — aaj kaam aur sadhna dono ke liye shareer taiyaar hai."]);
+  lines.push(["Neend bachao", "Neend score " + sleep + "% hai. Dopahar baad chai/coffee band, raat halka khana, samay par sona — kal HRV aur aura upar jayega."]);
+  lines.push(["Khana / supplement", "Halka sattvic khana — dal, sabzi, dahi. Vitamin D ke liye subah ki dhoop; B12 / magnesium andaz se nahi, test aur doctor ke baad hi."]);
+  $("coach-card").innerHTML = lines.map((l, i) =>
+    '<div class="coach-line"><div class="n">' + (i + 1) + '</div><div><b>' + l[0] + '</b><p>' + l[1] + '</p></div></div>'
+  ).join("");
 }
-render();
+load();
 </script>
-</body></html>
+</body>
+</html>
