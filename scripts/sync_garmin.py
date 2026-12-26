@@ -125,7 +125,7 @@ def analyse(d):
     if any(d.get(k) is None for k in need):
         return {"chandra": None, "surya": None, "dominant": None,
                 "naadiScore": None, "recovery": None, "auraScore": None,
-                "illnessRisk": None}
+                "illnessRisk": None, "strain": None, "dosha": None}
     chandra = round(clamp(
         50 + (15 - d["breathPerMin"]) * 7 + (d["hrvMs"] - 50) * 0.7
         + (55 - d["restingHr"]) * 1.2 + (35 - d["stress"]) * 0.25, 5, 95))
@@ -143,10 +143,33 @@ def analyse(d):
     risk = ("High" if d["hrvMs"] < 42 and d["breathPerMin"] > 17 and d["restingHr"] > 60
             else "Watch" if d["hrvMs"] < 48 or d["breathPerMin"] > 16 or d["restingHr"] > 58
             else "Low")
+    # Strain 0-21 (WHOOP style) — stress + Body Battery kharch + steps se, sab auto
+    strain = d["stress"] / 100 * 13 + (100 - d["bodyBattery"]) / 100 * 4
+    if d.get("steps"):
+        strain += min(d["steps"] / 10000, 1) * 4
+    strain = round(clamp(strain, 0, 21), 1)
+    # Vata-Pitta-Kapha pura auto — HRV/saans/stress/neend pattern se
+    # (traditional andaza hai, HRV seedha dosha nahi napta, diagnosis nahi)
+    hrv_low = clamp((65 - d["hrvMs"]) / 40, 0, 1)
+    stress_n = d["stress"] / 100
+    breath_fast = clamp((d["breathPerMin"] - 12) / 6, 0, 1)
+    sleep_poor = 1 - d["sleepScore"] / 100
+    rhr_high = clamp((d["restingHr"] - 50) / 25, 0, 1)
+    bb_low = 1 - d["bodyBattery"] / 100
+    act_low = 1 - min(d["steps"] / 8000, 1) if d.get("steps") else 0.5
+    v = 20 + 30 * hrv_low + 25 * stress_n + 15 * breath_fast + 20 * sleep_poor
+    p = 20 + 20 * rhr_high + 25 * stress_n + 15 * breath_fast + 20 * bb_low
+    k = 15 + 25 * act_low + 20 * (1 - stress_n) + 20 * bb_low + 10 * (d["sleepScore"] / 100)
+    total = v + p + k
+    vata, pitta = round(v / total * 100), round(p / total * 100)
+    kapha = 100 - vata - pitta
+    dosha = {"vata": vata, "pitta": pitta, "kapha": kapha,
+             "dominant": "Vata" if vata >= pitta and vata >= kapha
+             else "Pitta" if pitta >= kapha else "Kapha"}
     return {"chandra": chandra, "surya": 100 - chandra,
             "dominant": "Chandra" if chandra >= 55 else "Surya" if chandra <= 45 else "Santulan",
             "naadiScore": naadi, "recovery": recovery, "auraScore": aura,
-            "illnessRisk": risk}
+            "illnessRisk": risk, "strain": strain, "dosha": dosha}
 
 
 def merge_history(prev, today_iso, entry, api_entries=None):
