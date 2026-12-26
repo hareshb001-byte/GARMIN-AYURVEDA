@@ -1,0 +1,5 @@
+# Garmin credentials — kabhi commit nahi
+connect-personal-api-key
+connect-personal-api-bearer-token.json
+*.token.json
+.env

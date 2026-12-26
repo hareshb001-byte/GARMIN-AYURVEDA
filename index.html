@@ -155,7 +155,7 @@ h1{font-size:26px;font-weight:800;line-height:1.15;margin-top:6px}
     <span class="watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2h6l1 4H8L9 2Z"/><rect x="6" y="6" width="12" height="12" rx="4"/><path d="M8 18h8l-1 4H9l-1-4Z"/><path d="M9.5 12h2l1-2 1.4 4 1-2h1.6"/></svg></span>
     <span class="watch-name">Garmin</span>
     <span class="watch-model">Forerunner 165 · Garmin Connect</span>
-    <span class="watch-data">HRV · Saans · Sleep · Stress<br>Body Battery · Heart Rate</span>
+    <span class="watch-data">HRV · Saans · Sleep<br>Stress · Body Battery</span>
     <span class="watch-status"><i></i><span id="status-garmin">Demo mein chuna hua</span></span>
     <span class="connect-btn"><span>Garmin Connect Karo</span></span>
   </button>
@@ -165,7 +165,7 @@ h1{font-size:26px;font-weight:800;line-height:1.15;margin-top:6px}
     <span class="watch-name">Apple Watch</span>
     <span class="watch-model">iPhone · Apple Health se</span>
     <span class="watch-data">HRV · Saans · Sleep<br>Heart Rate · Activity</span>
-    <span class="watch-status"><i></i><span id="status-apple">Connect karne ke liye chuno</span></span>
+    <span class="watch-status"><i></i><span id="status-apple">Connect ke liye chuno</span></span>
     <span class="connect-btn"><span>Apple Watch Connect Karo</span></span>
   </button>
 </div>
@@ -363,7 +363,7 @@ function selectWatch(source, save = true) {
       card.classList.toggle("selected", selected);
       card.setAttribute("aria-pressed", selected ? "true" : "false");
     }
-    if (status) status.textContent = selected ? "Demo mein chuna hua" : "Connect karne ke liye chuno";
+    if (status) status.textContent = selected ? "Demo mein chuna hua" : "Connect ke liye chuno";
   });
   const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
   set("sync-label", data.syncLabel);
@@ -390,8 +390,13 @@ function analyseNadi(d) {
   return { chandra, surya: 100 - chandra,
            dominant: chandra >= 55 ? "Chandra" : (chandra <= 45 ? "Surya" : "Santulan") };
 }
-(function render() {
-  const d = GARMIN_SAMPLE, r = analyseNadi(d);
+async function render() {
+  let d = GARMIN_SAMPLE, real = false;
+  try {
+    const res = await fetch("data/garmin.json", { cache: "no-store" });
+    if (res.ok) { const g = await res.json(); if (g && g.source) { d = { ...GARMIN_SAMPLE, ...g }; real = true; } }
+  } catch (e) {}
+  const r = analyseNadi(d);
   const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
   set("eng-hrv", d.hrvMs + " ms");
   set("eng-breath", d.breathPerMin + "/min");
@@ -404,6 +409,13 @@ function analyseNadi(d) {
   selectWatch(WATCH_SOURCES[savedWatch] ? savedWatch : "garmin", false);
   const bar = document.getElementById("report-conf-bar");
   if (bar) bar.style.width = d.dataQuality + "%";
-})();
+  if (real) {
+    set("sync-label", "Garmin 165 · Live sync " + (d.syncedAt || d.date || ""));
+    set("status-garmin", "Connect ho gaya · auto sync");
+    const note = document.getElementById("connect-note");
+    if (note) note.innerHTML = "<b style=\"color:#fff\">Live hai:</b> Asli Garmin data aa raha hai, roz subah-shaam auto sync.";
+  }
+}
+render();
 </script>
 </body></html>
