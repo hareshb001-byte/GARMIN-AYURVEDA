@@ -1,4 +1,9 @@
-# NADI VED — Garmin 165
+# NADI VED — Ancient Wisdom · Modern Intelligence
+
+Garmin Forerunner 165 · premium black / emerald / electric blue, Whoop-Oura style.
+Measured Garmin data aur traditional Ayurveda interpretation alag-alag chinhit hain.
+Jo data nahi mila woh "Data unavailable" hai — fake number kabhi nahi.
+7/30/90 din baseline aur anomaly sirf asli jama history se bante hain.
 
 **Focus: Spiritual progress + Aura extend.**
 Sirf **Garmin Forerunner 165** ka data — manual entry kuch nahi,

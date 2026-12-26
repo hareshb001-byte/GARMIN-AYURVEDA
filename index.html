@@ -3,154 +3,205 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NADI VED — Garmin 165</title>
-<meta name="description" content="Garmin HRV + saans se Aura, Naadi aur Chandra-Surya — spiritual progress ke liye.">
+<title>NADI VED — Ancient Wisdom · Modern Intelligence</title>
+<meta name="description" content="Garmin HRV, saans aur neend se Aura, Naadi aur Chandra-Surya. Measured data alag, traditional interpretation alag.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#000;color:#fff;font-family:-apple-system,system-ui,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:430px;margin:0 auto;padding:18px 16px 96px}
+.wrap{max-width:430px;margin:0 auto;padding:20px 16px 100px;background:radial-gradient(600px 320px at 85% -60px,rgba(0,194,255,.16),transparent 60%),radial-gradient(520px 300px at -10% 120px,rgba(0,230,118,.13),transparent 60%),#000}
 .top{display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:800;letter-spacing:.3em;font-size:14px}
-.pill{display:flex;align-items:center;gap:6px;background:#111;border:1px solid #222;border-radius:99px;padding:6px 11px;font-size:11px;color:#bdbdbd;font-weight:600}
-.pill i{width:7px;height:7px;border-radius:50%;background:#00e676;box-shadow:0 0 8px #00e676}
-.date{color:#8a8a8a;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:24px;font-weight:700}
-h1{font-size:25px;font-weight:800;line-height:1.2;margin-top:6px}
-.sync{color:#8a8a8a;font-size:12px;margin-top:6px}
-/* Whoop rings */
-.rings{display:flex;justify-content:space-between;margin:26px 0 4px}
+.brand{font-weight:900;letter-spacing:.32em;font-size:16px}
+.brand span{background:linear-gradient(90deg,#00e676,#00c2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:#9db4c8;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;margin-top:5px;font-weight:700}
+.pill{display:flex;align-items:center;gap:6px;background:rgba(17,24,32,.85);border:1px solid #1e3a4a;border-radius:99px;padding:7px 11px;font-size:11px;color:#cfe8ff;font-weight:700;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:#00e676;box-shadow:0 0 9px #00e676}
+.date{color:#8aa0b4;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:26px;font-weight:700}
+h1{font-size:27px;font-weight:900;line-height:1.18;margin-top:7px}
+.sync{color:#8aa0b4;font-size:12px;margin-top:7px;line-height:1.5}
+.card{background:linear-gradient(165deg,rgba(18,28,38,.92),rgba(10,14,18,.96));border:1px solid #1c2f3f;border-radius:22px;padding:19px 17px;margin-top:14px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.lbl{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8aa0b4;font-weight:800}
+.tagchip{display:inline-block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;border-radius:99px;padding:4px 8px;vertical-align:2px;margin-left:8px}
+.measured{background:rgba(0,194,255,.13);color:#5fd4ff;border:1px solid rgba(0,194,255,.35)}
+.traditional{background:rgba(0,230,118,.11);color:#4dffab;border:1px solid rgba(0,230,118,.32)}
+h2.sec{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:28px 0 2px}
+.hint{color:#8aa0b4;font-size:12px;line-height:1.55;margin-top:5px}
+/* Hero rings */
+.rings{display:flex;justify-content:space-between;margin:24px 0 2px}
 .ringbox{text-align:center;width:31%}
-.ring{width:102px;height:102px;margin:0 auto;position:relative}
+.ring{width:104px;height:104px;margin:0 auto;position:relative}
 .ring svg{transform:rotate(-90deg)}
-.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:800}
-.ring .val small{font-size:12px;color:#8a8a8a;font-weight:700}
-.ringbox span{display:block;margin-top:9px;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#d6d6d6;font-weight:700}
-.ringbox em{display:block;font-style:normal;font-size:11px;color:#8a8a8a;margin-top:3px}
-/* Cards */
-.card{background:#111;border:1px solid #1e1e1e;border-radius:18px;padding:18px 16px;margin-top:14px}
-.lbl{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a8a8a;font-weight:800}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font-size:27px;font-weight:900}
+.ring .val small{font-size:12px;color:#8aa0b4}
+.ringbox span{display:block;margin-top:9px;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#dcebf7;font-weight:800}
+.ringbox em{display:block;font-style:normal;font-size:11px;color:#8aa0b4;margin-top:3px}
 .aura-row{display:flex;align-items:center;gap:18px}
-.aura-ring{width:118px;height:118px;position:relative;flex:0 0 118px}
+.aura-ring{width:124px;height:124px;position:relative;flex:0 0 124px}
 .aura-ring svg{transform:rotate(-90deg)}
 .aura-ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.aura-ring b{font-size:40px;font-weight:800;line-height:1}
-.aura-ring small{display:block;font-size:9px;letter-spacing:.18em;color:#8a8a8a;margin-top:3px;font-weight:700}
-.aura-txt h2{font-size:19px;font-weight:800;line-height:1.3}
-.aura-txt p{color:#a8a8a8;font-size:13px;line-height:1.55;margin-top:6px}
-h2.sec{font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:26px 0 0}
-.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #1c1c1c;font-size:14px}
-.row:last-child{border:0;padding-bottom:2px}
-.row span{color:#a8a8a8}
-.row b{font-weight:700}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:9px}
-.green{color:#00e676}.yellow{color:#ffd60a}.red{color:#ff453a}.blue{color:#409cff}.orange{color:#ff9f0a}
-.nadi-big{font-size:28px;font-weight:800;margin:10px 0 4px}
-.sub{color:#a8a8a8;font-size:13px;line-height:1.55}
-.bar{height:10px;border-radius:99px;display:flex;overflow:hidden;background:#2a1c05;margin-top:16px}
+.aura-ring b{font-size:42px;font-weight:900;line-height:1}
+.aura-ring small{display:block;font-size:9px;letter-spacing:.18em;color:#8aa0b4;margin-top:4px;font-weight:800}
+.aura-txt h2{font-size:20px;font-weight:900;line-height:1.3;margin-top:7px}
+.aura-txt p{color:#a9bfd2;font-size:13px;line-height:1.6;margin-top:7px}
+/* Measured grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{background:linear-gradient(165deg,rgba(18,28,38,.92),rgba(10,14,18,.96));border:1px solid #1c2f3f;border-radius:19px;padding:16px}
+.tile small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8aa0b4;font-weight:800}
+.tile b{display:block;font-size:29px;font-weight:900;margin:9px 0 3px}
+.tile b i{font-style:normal;font-size:13px;color:#8aa0b4;font-weight:700}
+.tile p{color:#8aa0b4;font-size:12px;line-height:1.45}
+.unavail{color:#5f7488!important;font-size:17px!important;line-height:1.35}
+/* Insight / coach */
+.insight{font-size:16.5px;font-weight:800;line-height:1.5}
+.why{color:#a9bfd2;font-size:13px;line-height:1.65;margin-top:9px}
+.line{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #1a2a38}
+.line:last-child{border:0;padding-bottom:2px}
+.line .n{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:rgba(0,230,118,.13);color:#00e676;border:1px solid rgba(0,230,118,.3)}
+.line b{font-size:14px}.line p{color:#8aa0b4;font-size:12.5px;line-height:1.55;margin-top:2px}
+/* Nadi */
+.nadi-big{font-size:29px;font-weight:900;margin:11px 0 5px}
+.bar{height:10px;border-radius:99px;display:flex;overflow:hidden;background:#2a1c05;margin-top:17px}
 .bar i{display:block;height:100%}
-.bar-lbl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-top:9px}
-.coach-line{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #1c1c1c}
-.coach-line:last-child{border:0;padding-bottom:2px}
-.coach-line .n{flex:0 0 25px;width:25px;height:25px;border-radius:50%;background:#1c1c1c;display:grid;place-items:center;font-size:12px;font-weight:800;color:#00e676}
-.coach-line b{font-size:14px}
-.coach-line p{color:#8a8a8a;font-size:12.5px;line-height:1.55;margin-top:2px}
-.note{color:#666;font-size:11px;line-height:1.6;text-align:center;margin-top:24px}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(10,10,10,.96);border-top:1px solid #1e1e1e}
+.bar-lbl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-top:9px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #1a2a38;font-size:14px}
+.row:last-child{border:0;padding-bottom:2px}
+.row span{color:#a9bfd2}.row b{font-weight:800;text-align:right}
+.green{color:#00e676}.blue{color:#00c2ff}.orange{color:#ff9f0a}.yellow{color:#ffd60a}.red{color:#ff453a}
+/* Journey */
+.journey{display:flex;align-items:flex-end;gap:7px;height:96px;margin-top:16px}
+.jcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.jbar{width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#00c2ff,#00e676);min-height:5px}
+.jcol small{font-size:9.5px;color:#8aa0b4;font-weight:700}
+.jcol b{font-size:11px}
+/* Baseline */
+.base{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.btile{background:rgba(10,16,22,.9);border:1px solid #1c2f3f;border-radius:17px;padding:14px 11px;text-align:center}
+.btile b{display:block;font-size:19px;font-weight:900}
+.btile small{display:block;color:#8aa0b4;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin-top:5px;line-height:1.5}
+.prog{height:5px;background:#1a2a38;border-radius:99px;overflow:hidden;margin-top:10px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#00e676,#00c2ff)}
+.note{color:#5f7488;font-size:11px;line-height:1.65;text-align:center;margin-top:26px}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(5,10,14,.96);border-top:1px solid #1c2f3f;backdrop-filter:blur(8px)}
 nav .in{max-width:430px;margin:0 auto;display:flex}
-nav a{flex:1;text-align:center;color:#8a8a8a;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.08em;padding:13px 0 15px;text-transform:uppercase}
+nav a{flex:1;text-align:center;color:#8aa0b4;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.09em;padding:13px 0 15px;text-transform:uppercase}
 nav a.on{color:#00e676}
 </style>
 </head>
 <body>
 <main class="wrap">
   <div class="top">
-    <div class="brand">NADI VED</div>
-    <div class="pill"><i></i>Garmin 165 Connected</div>
+    <div>
+      <div class="brand">NADI <span>VED</span></div>
+      <div class="tag">Ancient Wisdom · Modern Intelligence</div>
+    </div>
+    <div class="pill"><i></i>Garmin 165</div>
   </div>
 
   <div class="date" id="date">Aaj</div>
-  <h1 id="headline">Data load ho raha hai…</h1>
-  <p class="sync" id="sync">Garmin se auto sync · manual kuch nahi</p>
+  <h1 id="headline">Garmin data load ho raha hai…</h1>
+  <p class="sync" id="sync">Sirf Garmin 165 · roz subah-shaam auto sync · manual kuch nahi</p>
 
-  <!-- Whoop style 3 rings -->
   <div class="rings">
     <div class="ringbox">
-      <div class="ring"><svg width="102" height="102" viewBox="0 0 102 102"><circle cx="51" cy="51" r="44" fill="none" stroke="#1c1c1c" stroke-width="9"/><circle id="ring-recovery" cx="51" cy="51" r="44" fill="none" stroke="#00e676" stroke-width="9" stroke-linecap="round"/></svg><div class="val"><div><span id="v-recovery">–</span><small>%</small></div></div></div>
+      <div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" fill="none" stroke="#16222e" stroke-width="9"/><circle id="ring-recovery" cx="52" cy="52" r="45" fill="none" stroke="#00e676" stroke-width="9" stroke-linecap="round"/></svg><div class="val"><div><span id="v-recovery">–</span><small>%</small></div></div></div>
       <span>Recovery</span><em id="e-recovery">Shareer taiyaar?</em>
     </div>
     <div class="ringbox">
-      <div class="ring"><svg width="102" height="102" viewBox="0 0 102 102"><circle cx="51" cy="51" r="44" fill="none" stroke="#1c1c1c" stroke-width="9"/><circle id="ring-sleep" cx="51" cy="51" r="44" fill="none" stroke="#0a84ff" stroke-width="9" stroke-linecap="round"/></svg><div class="val"><div><span id="v-sleep">–</span><small>%</small></div></div></div>
-      <span>Sleep</span><em>Neend score</em>
+      <div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" fill="none" stroke="#16222e" stroke-width="9"/><circle id="ring-sleep" cx="52" cy="52" r="45" fill="none" stroke="#00c2ff" stroke-width="9" stroke-linecap="round"/></svg><div class="val"><div><span id="v-sleep">–</span><small>%</small></div></div></div>
+      <span>Sleep</span><em id="e-sleep">Neend score</em>
     </div>
     <div class="ringbox">
-      <div class="ring"><svg width="102" height="102" viewBox="0 0 102 102"><circle cx="51" cy="51" r="44" fill="none" stroke="#1c1c1c" stroke-width="9"/><circle id="ring-battery" cx="51" cy="51" r="44" fill="none" stroke="#ffd60a" stroke-width="9" stroke-linecap="round"/></svg><div class="val"><div><span id="v-battery">–</span></div></div></div>
+      <div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="45" fill="none" stroke="#16222e" stroke-width="9"/><circle id="ring-battery" cx="52" cy="52" r="45" fill="none" stroke="#00e676" stroke-width="9" stroke-linecap="round"/></svg><div class="val"><div><span id="v-battery">–</span></div></div></div>
       <span>Body Battery</span><em>Din ki energy</em>
     </div>
   </div>
 
-  <!-- Aura -->
-  <section class="card" id="aaj">
+  <section class="card" id="home">
     <div class="aura-row">
       <div class="aura-ring">
-        <svg width="118" height="118" viewBox="0 0 118 118"><circle cx="59" cy="59" r="51" fill="none" stroke="#1c1c1c" stroke-width="10"/><circle id="ring-aura" cx="59" cy="59" r="51" fill="none" stroke="#00e676" stroke-width="10" stroke-linecap="round"/></svg>
+        <svg width="124" height="124" viewBox="0 0 124 124"><circle cx="62" cy="62" r="54" fill="none" stroke="#16222e" stroke-width="10"/><circle id="ring-aura" cx="62" cy="62" r="54" fill="none" stroke="#00e676" stroke-width="10" stroke-linecap="round"/></svg>
         <div class="val"><div><b id="v-aura">–</b><small>AURA SCORE</small></div></div>
       </div>
       <div class="aura-txt">
-        <div class="lbl">Spiritual Progress</div>
-        <h2 id="aura-head" style="margin-top:6px">Aura load ho raha hai</h2>
-        <p id="aura-text">Recovery, neend, HRV aur saans mila kar aura banta hai.</p>
+        <div class="lbl">Aura Extend<span class="tagchip traditional">Traditional</span></div>
+        <h2 id="aura-head">Aura load ho raha hai</h2>
+        <p id="aura-text">Recovery, neend, HRV aur saans se aura ka andaza banta hai.</p>
       </div>
     </div>
   </section>
 
-  <!-- Nadi -->
-  <h2 class="sec" id="naadi">Naadi — Saans Se</h2>
+  <h2 class="sec">Aaj Ke Measured Signal<span class="tagchip measured">Garmin Measured</span></h2>
+  <p class="hint">Ye number seedha Garmin 165 sensor se hain. Jo nahi mila, wahan saaf “Data unavailable” likha hai — fake number kabhi nahi.</p>
+  <div class="grid">
+    <div class="tile"><small>HRV</small><b id="m-hrv">–</b><p>Dil ki lay ka antar — recovery ka signal</p></div>
+    <div class="tile"><small>Resting Heart Rate</small><b id="m-rhr">–</b><p>Aaram mein dil ki gati</p></div>
+    <div class="tile"><small>Respiratory Rate</small><b id="m-breath">–</b><p>Neend mein saans prati minute</p></div>
+    <div class="tile"><small>Sleep</small><b id="m-sleep">–</b><p id="m-sleep-sub">Neend score</p></div>
+    <div class="tile"><small>Stress</small><b id="m-stress">–</b><p>Garmin stress level</p></div>
+    <div class="tile"><small>Body Battery</small><b id="m-battery">–</b><p>Shareer ki energy</p></div>
+  </div>
+
+  <h2 class="sec">AI Insight — Aaj Ka Faisla</h2>
+  <p class="hint">Upar wale asli measured number mila kar — andaz wali baat alag se chinhit hai.</p>
+  <section class="card">
+    <div class="insight" id="insight">Data aate hi insight banegi.</div>
+    <p class="why" id="insight-why"></p>
+    <div id="coach" style="margin-top:8px"></div>
+  </section>
+
+  <h2 class="sec">Chandra / Surya Nadi<span class="tagchip traditional">Traditional Interpretation</span></h2>
+  <p class="hint">Ye Ayurveda ki paramparik vyakhya hai — measured saans/HRV pattern par aadharit andaza, medical tathya nahi.</p>
   <section class="card">
     <div class="lbl">Abhi ki Nadi</div>
     <div class="nadi-big" id="nadi-name">–</div>
-    <p class="sub" id="nadi-text">HRV + saans + dil ki gati se andaza.</p>
-    <div class="bar"><i id="bar-chandra" style="background:#0a84ff;width:50%"></i><i id="bar-surya" style="background:#ff9f0a;width:50%"></i></div>
+    <p class="why" id="nadi-text" style="margin-top:0"></p>
+    <div class="bar"><i id="bar-chandra" style="background:#00c2ff;width:50%"></i><i id="bar-surya" style="background:#ff9f0a;width:50%"></i></div>
     <div class="bar-lbl"><span class="blue" id="lbl-chandra">☾ Chandra –%</span><span class="orange" id="lbl-surya">Surya –% ☀</span></div>
     <div style="margin-top:8px">
-      <div class="row"><span><i class="dot" style="background:#00e676"></i>Naadi Score</span><b id="v-naadi">–</b></div>
-      <div class="row"><span><i class="dot" style="background:#00e676"></i>HRV</span><b id="v-hrv">–</b></div>
-      <div class="row"><span><i class="dot" style="background:#409cff"></i>Saans rate</span><b id="v-breath">–</b></div>
-      <div class="row"><span><i class="dot" style="background:#ff453a"></i>Resting heart rate</span><b id="v-rhr">–</b></div>
-      <div class="row"><span><i class="dot" style="background:#ffd60a"></i>Stress</span><b id="v-stress">–</b></div>
+      <div class="row"><span>Naadi Score <span class="tagchip traditional">Traditional</span></span><b id="v-naadi">–</b></div>
+      <div class="row"><span>Bimari risk signal</span><b id="v-risk">–</b></div>
     </div>
   </section>
 
-  <!-- Coach -->
-  <h2 class="sec" id="coach">Garmin Coach — Aaj Kya Karna Hai</h2>
-  <section class="card" id="coach-card"></section>
+  <h2 class="sec" id="journey">Aura Journey</h2>
+  <p class="hint" id="journey-hint">Roz ka asli Aura — jitne din ka data hai, utna hi graph. Peeche ka fake trend nahi banta.</p>
+  <section class="card"><div class="journey" id="journey-chart"></div></section>
 
-  <!-- Risk -->
-  <h2 class="sec">Bimari Warning</h2>
+  <h2 class="sec" id="engine">Nadi Engine — Baseline</h2>
+  <p class="hint">Tumhare apne 7 / 30 / 90 din ke average se tulna. Baseline poora hone tak anomaly nahi bola jayega.</p>
+  <div class="base" id="baseline-cards"></div>
   <section class="card">
-    <div class="row" style="padding-top:2px"><span>Risk</span><b id="v-risk">–</b></div>
-    <p class="sub" style="margin-top:8px">HRV gire + saans tez ho + resting heart rate badhe, toh 1–2 din pehle warning milegi.</p>
+    <div class="lbl">Anomaly Check</div>
+    <p class="why" id="anomaly" style="margin-top:8px">Baseline bante hi check shuru hoga.</p>
   </section>
 
-  <p class="note">Sirf Garmin 165 ka data, roz subah-shaam auto sync.<br>Ye spiritual / wellness andaza hai, medical diagnosis nahi.</p>
+  <p class="note">NADI VED · Ancient Wisdom · Modern Intelligence<br>
+  Measured = Garmin sensor data · Traditional = Ayurveda vyakhya (andaza)<br>
+  Ye medical diagnosis nahi hai. Lakshan ho toh doctor ko dikhao.</p>
 </main>
 
 <nav><div class="in">
-  <a href="#aaj" class="on">Aaj</a><a href="#naadi">Naadi</a><a href="#coach">Coach</a>
+  <a href="#home" class="on">Home</a><a href="#journey">Journey</a><a href="#engine">Nadi Engine</a>
 </div></nav>
 
 <script>
 const $ = id => document.getElementById(id);
+const has = v => typeof v === "number" && isFinite(v);
 function ring(id, pct, r) {
   const c = 2 * Math.PI * r, el = $(id);
   el.style.strokeDasharray = c;
-  el.style.strokeDashoffset = c * (1 - Math.max(0, Math.min(100, pct)) / 100);
+  el.style.strokeDashoffset = has(pct) ? c * (1 - Math.max(0, Math.min(100, pct)) / 100) : c;
 }
 function fmtSync(s) {
-  if (!s) return "";
   const d = new Date(s);
-  if (isNaN(d)) return s;
-  return d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
+  return isNaN(d) ? (s || "") : d.toLocaleString("en-IN",
+    { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" });
+}
+function tile(id, v, unit) {
+  const el = $(id);
+  if (has(v)) el.innerHTML = v + ' <i>' + unit + '</i>';
+  else { el.textContent = "Data unavailable"; el.classList.add("unavail"); }
 }
 async function load() {
   let d = null;
@@ -159,60 +210,117 @@ async function load() {
     if (res.ok) d = await res.json();
   } catch (e) {}
   if (!d || !d.source) {
-    $("headline").textContent = "Garmin data abhi nahi aaya";
-    $("sync").textContent = "Watch Garmin app se sync karo, phir page refresh karo.";
+    $("headline").textContent = "Garmin data unavailable";
+    $("sync").textContent = "Watch Garmin app se sync karo, phir page refresh karo. Fake number nahi dikhaya jayega.";
     return;
   }
-  const rec = d.recovery, sleep = d.sleepScore, batt = d.bodyBattery, aura = d.auraScore;
   $("date").textContent = new Date(d.date + "T00:00:00").toLocaleDateString("en-IN",
     { weekday: "long", day: "numeric", month: "long" });
   $("sync").textContent = "Garmin 165 · Live sync " + fmtSync(d.syncedAt) + " · manual kuch nahi";
 
-  ring("ring-recovery", rec, 44); ring("ring-sleep", sleep, 44);
-  ring("ring-battery", batt, 44); ring("ring-aura", aura, 51);
-  $("v-recovery").textContent = rec; $("v-sleep").textContent = sleep;
-  $("v-battery").textContent = batt; $("v-aura").textContent = aura;
-  $("ring-recovery").style.stroke = rec >= 67 ? "#00e676" : rec >= 34 ? "#ffd60a" : "#ff453a";
-  $("e-recovery").textContent = rec >= 67 ? "Hara · Taiyaar" : rec >= 34 ? "Peela · Sambhal ke" : "Laal · Aaram karo";
+  ring("ring-recovery", d.recovery, 45); ring("ring-sleep", d.sleepScore, 45);
+  ring("ring-battery", d.bodyBattery, 45); ring("ring-aura", d.auraScore, 54);
+  $("v-recovery").textContent = has(d.recovery) ? d.recovery : "–";
+  $("v-sleep").textContent = has(d.sleepScore) ? d.sleepScore : "–";
+  $("v-battery").textContent = has(d.bodyBattery) ? d.bodyBattery : "–";
+  $("v-aura").textContent = has(d.auraScore) ? d.auraScore : "–";
+  if (has(d.recovery)) {
+    $("ring-recovery").style.stroke = d.recovery >= 67 ? "#00e676" : d.recovery >= 34 ? "#ffd60a" : "#ff453a";
+    $("e-recovery").textContent = d.recovery >= 67 ? "Hara · Taiyaar" : d.recovery >= 34 ? "Peela · Sambhal ke" : "Laal · Aaram karo";
+    $("headline").textContent = d.recovery >= 67 ? "Shareer taiyaar hai, aura badhao"
+      : d.recovery >= 34 ? "Aaj sambhal ke, aura banao" : "Aaj aaram ka din hai";
+  }
+  if (has(d.sleepMinutes) && d.sleepMinutes > 0)
+    $("e-sleep").textContent = Math.floor(d.sleepMinutes / 60) + "h " + (d.sleepMinutes % 60) + "m neend";
 
-  $("headline").textContent = rec >= 67 ? "Shareer taiyaar hai, aura badhao"
-    : rec >= 34 ? "Aaj sambhal ke, aura banao" : "Aaj aaram ka din hai";
-  $("aura-head").textContent = aura >= 75 ? "Aura majboot hai" : aura >= 55 ? "Aura ban raha hai" : "Aura kamzor hai, dhyaan do";
-  $("aura-text").textContent = "Recovery " + rec + "%, neend " + sleep + "%, HRV " + d.hrvMs +
-    " ms aur saans " + d.breathPerMin + "/min mila kar aura " + aura + " hai.";
+  $("aura-head").textContent = !has(d.auraScore) ? "Aura data unavailable"
+    : d.auraScore >= 75 ? "Aura majboot hai" : d.auraScore >= 55 ? "Aura ban raha hai" : "Aura kamzor hai, dhyaan do";
+  $("aura-text").textContent = has(d.auraScore)
+    ? "Recovery " + d.recovery + "%, neend " + d.sleepScore + "%, HRV " + d.hrvMs +
+      " ms, saans " + d.breathPerMin + "/min — in measured signal se aura " + d.auraScore + " ka andaza hai."
+    : "Zaroori measured signal nahi mile, isliye aura nahi banaya gaya.";
 
-  const ch = d.chandra, su = d.surya, dom = d.dominant;
-  $("nadi-name").innerHTML = dom === "Chandra" ? '<span class="blue">☾ Chandra Nadi</span>'
-    : dom === "Surya" ? '<span class="orange">☀ Surya Nadi</span>' : "Santulan Nadi";
-  $("nadi-text").textContent = dom === "Chandra"
-    ? "Saans dheere, man shaant — dhyaan ka sahi samay hai."
-    : dom === "Surya" ? "Shareer garam, energy zyada — kaam / exercise ka samay hai."
-    : "Dono nadi barabar — santulan bana hai.";
-  $("bar-chandra").style.width = ch + "%"; $("bar-surya").style.width = su + "%";
-  $("lbl-chandra").textContent = "☾ Chandra " + ch + "%";
-  $("lbl-surya").textContent = "Surya " + su + "% ☀";
-  $("v-naadi").textContent = d.naadiScore + " / 100";
-  $("v-hrv").textContent = d.hrvMs + " ms";
-  $("v-breath").textContent = d.breathPerMin + " /min";
-  $("v-rhr").textContent = d.restingHr + " bpm";
-  $("v-stress").textContent = d.stress + (d.stress <= 25 ? " · shaant" : d.stress <= 50 ? " · halka" : " · zyada");
+  tile("m-hrv", d.hrvMs, "ms"); tile("m-rhr", d.restingHr, "bpm");
+  tile("m-breath", d.breathPerMin, "/min"); tile("m-stress", d.stress, "");
+  tile("m-battery", d.bodyBattery, "/ 100");
+  if (has(d.sleepScore)) {
+    $("m-sleep").innerHTML = d.sleepScore + ' <i>/ 100 score</i>';
+    $("m-sleep-sub").textContent = (has(d.sleepMinutes) && d.sleepMinutes > 0)
+      ? Math.floor(d.sleepMinutes / 60) + "h " + (d.sleepMinutes % 60) + "m neend"
+      : "Neend ka samay: Data unavailable";
+  } else tile("m-sleep", null, "");
 
-  const risk = d.illnessRisk || "Low";
-  $("v-risk").innerHTML = risk === "Low" ? '<span class="green">Kam · Safe</span>'
-    : risk === "Medium" ? '<span class="yellow">Beech mein · Dhyaan do</span>'
-    : '<span class="red">Zyada · Aaram karo</span>';
+  // AI Insight — sirf asli number se
+  if (has(d.recovery) && has(d.hrvMs)) {
+    $("insight").textContent = d.dominant === "Chandra"
+      ? "Aaj dhyaan + halka din — man shaant hai, aura badhane ka sahi samay hai."
+      : d.recovery >= 67 ? "Aaj shareer taiyaar hai — kaam aur sadhna dono ka din hai."
+      : "Aaj zor kam, aaram zyada — recovery pehle, baaki baad mein.";
+    $("insight-why").textContent = "Kyun: Recovery " + d.recovery + "%, Body Battery " + d.bodyBattery +
+      ", HRV " + d.hrvMs + " ms, saans " + d.breathPerMin + "/min, resting heart rate " + d.restingHr +
+      " bpm, stress " + d.stress + ". Ye sab Garmin measured hai; Chandra/Surya iski traditional vyakhya hai.";
+    const lines = [];
+    lines.push(d.dominant === "Chandra"
+      ? ["Dhyaan karo", "Chandra " + d.chandra + "% (traditional) — 15–20 min gehri saans / dhyaan."]
+      : ["Halki movement", "Surya zyada hai (traditional) — halki walk se energy sahi jagah lagegi."]);
+    lines.push(d.recovery < 67
+      ? ["Zor mat lagao", "Recovery " + d.recovery + "% hai — bhaari exercise aaj taal do."]
+      : ["Din ka fayda uthao", "Recovery hara hai — aaj ka din poora use karo."]);
+    lines.push(["Neend bachao", "Dopahar baad chai/coffee band, raat halka khana — kal HRV upar jayega."]);
+    lines.push(["Khana / supplement", "Halka sattvic khana, subah ki dhoop. Vitamin/supplement test aur doctor ke baad hi."]);
+    $("coach").innerHTML = lines.map((l, i) =>
+      '<div class="line"><div class="n">' + (i + 1) + '</div><div><b>' + l[0] + '</b><p>' + l[1] + '</p></div></div>').join("");
+  } else {
+    $("insight").textContent = "Insight ke liye data unavailable hai.";
+  }
 
-  // Coach — sirf asli number se, 3 saaf baatein
-  const lines = [];
-  if (dom === "Chandra") lines.push(["Dhyaan karo", "Chandra Nadi " + ch + "% hai — 15–20 min gehri saans / dhyaan, aura sabse zyada badhega."]);
-  else lines.push(["Halki movement karo", "Surya Nadi zyada hai — halki walk / exercise se energy sahi jagah lagegi."]);
-  if (rec < 67) lines.push(["Zor mat lagao", "Recovery " + rec + "% aur Body Battery " + batt + " hai — aaj bhaari kaam / exercise taal do, halka din rakho."]);
-  else lines.push(["Din ka fayda uthao", "Recovery " + rec + "% hara hai — aaj kaam aur sadhna dono ke liye shareer taiyaar hai."]);
-  lines.push(["Neend bachao", "Neend score " + sleep + "% hai. Dopahar baad chai/coffee band, raat halka khana, samay par sona — kal HRV aur aura upar jayega."]);
-  lines.push(["Khana / supplement", "Halka sattvic khana — dal, sabzi, dahi. Vitamin D ke liye subah ki dhoop; B12 / magnesium andaz se nahi, test aur doctor ke baad hi."]);
-  $("coach-card").innerHTML = lines.map((l, i) =>
-    '<div class="coach-line"><div class="n">' + (i + 1) + '</div><div><b>' + l[0] + '</b><p>' + l[1] + '</p></div></div>'
-  ).join("");
+  if (has(d.chandra)) {
+    $("nadi-name").innerHTML = d.dominant === "Chandra" ? '<span class="blue">☾ Chandra Nadi</span>'
+      : d.dominant === "Surya" ? '<span class="orange">☀ Surya Nadi</span>' : "Santulan Nadi";
+    $("nadi-text").textContent = d.dominant === "Chandra"
+      ? "Saans dheere, man shaant — parampara mein ye dhyaan ka samay mana jata hai."
+      : d.dominant === "Surya" ? "Shareer sakriya — parampara mein ye kaam ka samay mana jata hai."
+      : "Dono nadi santulan mein hain.";
+    $("bar-chandra").style.width = d.chandra + "%"; $("bar-surya").style.width = d.surya + "%";
+    $("lbl-chandra").textContent = "☾ Chandra " + d.chandra + "%";
+    $("lbl-surya").textContent = "Surya " + d.surya + "% ☀";
+  } else $("nadi-name").textContent = "Data unavailable";
+  $("v-naadi").textContent = has(d.naadiScore) ? d.naadiScore + " / 100" : "Data unavailable";
+  $("v-risk").innerHTML = d.illnessRisk === "Low" ? '<span class="green">Kam · Safe</span>'
+    : d.illnessRisk === "Watch" ? '<span class="yellow">Dhyaan do</span>'
+    : d.illnessRisk === "High" ? '<span class="red">Zyada · Aaram karo</span>' : "Data unavailable";
+
+  // Journey — sirf asli history
+  let hist = Array.isArray(d.history) && d.history.length ? d.history
+    : [{ date: d.date, auraScore: d.auraScore }];
+  hist = hist.filter(h => has(h.auraScore)).slice(-14);
+  $("journey-chart").innerHTML = hist.map(h =>
+    '<div class="jcol"><b>' + h.auraScore + '</b><div class="jbar" style="height:' +
+    Math.max(6, h.auraScore * 0.62) + 'px"></div><small>' +
+    new Date(h.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" }) +
+    '</small></div>').join("");
+  $("journey-hint").textContent = hist.length <= 1
+    ? "Journey Day 1 — aaj se asli Aura jama hona shuru hua hai. Roz ek bar badhega, peeche ka fake trend nahi banta."
+    : "Pichhle " + hist.length + " din ka asli Aura.";
+
+  // Baseline 7/30/90
+  const totalDays = Array.isArray(d.history) ? d.history.length : 1;
+  const cards = [7, 30, 90].map(days => {
+    const b = d.baselines && d.baselines[String(days)];
+    const collected = b ? b.daysCollected : Math.max(0, totalDays - 1);
+    const ready = b && b.ready;
+    const pct = Math.min(100, collected / days * 100);
+    return '<div class="btile"><b>' + (ready ? "Taiyaar" : collected + " / " + days) + '</b><small>' +
+      days + ' din baseline<br>' + (ready ? "HRV avg " + b.hrvMs + " ms" : "din jama hue") +
+      '</small><div class="prog"><i style="width:' + pct + '%"></i></div></div>';
+  }).join("");
+  $("baseline-cards").innerHTML = cards;
+  const an = d.baselines && d.baselines.anomaly;
+  $("anomaly").textContent = !an || !an.ready
+    ? "Anomaly check ke liye pehle 7 din ka asli baseline chahiye — abhi " +
+      Math.max(0, totalDays - 1) + " / 7 din jama hue hain. Tab tak koi jhootha alert nahi."
+    : an.flags.length ? an.flags.join(" · ")
+    : "Koi anomaly nahi — aaj ke signal 7-din baseline ke andar hain.";
 }
 load();
 </script>
