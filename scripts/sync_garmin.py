@@ -54,6 +54,71 @@ def latest(items):
     return items or {}
 
 
+DATE_KEYS = ["calendarDate", "date", "summaryDate", "dayDate", "startDate", "localDate"]
+
+
+def entry_date(obj):
+    """API item ki asli calendar date; na mile toh None (guess nahi)."""
+    if not isinstance(obj, dict):
+        return None
+    for k in DATE_KEYS:
+        v = obj.get(k)
+        if isinstance(v, str) and len(v) >= 10:
+            try:
+                return date.fromisoformat(v[:10]).isoformat()
+            except ValueError:
+                pass
+    return None
+
+
+def by_date(items):
+    out = {}
+    if isinstance(items, list):
+        for it in items:
+            d = entry_date(it)
+            if d:
+                out[d] = it
+    return out
+
+
+def measured_for(day, night, hrv_day, battery_item, stress_item):
+    sleep_secs = find_first(night, ["sleepTimeSeconds", "totalSleepSeconds"])
+    stress = find_first(day, ["averageStressLevel", "avgStressLevel", "stressLevel"])
+    if stress is None:
+        stress = find_first(stress_item, ["value", "stressLevel"])
+    battery = find_first(day, ["bodyBatteryMostRecentValue", "bodyBatteryHighestValue", "bodyBattery"])
+    if battery is None:
+        battery = find_first(battery_item, ["value"])
+    steps = find_first(day, ["totalSteps", "steps"])
+    return {
+        "hrvMs": find_first(hrv_day, ["lastNightAvg", "weeklyAvg", "hrvValue", "value"]),
+        "breathPerMin": find_first(night, ["averageRespirationValue", "respirationValue",
+                                           "avgRespiration", "breathPerMin"]),
+        "restingHr": find_first(day, ["restingHeartRate", "restingHr"]),
+        "stress": stress,
+        "bodyBattery": battery,
+        "sleepScore": find_first(night, ["sleepScore", "overallScore", "score"]),
+        "sleepMinutes": int(sleep_secs // 60) if sleep_secs else None,
+        # 0 steps din shuru mein adhura data hai — unavailable hi sach hai
+        "steps": int(steps) if steps else None,
+    }
+
+
+def history_from_api(summaries, sleep, hrv, battery, stress):
+    """API ke saare din history mein — baseline pehle sync se hi asli bane."""
+    days, nights, hrvs = by_date(summaries), by_date(sleep), by_date(hrv)
+    bats, strs = by_date(battery), by_date(stress)
+    entries = []
+    for d in sorted(set(days) | set(nights) | set(hrvs)):
+        m = measured_for(days.get(d, {}), nights.get(d, {}), hrvs.get(d, {}),
+                         bats.get(d, {}), strs.get(d, {}))
+        sc = analyse(m)
+        entries.append({"date": d, **{k: m.get(k) for k in MEASURED},
+                        "recovery": sc["recovery"], "auraScore": sc["auraScore"],
+                        "naadiScore": sc["naadiScore"], "_measured": m, "_scores": sc})
+    return entries
+
+
 def analyse(d):
     """Scores sirf tab, jab saare zaroori measured inputs hon."""
     need = ["hrvMs", "breathPerMin", "restingHr", "stress", "bodyBattery", "sleepScore"]
@@ -84,7 +149,7 @@ def analyse(d):
             "illnessRisk": risk}
 
 
-def merge_history(prev, today_iso, entry):
+def merge_history(prev, today_iso, entry, api_entries=None):
     """Purani history + aaj ka entry (aaj dobara sync ho toh replace)."""
     hist = []
     if isinstance(prev, dict) and isinstance(prev.get("history"), list):
@@ -93,10 +158,11 @@ def merge_history(prev, today_iso, entry):
         # Pehli baar: pichhla din history mein le lo (asli measured hi)
         hist = [{"date": prev["date"],
                  **{k: prev.get(k) for k in MEASURED + ["recovery", "auraScore", "naadiScore"]}}]
-    hist = [h for h in hist if h["date"] != today_iso]
-    hist.append(entry)
-    hist.sort(key=lambda h: h["date"])
-    return hist[-120:]  # 90 din baseline ke liye kaafi se zyada
+    merged = {h["date"]: h for h in hist}
+    for e in (api_entries or []):  # API asli source hai, usi ka din jeetega
+        merged[e["date"]] = {k: v for k, v in e.items() if not k.startswith("_")}
+    merged[today_iso] = entry
+    return [merged[d] for d in sorted(merged)][-120:]
 
 
 def baselines(history, today_iso):
@@ -134,13 +200,64 @@ def baselines(history, today_iso):
     return out
 
 
-def build_output(prev, measured, today_iso, synced_at):
+LABELS = {"hrvMs": "HRV", "breathPerMin": "Saans rate", "restingHr": "Resting heart rate",
+          "stress": "Stress", "bodyBattery": "Body Battery", "sleepScore": "Sleep score",
+          "sleepMinutes": "Neend ka samay", "steps": "Steps"}
+
+
+def build_insights(d, scores, history, bases):
+    """Engine insights — page sirf dikhayegi, faisla yahin asli data se banta hai."""
+    present = [k for k in MEASURED if d.get(k) is not None]
+    missing = [LABELS[k] for k in MEASURED if d.get(k) is None]
+    out = {"dataQuality": round(100 * len(present) / len(MEASURED)), "missing": missing,
+           "decision": None, "why": None, "morning": [], "simple": None, "trend": {}}
+    prev = [h for h in history if h.get("auraScore") is not None]
+    if len(prev) >= 2 and scores["auraScore"] is not None:
+        out["trend"]["auraDelta"] = scores["auraScore"] - prev[-2]["auraScore"]
+    b7 = bases.get("7", {})
+    if b7.get("ready") and b7.get("hrvMs") is not None and d.get("hrvMs") is not None:
+        out["trend"]["hrvVs7DayAvg"] = round(d["hrvMs"] - b7["hrvMs"], 1)
+    if scores["recovery"] is None:
+        out["decision"] = "Insight ke liye data unavailable hai."
+        out["simple"] = "Watch sync karo — data aate hi aaj ka faisla yahan ayega."
+        return out
+    rec, dom = scores["recovery"], scores["dominant"]
+    out["decision"] = ("Aaj dhyaan + halka din — man shaant hai, aura badhane ka sahi samay hai."
+                       if dom == "Chandra" else
+                       "Aaj shareer taiyaar hai — kaam aur sadhna dono ka din hai." if rec >= 67 else
+                       "Aaj zor kam, aaram zyada — recovery pehle, baaki baad mein.")
+    out["why"] = (f"Kyun: Recovery {rec}%, Body Battery {d['bodyBattery']:g}, HRV {d['hrvMs']:g} ms, "
+                  f"saans {d['breathPerMin']:g}/min, resting heart rate {d['restingHr']:g} bpm, "
+                  f"stress {d['stress']:g}. Ye sab Garmin measured hai; Chandra/Surya iski traditional vyakhya hai.")
+    out["simple"] = (f"Aaj 3 baat mein: Recovery {rec}% matlab shareer "
+                     f"{'taiyaar hai' if rec >= 67 else 'sambhal ke chale' if rec >= 34 else 'aaram maang raha hai'}, "
+                     f"neend {d['sleepScore']:g}%, aur nadi {dom} (traditional andaza).")
+    med = (["Dhyaan: 20 min gehri saans",
+            f"Chandra pravritti (traditional) + saans {d['breathPerMin']:g}/min — man pehle se shaant hai, aaj dhyaan gehra jayega."]
+           if dom == "Chandra" else
+           ["Dhyaan: 10 min lambi saans chhodo",
+            f"Stress {d['stress']:g} zyada hai — 4 gin kar saans lo, 6 gin kar chhodo, phir 10 min shaant baitho."]
+           if d["stress"] >= 50 else
+           ["Dhyaan: 15 min shaant baithna", f"Saans {d['breathPerMin']:g}/min sthir hai — aam dhyaan ka sahi din hai."])
+    out["morning"] = [med,
+        ["Shareer: zor kam", f"Recovery {rec}% — bhaari exercise taal do, halki chaal sahi rahegi."] if rec < 67
+        else ["Shareer: taiyaar", "Recovery hara hai — aaj kaam aur sadhna dono chalenge."],
+        ["Neend ki lay", "Aaj dopahar baad caffeine band, raat samay par sona — kal HRV upar rakhna hai."],
+        ["Khana / supplement", "Halka sattvic khana, subah ki dhoop. Vitamin/supplement test aur doctor ke baad hi."]]
+    if scores["illnessRisk"] in ("Watch", "High"):
+        out["morning"].insert(0, ["Bimari signal par dhyaan",
+            "HRV/saans/resting HR ka pattern aaram maang raha hai — aaj halka khana, jaldi sona. Lakshan ho toh doctor."])
+    return out
+
+
+def build_output(prev, measured, today_iso, synced_at, api_entries=None):
     scores = analyse(measured)
     entry = {"date": today_iso,
              **{k: measured.get(k) for k in MEASURED},
              "recovery": scores["recovery"], "auraScore": scores["auraScore"],
              "naadiScore": scores["naadiScore"]}
-    history = merge_history(prev, today_iso, entry)
+    history = merge_history(prev, today_iso, entry, api_entries)
+    bases = baselines(history, today_iso)
     return {
         "source": "garmin-personal-api",
         "device": "Garmin Forerunner 165",
@@ -149,7 +266,8 @@ def build_output(prev, measured, today_iso, synced_at):
         **{k: (round(v, 1) if isinstance(v, float) else v) for k, v in measured.items()},
         **scores,
         "history": history,
-        "baselines": baselines(history, today_iso),
+        "baselines": bases,
+        "insights": build_insights(measured, scores, history, bases),
         "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = "
                 "traditional interpretation, medical diagnosis nahi. "
                 "Jo data nahi mila woh null hai — fake number kabhi nahi.",
@@ -168,40 +286,42 @@ def main():
         return 1
 
     today = datetime.now(IST).date()
-    start = today - timedelta(days=13)
-    s, e = start.isoformat(), today.isoformat()
-
+    summaries = sleep = hrv = battery = stress = None
     with PersonalApiAuthenticator() as auth:
         token = auth.obtain_token(api_key)
     with GarminPersonalApiClient(token.access_token) as client:
-        summaries = client.get_daily_summaries(s, e)
-        sleep = client.get_daily_sleep_summaries(s, e)
-        hrv = client.get_daily_hrv_summaries(s, e)
+        for window in (90, 30, 14):  # bada window na chale toh chhota — sync rukna nahi chahiye
+            s_, e_ = (today - timedelta(days=window - 1)).isoformat(), today.isoformat()
+            try:
+                summaries = client.get_daily_summaries(s_, e_)
+                sleep = client.get_daily_sleep_summaries(s_, e_)
+                hrv = client.get_daily_hrv_summaries(s_, e_)
+                break
+            except Exception:
+                if window == 14:
+                    raise
         try:
-            battery = client.get_daily_body_battery(s, e)
+            battery = client.get_daily_body_battery(s_, e_)
         except Exception:
             battery = []
         try:
-            stress = client.get_daily_stress(s, e)
+            stress = client.get_daily_stress(s_, e_)
         except Exception:
             stress = []
 
-    day, night, hrv_day = latest(summaries), latest(sleep), latest(hrv)
-    sleep_secs = find_first(night, ["sleepTimeSeconds", "totalSleepSeconds"])
-    measured = {
-        "hrvMs": find_first(hrv_day, ["lastNightAvg", "weeklyAvg", "hrvValue", "value"]),
-        "breathPerMin": find_first(night, ["averageRespirationValue", "respirationValue",
-                                           "avgRespiration", "breathPerMin"]),
-        "restingHr": find_first(day, ["restingHeartRate", "restingHr"]),
-        "stress": find_first(day, ["averageStressLevel", "avgStressLevel", "stressLevel"])
-                  or find_first(latest(stress), ["value", "stressLevel"]),
-        "bodyBattery": find_first(day, ["bodyBatteryMostRecentValue", "bodyBatteryHighestValue",
-                                        "bodyBattery"]) or find_first(latest(battery), ["value"]),
-        "sleepScore": find_first(night, ["sleepScore", "overallScore", "score"]),
-        "sleepMinutes": int(sleep_secs // 60) if sleep_secs else None,
-        "steps": (lambda v: int(v) if v is not None else None)(
-            find_first(day, ["totalSteps", "steps"])),
-    }
+    api_entries = history_from_api(summaries, sleep, hrv, battery, stress)
+    complete = [en for en in api_entries if en["_scores"]["recovery"] is not None]
+    if complete:  # sabse naya poora din — aaj adhura ho toh kal ka poora sach dikhega
+        chosen = complete[-1]
+        measured, data_date = chosen["_measured"], chosen["date"]
+    elif api_entries:
+        chosen = api_entries[-1]
+        measured, data_date = chosen["_measured"], chosen["date"]
+    else:  # date field na mile toh purana tareeka
+        measured = measured_for(latest(summaries), latest(sleep), latest(hrv),
+                                latest(battery), latest(stress))
+        data_date = today.isoformat()
+    e = data_date
     prev = None
     if OUT.exists():
         try:
@@ -209,7 +329,7 @@ def main():
         except Exception:
             prev = None
     out = build_output(prev, measured, e,
-                       datetime.now(IST).isoformat(timespec="minutes"))
+                       datetime.now(IST).isoformat(timespec="minutes"), api_entries)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Sync ho gaya: {e} Aura {out['auraScore']} Naadi {out['naadiScore']} "

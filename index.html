@@ -106,12 +106,13 @@ nav a.on{color:#00e676}
       <div class="brand">NADI <span>VED</span></div>
       <div class="tag">Ancient Wisdom · Modern Intelligence</div>
     </div>
-    <div class="pill"><i></i>Garmin 165</div>
+    <div class="pill" id="pill"><i></i>Garmin 165</div>
   </div>
 
   <div class="date" id="date">Aaj</div>
   <h1 id="headline">Garmin data load ho raha hai…</h1>
   <p class="sync" id="sync">Sirf Garmin 165 · roz subah-shaam auto sync · manual kuch nahi</p>
+  <p class="sync" id="simple" style="color:#cfe8ff;font-weight:700"></p>
 
   <div class="rings">
     <div class="ringbox">
@@ -260,7 +261,16 @@ async function load() {
   }
   $("date").textContent = new Date(d.date + "T00:00:00").toLocaleDateString("en-IN",
     { weekday: "long", day: "numeric", month: "long" });
-  $("sync").textContent = "Garmin 165 · Live sync " + fmtSync(d.syncedAt) + " · manual kuch nahi";
+  const ageH = (Date.now() - new Date(d.syncedAt)) / 36e5;
+  const stale = isFinite(ageH) && ageH > 36;
+  $("sync").textContent = "Garmin 165 · " + (stale ? "Data purana hai — watch Garmin app se sync karo · " : "Live sync ")
+    + fmtSync(d.syncedAt) + " · manual kuch nahi"
+    + (d.insights ? " · Data quality " + d.insights.dataQuality + "%"
+       + (d.insights.missing && d.insights.missing.length ? " (" + d.insights.missing.join(", ") + " unavailable)" : "") : "");
+  if (stale) $("pill").innerHTML = '<i style="background:#ffd60a;box-shadow:0 0 9px #ffd60a"></i>Sync purana';
+  if (d.insights && d.insights.simple) $("simple").textContent = d.insights.simple
+    + (d.insights.trend && has(d.insights.trend.auraDelta)
+       ? " Kal se aura " + (d.insights.trend.auraDelta >= 0 ? "+" : "") + d.insights.trend.auraDelta + "." : "");
 
   ring("ring-recovery", d.recovery, 45); ring("ring-sleep", d.sleepScore, 45);
   ring("ring-battery", d.bodyBattery, 45); ring("ring-aura", d.auraScore, 54);
@@ -294,8 +304,13 @@ async function load() {
       : "Neend ka samay: Data unavailable";
   } else tile("m-sleep", null, "");
 
-  // AI Insight — sirf asli number se
-  if (has(d.recovery) && has(d.hrvMs)) {
+  // AI Insight — engine (sync script) ka faisla pehle, warna page ka purana hisaab
+  if (d.insights && d.insights.decision && has(d.recovery)) {
+    $("insight").textContent = d.insights.decision;
+    $("insight-why").textContent = d.insights.why || "";
+    $("coach").innerHTML = (d.insights.morning || []).map((l, i) =>
+      '<div class="line"><div class="n">' + (i + 1) + '</div><div><b>' + l[0] + '</b><p>' + l[1] + '</p></div></div>').join("");
+  } else if (has(d.recovery) && has(d.hrvMs)) {
     $("insight").textContent = d.dominant === "Chandra"
       ? "Aaj dhyaan + halka din — man shaant hai, aura badhane ka sahi samay hai."
       : d.recovery >= 67 ? "Aaj shareer taiyaar hai — kaam aur sadhna dono ka din hai."
@@ -337,7 +352,14 @@ async function load() {
 
   inferredDominant = d.dominant || null; renderNostril();
   // Morning AI Coach — measured HRV/recovery/sleep/breathing se
-  if (has(d.hrvMs) && has(d.recovery) && has(d.sleepScore) && has(d.breathPerMin)) {
+  if (d.insights && d.insights.morning && d.insights.morning.length && has(d.recovery)) {
+    $("morning-head").textContent = d.recovery >= 67 ? "Subah tagdi hai bhai — aaj aura badhega"
+      : d.recovery >= 34 ? "Subah sambhal ke — halka din, gehra dhyaan" : "Subah aaram maang rahi hai";
+    $("morning-why").textContent = "HRV " + d.hrvMs + " ms · Recovery " + d.recovery + "% · Sleep " +
+      d.sleepScore + "% · Saans " + d.breathPerMin + "/min · Resting HR " + d.restingHr + " bpm — sab Garmin measured.";
+    $("morning-lines").innerHTML = d.insights.morning.slice(0, 3).map((l,i) =>
+      '<div class="line"><div class="n">' + (i+1) + '</div><div><b>' + l[0] + '</b><p>' + l[1] + '</p></div></div>').join("");
+  } else if (has(d.hrvMs) && has(d.recovery) && has(d.sleepScore) && has(d.breathPerMin)) {
     const med = d.dominant === "Chandra"
       ? ["Dhyaan: 20 min gehri saans", "Chandra pravritti (traditional) + saans " + d.breathPerMin + "/min — man pehle se shaant hai, aaj dhyaan gehra jayega."]
       : d.stress >= 50

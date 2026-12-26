@@ -34,3 +34,11 @@ Jaap tracker nahi hai.
 Ye spiritual / wellness andaza hai, **medical diagnosis nahi**.
 Garmin 165 mein skin temperature nahi hai. Supplement hamesha
 khoon test aur doctor ke baad.
+
+## Data flow (asli, static nahi)
+Garmin 165 → Garmin Connect → GitHub Actions (roz 7 AM / 7 PM IST, `scripts/sync_garmin.py`,
+key sirf `GARMIN_PERSONAL_API_KEY` secret mein) → 90 din tak ka measured data
+(HRV, saans, resting HR, stress, Body Battery, sleep) → Nadi Analysis Engine
+(history, 7/30/90 baseline, anomaly, Aura/Naadi/Chandra-Surya, AI Coach insights)
+→ `data/garmin.json` → ye page. Jo data nahi mila woh `null` / "Data unavailable" —
+fake number kabhi nahi. Measured aur traditional interpretation har jagah alag chinhit.
