@@ -115,7 +115,11 @@ def history_from_api(summaries, sleep, hrv, battery, stress):
         sc = analyse(m)
         entries.append({"date": d, **{k: m.get(k) for k in MEASURED},
                         "recovery": sc["recovery"], "auraScore": sc["auraScore"],
-                        "naadiScore": sc["naadiScore"], "_measured": m, "_scores": sc})
+                        "naadiScore": sc["naadiScore"], "strain": sc["strain"],
+                        "chandra": sc["chandra"], "surya": sc["surya"],
+                        "dominant": sc["dominant"], "dosha": sc["dosha"],
+                        "illnessRisk": sc["illnessRisk"],
+                        "_measured": m, "_scores": sc})
     return entries
 
 
@@ -173,19 +177,34 @@ def analyse(d):
 
 
 def merge_history(prev, today_iso, entry, api_entries=None):
-    """Purani history + aaj ka entry (aaj dobara sync ho toh replace)."""
-    hist = []
-    if isinstance(prev, dict) and isinstance(prev.get("history"), list):
-        hist = [h for h in prev["history"] if isinstance(h, dict) and h.get("date")]
-    elif isinstance(prev, dict) and prev.get("date") and prev.get("date") != today_iso:
-        # Pehli baar: pichhla din history mein le lo (asli measured hi)
-        hist = [{"date": prev["date"],
-                 **{k: prev.get(k) for k in MEASURED + ["recovery", "auraScore", "naadiScore"]}}]
-    merged = {h["date"]: h for h in hist}
+    """Har din auto save: purani history kabhi delete nahi hoti.
+
+    Ek date = ek entry. Dobara sync ho toh usi date ka entry fresh
+    measured data se update hota hai, duplicate nahi banta. Aakhri
+    365 din (poora saal) save rehte hain.
+    """
+    merged = {}
+    if isinstance(prev, dict):
+        if isinstance(prev.get("history"), list):
+            for h in prev["history"]:
+                if isinstance(h, dict) and h.get("date"):
+                    try:
+                        date.fromisoformat(str(h["date"])[:10])
+                    except ValueError:
+                        continue
+                    merged[str(h["date"])[:10]] = h
+        # Top-level din bhi save karo — chahe history khaali ho ya
+        # wahi date ho (pehla sync history ke bina aaya tha).
+        if prev.get("date"):
+            keep = MEASURED + ["recovery", "auraScore", "naadiScore", "strain",
+                               "chandra", "surya", "dominant", "dosha", "illnessRisk"]
+            merged.setdefault(str(prev["date"])[:10],
+                              {"date": str(prev["date"])[:10],
+                               **{k: prev.get(k) for k in keep}})
     for e in (api_entries or []):  # API asli source hai, usi ka din jeetega
         merged[e["date"]] = {k: v for k, v in e.items() if not k.startswith("_")}
     merged[today_iso] = entry
-    return [merged[d] for d in sorted(merged)][-120:]
+    return [merged[d] for d in sorted(merged)][-365:]
 
 
 def baselines(history, today_iso):
@@ -278,7 +297,10 @@ def build_output(prev, measured, today_iso, synced_at, api_entries=None):
     entry = {"date": today_iso,
              **{k: measured.get(k) for k in MEASURED},
              "recovery": scores["recovery"], "auraScore": scores["auraScore"],
-             "naadiScore": scores["naadiScore"]}
+             "naadiScore": scores["naadiScore"], "strain": scores["strain"],
+             "chandra": scores["chandra"], "surya": scores["surya"],
+             "dominant": scores["dominant"], "dosha": scores["dosha"],
+             "illnessRisk": scores["illnessRisk"]}
     history = merge_history(prev, today_iso, entry, api_entries)
     bases = baselines(history, today_iso)
     return {
@@ -289,6 +311,11 @@ def build_output(prev, measured, today_iso, synced_at, api_entries=None):
         **{k: (round(v, 1) if isinstance(v, float) else v) for k, v in measured.items()},
         **scores,
         "history": history,
+        "historyMeta": {"savedDays": len(history),
+                        "firstDate": history[0]["date"] if history else None,
+                        "lastDate": history[-1]["date"] if history else None,
+                        "autoSave": "Roz subah 7 + shaam 7 baje IST auto sync; "
+                                    "har date ka data history mein save hota hai (365 din)."},
         "baselines": bases,
         "insights": build_insights(measured, scores, history, bases),
         "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = "

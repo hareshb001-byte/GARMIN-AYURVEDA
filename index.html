@@ -105,6 +105,24 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:29px;font-weight:700;le
 .sugg .ic{width:34px;height:34px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(22,231,140,.12);border:1px solid rgba(212,175,55,.28)}
 .sugg b{font-size:15px;display:block}
 .sugg small{color:#a7b8ad;font-size:12.5px;line-height:1.5;display:block;margin-top:3px}
+.mtabs{display:flex;gap:7px;margin-top:14px}
+.mtabs button{flex:1;background:rgba(10,40,27,.85);border:1px solid rgba(212,175,55,.28);color:#b9cfc0;border-radius:99px;padding:8px 4px;font-size:11.5px;font-weight:800;cursor:pointer}
+.mtabs button.on{background:linear-gradient(90deg,#f3d27a,#16e78c);color:#04120c;border-color:transparent}
+.hlist{margin-top:8px;max-height:430px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.hrow{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid rgba(212,175,55,.14)}
+.hrow:last-child{border-bottom:0}
+.hdate{width:52px;flex:none;text-align:center;background:rgba(10,40,27,.85);border:1px solid rgba(212,175,55,.25);border-radius:14px;padding:8px 2px;height:fit-content}
+.hdate b{font-size:17px;display:block;line-height:1.1}
+.hdate small{color:#8e8e93;font-size:9.5px;font-weight:800;text-transform:uppercase}
+.hmain{flex:1;min-width:0}
+.hmain .top2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hmain .top2 b{font-size:14.5px}
+.hmain .top2 span{color:#f3d27a;font-weight:900;font-size:16px;white-space:nowrap}
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.hgrid div{background:rgba(10,40,27,.7);border-radius:10px;padding:6px 4px;text-align:center}
+.hgrid b{font-size:13px;display:block}
+.hgrid small{color:#8e8e93;font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.hsub{color:#8e8e93;font-size:11px;margin-top:7px;line-height:1.5}
 .foot{color:#636366;font-size:11px;line-height:1.6;text-align:center;margin-top:22px}
 /* bottom nav — WHOOP style */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:rgba(5,24,16,.93);backdrop-filter:blur(18px);border-top:1px solid rgba(212,175,55,.32);z-index:9;display:flex;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
@@ -194,10 +212,17 @@ nav a.on{color:#f3d27a}
     </div>
   </section>
 
-  <section class="card rise d5">
-    <h2>Aura Trend <span class="tag" id="trend-tag">Baseline ban raha hai</span></h2>
+  <section class="card rise d5" id="history">
+    <h2>Roz ka Data · History <span class="tag" id="trend-tag">Auto save</span></h2>
+    <div class="mtabs" id="mtabs">
+      <button type="button" data-m="auraScore" class="on">Aura</button>
+      <button type="button" data-m="recovery">Recovery</button>
+      <button type="button" data-m="sleepScore">Sleep</button>
+      <button type="button" data-m="hrvMs">HRV</button>
+    </div>
     <div class="trend" id="trend"></div>
-    <p class="note" id="trend-note">Roz auto sync se asli bar badhega — peeche ka fake trend nahi dikhayenge.</p>
+    <p class="note" id="trend-note">Har din ka Garmin data auto save hota hai — date-wise neeche dikhega.</p>
+    <div class="hlist" id="hlist"></div>
   </section>
 
   <p class="foot">Sirf Garmin Forerunner 165 · Roz subah 7 + shaam 7 baje auto sync<br>Measured data Garmin ka hai · Aura/Naadi/Dosha traditional interpretation hai, medical diagnosis nahi.</p>
@@ -207,6 +232,7 @@ nav a.on{color:#f3d27a}
   <a href="#" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
   <a href="#health"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Health</a>
   <a href="#nadi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 13A8.5 8.5 0 1 1 11 4a7 7 0 0 0 9 9z"/></svg>Nadi</a>
+  <a href="#history"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>History</a>
 </nav>
 
 <script>
@@ -331,19 +357,52 @@ function render(d){
   }));
   if(dosha){$("p-vata").textContent=dosha.vata+"%";$("p-pitta").textContent=dosha.pitta+"%";$("p-kapha").textContent=dosha.kapha+"%";
     $("dosha-note").textContent="Aaj "+dosha.dominant+" pravritti zyada hai. Manual kuch nahi — HRV, saans, stress, neend aur Body Battery pattern se auto bana hai. Paramparik andaza hai, medical diagnosis nahi.";}
-  /* trend */
-  const hist=(Array.isArray(d.history)?d.history:[]).filter(x=>num(x.auraScore)!==null).slice(-7);
-  const cols=hist.length?hist:(num(d.auraScore)!==null?[{date:d.date,auraScore:d.auraScore}]:[]);
-  $("trend").innerHTML=cols.map((x,i)=>{
-    const day=x.date?new Date(x.date+"T00:00:00").toLocaleDateString("en-IN",{weekday:"narrow"}):"";
-    return '<div class="col'+(i===cols.length-1?" today":"")+'"><i data-h="'+clamp(x.auraScore,4,100)+'"></i><small>'+day+" "+x.auraScore+'</small></div>';
-  }).join("")||'<p class="note">Data unavailable — pehla sync hote hi trend banega.</p>';
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    document.querySelectorAll(".trend .col i").forEach(el=>el.style.height=el.dataset.h+"%");
+  /* roz ka data — date-wise history chart + list (auto save) */
+  let histAll=(Array.isArray(d.history)?d.history:[])
+    .filter(x=>x&&x.date).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  if(!histAll.length&&d.date){ /* pehla din: top-level asli data hi aaj ki entry hai */
+    histAll=[{date:d.date,hrvMs:d.hrvMs,breathPerMin:d.breathPerMin,restingHr:d.restingHr,
+      stress:d.stress,bodyBattery:d.bodyBattery,sleepScore:d.sleepScore,sleepMinutes:d.sleepMinutes,
+      steps:d.steps,recovery:d.recovery,auraScore:d.auraScore,naadiScore:d.naadiScore,
+      strain:str,chandra:d.chandra,surya:d.surya,dominant:d.dominant,dosha:dosha}];
+  }
+  const savedDays=(d.historyMeta&&num(d.historyMeta.savedDays)!==null)?d.historyMeta.savedDays:histAll.length;
+  $("trend-tag").textContent=savedDays+" din save · auto";
+  const MET={auraScore:["Aura",100],recovery:["Recovery",100],sleepScore:["Sleep",100],hrvMs:["HRV",100]};
+  function drawChart(metric){
+    const cols=histAll.filter(x=>num(x[metric])!==null).slice(-14);
+    const max=metric==="hrvMs"?Math.max(60,...cols.map(x=>x[metric])):100;
+    $("trend").innerHTML=cols.map((x,i)=>{
+      const dt=new Date(x.date+"T00:00:00");
+      const lab=dt.toLocaleDateString("en-IN",{day:"numeric"})+" "+dt.toLocaleDateString("en-IN",{month:"short"});
+      return '<div class="col'+(i===cols.length-1?" today":"")+'" title="'+x.date+'"><i data-h="'+clamp(x[metric]/max*100,4,100)+'"></i><small>'+lab+"<br>"+x[metric]+'</small></div>';
+    }).join("")||'<p class="note">Data unavailable — pehla sync hote hi chart banega.</p>';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      document.querySelectorAll(".trend .col i").forEach(el=>el.style.height=el.dataset.h+"%");
+    }));
+    $("trend-note").textContent="Pichhle "+cols.length+" din ka "+MET[metric][0]+" chart · kul "+savedDays+" din save hai. Roz subah 7 + shaam 7 baje auto sync se naya din judta hai — purana data delete nahi hota.";
+  }
+  drawChart("auraScore");
+  document.querySelectorAll("#mtabs button").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("#mtabs button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");drawChart(b.dataset.m);
   }));
-  const b7=d.baselines&&d.baselines["7"];
-  if(b7)$("trend-tag").textContent=b7.ready?"7-din baseline taiyaar":"Baseline "+b7.daysCollected+"/7 din";
-  if(cols.length>1)$("trend-note").textContent="Pichhle "+cols.length+" din ka asli Aura — roz auto sync se badhta hai.";
+  const cell=(v,lab)=>'<div><b>'+(num(v)===null?"—":v)+'</b><small>'+lab+'</small></div>';
+  $("hlist").innerHTML=histAll.slice().reverse().map(x=>{
+    const dt=new Date(x.date+"T00:00:00");
+    const dlab=dt.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    const sleepT=num(x.sleepMinutes)!==null&&x.sleepMinutes>0?Math.floor(x.sleepMinutes/60)+"h "+(x.sleepMinutes%60)+"m neend":"neend ka samay unavailable";
+    const extra=[x.dominant?x.dominant+" nadi":null,
+      x.dosha&&x.dosha.dominant?x.dosha.dominant+" pravritti":null,
+      num(x.strain)!==null?"Strain "+x.strain+"/21":null,
+      num(x.steps)!==null&&x.steps>0?x.steps.toLocaleString("en-IN")+" steps":null].filter(Boolean).join(" · ");
+    return '<div class="hrow"><div class="hdate"><b>'+dt.getDate()+'</b><small>'+
+      dt.toLocaleDateString("en-IN",{month:"short"})+" "+dt.toLocaleDateString("en-IN",{weekday:"short"})+'</small></div>'+
+      '<div class="hmain"><div class="top2"><b>'+dlab+'</b><span>Aura '+(num(x.auraScore)===null?"—":x.auraScore)+'</span></div>'+
+      '<div class="hgrid">'+cell(x.recovery,"Recovery %")+cell(x.sleepScore,"Sleep %")+cell(x.hrvMs,"HRV ms")+cell(x.restingHr,"Rest HR")+
+      cell(x.breathPerMin,"Saans /min")+cell(x.stress,"Stress")+cell(x.bodyBattery,"Body Batt")+cell(x.naadiScore,"Naadi")+'</div>'+
+      '<p class="hsub">'+sleepT+(extra?" · "+extra:"")+'</p></div></div>';
+  }).join("")||'<p class="note">Data unavailable — watch sync hote hi pehla din yahan save dikhega.</p>';
 }
 fetch("data/garmin.json",{cache:"no-store"})
   .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
