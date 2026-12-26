@@ -99,6 +99,12 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:29px;font-weight:700;le
 .kpi{background:rgba(10,40,27,.85);border:1px solid rgba(212,175,55,.20);border-radius:16px;padding:13px 10px;text-align:center}
 .kpi b{font-size:22px;font-weight:800;display:block;letter-spacing:-.02em}
 .kpi small{color:#8e8e93;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:4px}
+.sugg{list-style:none;margin-top:6px}
+.sugg li{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid rgba(212,175,55,.14)}
+.sugg li:last-child{border-bottom:0;padding-bottom:2px}
+.sugg .ic{width:34px;height:34px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(22,231,140,.12);border:1px solid rgba(212,175,55,.28)}
+.sugg b{font-size:15px;display:block}
+.sugg small{color:#a7b8ad;font-size:12.5px;line-height:1.5;display:block;margin-top:3px}
 .foot{color:#636366;font-size:11px;line-height:1.6;text-align:center;margin-top:22px}
 /* bottom nav — WHOOP style */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;background:rgba(5,24,16,.93);backdrop-filter:blur(18px);border-top:1px solid rgba(212,175,55,.32);z-index:9;display:flex;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
@@ -155,6 +161,12 @@ nav a.on{color:#f3d27a}
       <div class="val"><b id="v-str">–</b><small>/ 21</small></div></div>
       <p class="lab" style="color:#38bdf8">Strain</p><p class="st" id="s-str">—</p>
     </div>
+  </section>
+
+  <section class="card rise d3" id="suggestion">
+    <h2>Aaj ka Suggestion <span class="tag">Data se auto</span></h2>
+    <ul class="sugg" id="sugg"></ul>
+    <p class="note">Ye salah aaj ke asli Garmin number — Recovery, Sleep, HRV aur dosha pattern — se auto banti hai. Dosha paramparik andaza hai, medical diagnosis nahi.</p>
   </section>
 
   <section class="card rise d3" id="health">
@@ -227,6 +239,24 @@ function doshaOf(d){
   let vata=Math.round(v/t*100),pitta=Math.round(p/t*100),kapha=100-vata-pitta;
   return{vata,pitta,kapha,dominant:vata>=pitta&&vata>=kapha?"Vata":pitta>=kapha?"Pitta":"Kapha"};
 }
+
+function suggestionsOf(d,rec,slp,str,dosha){
+  const out=[],hrv=num(d.hrvMs);
+  if(rec===null)out.push(["◐","Data unavailable","Recovery ka data nahi mila — watch sync karo, salah asli number se hi banegi."]);
+  else if(rec<34)out.push(["🌿","Aaj pura aaram","Recovery sirf "+rec+"% hai — bhaari kasrat chhodo, halki sair aur jaldi sona Aura badhayega."]);
+  else if(rec<67)out.push(["🌿","Aaj halka din rakho","Recovery "+rec+"% hai, sambhal ke wala zone — halki sair/dhyaan sahi, bhaari zor kal par rakho."]);
+  else out.push(["☀️","Shareer taiyaar hai","Recovery "+rec+"% hai — aaj kaam aur kasrat dono ka zor chalega, bas Strain had mein rakho."]);
+  if(slp!==null&&slp<75)out.push(["🌙","Aaj jaldi sona","Sleep score "+slp+"% hai — raat ko phone pehle band karke jaldi so jao, kal Recovery upar jayegi."]);
+  else if(slp!==null)out.push(["🌙","Neend ki lay banaye rakho","Sleep score "+slp+"% achha hai — aaj bhi wahi samay par sona, lay tootne mat do."]);
+  if(hrv!==null&&hrv<45)out.push(["🫁","Saans dheemi karo","HRV "+hrv+" ms kam hai — 10 minute dheemi gehri saans shareer ko shaant karegi."]);
+  else if(hrv!==null)out.push(["🫁","Dhyaan ka samay hai","HRV "+hrv+" ms aur saans "+(num(d.breathPerMin)!==null?d.breathPerMin+"/min":"—")+" — Chandra pravritti mein dhyaan gehra lagega."]);
+  if(dosha){
+    if(dosha.dominant==="Kapha")out.push(["🔥","Kapha santulan","Kapha "+dosha.kapha+"% zyada hai — subah ki halki dhoop aur sair susti ghataegi, khana halka rakho."]);
+    else if(dosha.dominant==="Vata")out.push(["🍵","Vata santulan","Vata "+dosha.vata+"% zyada hai — garam khana, niyamit routine aur jaldi sona man sthir karega."]);
+    else out.push(["💧","Pitta santulan","Pitta "+dosha.pitta+"% zyada hai — thanda paani, halka khana aur tez dhoop se bacho."]);
+  }
+  return out.slice(0,4);
+}
 const C=2*Math.PI*45;
 function ring(id,val,max,color){
   const arc=$(id);arc.style.strokeDasharray=C;
@@ -266,6 +296,7 @@ function render(d){
   ring("arc-str",str,21);count("v-str",str,1);
   $("s-str").textContent=str===null?"Data unavailable":str<10?"Halka din":str<15?"Beech ka zor":"Bhaari zor";
   const dosha=doshaOf(d);
+  $("sugg").innerHTML=suggestionsOf(d,rec,slp,str,dosha).map(x=>'<li><span class="ic">'+x[0]+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>').join("");
   /* health monitor */
   const rows=[
     ["HRV","Dil ki lay · zyada = achha",num(d.hrvMs),"ms","#16e78c",v=>v>=50],
