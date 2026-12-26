@@ -1,0 +1,22 @@
+{
+  "source": "garmin-personal-api",
+  "device": "Garmin Forerunner 165",
+  "date": "2026-12-27",
+  "syncedAt": "2026-12-27T04:42+05:30",
+  "hrvMs": 50,
+  "breathPerMin": 14.0,
+  "restingHr": 55,
+  "stress": 30,
+  "bodyBattery": 50,
+  "sleepScore": 70,
+  "sleepMinutes": 0,
+  "steps": 0,
+  "chandra": 58,
+  "surya": 42,
+  "dominant": "Chandra",
+  "naadiScore": 71,
+  "recovery": 62,
+  "auraScore": 68,
+  "illnessRisk": "Low",
+  "note": "Real Garmin sync. Spiritual / wellness estimate only — not a medical diagnosis."
+}
