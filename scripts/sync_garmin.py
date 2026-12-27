@@ -23,7 +23,8 @@ OUT = ROOT / "data" / "garmin.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 MEASURED = ["hrvMs", "breathPerMin", "restingHr", "stress",
             "bodyBattery", "sleepScore", "sleepMinutes", "steps"]
-EXTRA_MEASURED = ["spo2", "hrvBaselineLow", "hrvBaselineUpper"]
+EXTRA_MEASURED = ["spo2", "hrvBaselineLow", "hrvBaselineUpper",
+                  "sleepStart", "sleepEnd", "sleepStartMin", "sleepEndMin"]
 ACTIVITY_DAILY = ["activeCalories", "moderateIntensityMinutes",
                   "vigorousIntensityMinutes", "intensityMinutes",
                   "dailyDistanceKm", "floorsAscended"]
@@ -111,6 +112,23 @@ def by_date(items):
     return out
 
 
+def _clock(dto, local_key, gmt_key):
+    """Garmin sleep timestamp -> IST wall-clock (HH:MM, minute-of-day).
+
+    Local timestamp epoch mein local wall time hota hai (UTC jaise padho);
+    GMT timestamp ko IST mein badlo. Na mile toh (None, None) — fake nahi.
+    """
+    for key, tz in ((local_key, timezone.utc), (gmt_key, IST)):
+        v = at_path(dto, key)
+        if v and v > 1e11:  # epoch ms
+            t = datetime.fromtimestamp(v / 1000, tz)
+            return t.strftime("%H:%M"), t.hour * 60 + t.minute
+        if v and v > 1e8:  # epoch s (kabhi-kabhi)
+            t = datetime.fromtimestamp(v, tz)
+            return t.strftime("%H:%M"), t.hour * 60 + t.minute
+    return None, None
+
+
 def measured_for(day, night, hrv_day, battery_item, stress_item):
     """Explicit Garmin fields only; weekly/highest/component values are not today."""
     dto = night.get("dailySleepDTO") if isinstance(night, dict) else None
@@ -136,6 +154,8 @@ def measured_for(day, night, hrv_day, battery_item, stress_item):
     hrv = at_path(hrv_day, "lastNightAvg")
     if hrv is None:
         hrv = at_path(hrv_day, "hrvSummary", "lastNightAvg")
+    sleep_start, sleep_start_min = _clock(dto, "sleepStartTimestampLocal", "sleepStartTimestampGMT")
+    sleep_end, sleep_end_min = _clock(dto, "sleepEndTimestampLocal", "sleepEndTimestampGMT")
     spo2 = (at_path(dto, "averageSpO2Value") or at_path(dto, "avgSleepSpO2")
             or at_path(day, "averageSpo2"))
     _mod = valid(at_path(day, "moderateIntensityMinutes"), 0, 1440)
@@ -151,6 +171,8 @@ def measured_for(day, night, hrv_day, battery_item, stress_item):
         "sleepMinutes": int(sleep_secs // 60) if sleep_secs and 30 * 60 <= sleep_secs <= 24 * 3600 else None,
         # 0 steps adhura/no-wear data ho sakta hai — unavailable hi sach hai
         "steps": int(steps) if steps and 0 < steps <= 200000 else None,
+        "sleepStart": sleep_start, "sleepEnd": sleep_end,
+        "sleepStartMin": sleep_start_min, "sleepEndMin": sleep_end_min,
         "spo2": valid(spo2, 50, 100),
         "hrvBaselineLow": valid(at_path(hrv_day, "baseline", "balancedLow"), 5, 300),
         "hrvBaselineUpper": valid(at_path(hrv_day, "baseline", "balancedUpper"), 5, 300),
@@ -434,6 +456,36 @@ def baselines(history, today_iso):
 LABELS = {"hrvMs": "HRV", "breathPerMin": "Saans rate", "restingHr": "Resting heart rate",
           "stress": "Stress", "bodyBattery": "Body Battery", "sleepScore": "Sleep score",
           "sleepMinutes": "Neend ka samay", "steps": "Steps"}
+
+
+def dincharya(history):
+    """Dincharya sirf sona-uthna (Garmin auto) — khana/manual kuch nahi.
+
+    Usual bedtime/wake + lay (consistency) asli raaton se. 3 raat se
+    kam ho toh baseline ban raha hai, fake usual nahi.
+    """
+    rows = [h for h in history if isinstance(h.get("sleepStartMin"), (int, float))
+            and isinstance(h.get("sleepEndMin"), (int, float))][-14:]
+    out = {"nights": len(rows), "ready": len(rows) >= 3,
+           "lastBedtime": rows[-1].get("sleepStart") if rows else None,
+           "lastWake": rows[-1].get("sleepEnd") if rows else None,
+           "usualBedtime": None, "usualWake": None,
+           "consistency": None, "label": "Baseline ban raha hai",
+           "tonightTarget": None,
+           "note": "Sirf sona-uthna Garmin se auto hai; khana auto nahi hota, isliye yahan nahi hai."}
+    if not out["ready"]:
+        return out
+    bed = [(h["sleepStartMin"] + 720) % 1440 for h in rows]  # aadhi raat paar safe
+    wake = [h["sleepEndMin"] for h in rows]
+    fmt = lambda m: f"{int(m // 60) % 24:02d}:{int(round(m % 60)) % 60:02d}"
+    out["usualBedtime"] = fmt((median(bed) - 720) % 1440)
+    out["usualWake"] = fmt(median(wake))
+    spread = (pstdev(bed) + pstdev(wake)) / 2
+    score = round(clamp(100 - spread * 1.2, 0, 100))
+    out["consistency"] = score
+    out["label"] = "Pakki lay ✦" if score >= 80 else "Theek lay" if score >= 60 else "Lay tooti hui"
+    out["tonightTarget"] = out["usualBedtime"]
+    return out
 
 
 def build_insights(d, scores, history, bases):

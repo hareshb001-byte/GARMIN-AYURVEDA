@@ -194,6 +194,22 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
     <div class="action" id="sleep-action"><b>Aaj raat ka lakshya</b>Data aate hi salah banegi.</div>
   </section>
 
+  <section class="card glass sleep-card reveal" id="dincharya">
+    <h2>🌅 Dincharya <span class="tag">Sona · Uthna auto</span></h2>
+    <p class="lead">Sirf <b>sona aur uthna</b> Garmin se auto track hota hai. Khana auto nahi hota — isliye yahan nahi hai, manual kuch nahi.</p>
+    <div class="kpis">
+      <div class="kpi"><b id="d-bed">–</b><small>Kal raat soye</small></div>
+      <div class="kpi"><b id="d-wake">–</b><small>Subah uthe</small></div>
+      <div class="kpi"><b id="d-lay">–</b><small>Sona-uthna lay</small></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="d-usual-bed">–</b><small>Usual sona</small></div>
+      <div class="kpi"><b id="d-usual-wake">–</b><small>Usual uthna</small></div>
+      <div class="kpi"><b id="d-nights">–</b><small>Raatein track</small></div>
+    </div>
+    <div class="action" id="d-action"><b>Aaj raat ka samay</b>Data aate hi lakshya banega.</div>
+  </section>
+
   <section class="card glass signal-card reveal" id="signal">
     <h2>🛡️ Bimari Early Signal <span class="tag warn" id="signal-tag">Baseline</span></h2>
     <p class="lead">Ek number se nahi — <b>HRV, dil, saans, neend, stress, urja</b> apne usual se ek saath badle toh pehla sanket milta hai.</p>
@@ -308,7 +324,8 @@ function render(d){
     .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
   if(!hist.length&&d.date)hist=[{date:d.date,hrvMs:d.hrvMs,breathPerMin:d.breathPerMin,
     restingHr:d.restingHr,stress:d.stress,bodyBattery:d.bodyBattery,sleepScore:d.sleepScore,
-    sleepMinutes:d.sleepMinutes,steps:d.steps,recovery:d.recovery,illnessRisk:d.illnessRisk}];
+    sleepMinutes:d.sleepMinutes,steps:d.steps,recovery:d.recovery,illnessRisk:d.illnessRisk,
+    sleepStart:d.sleepStart,sleepEnd:d.sleepEnd,sleepStartMin:d.sleepStartMin,sleepEndMin:d.sleepEndMin}];
   const u={sleep:usualOf(hist,d.date,"sleepScore"),sleepMin:usualOf(hist,d.date,"sleepMinutes"),
     hrv:usualOf(hist,d.date,"hrvMs"),rhr:usualOf(hist,d.date,"restingHr"),
     breath:usualOf(hist,d.date,"breathPerMin"),stress:usualOf(hist,d.date,"stress"),
@@ -375,6 +392,37 @@ function render(d){
     :slp<75?"Aaj 30 minute pehle sona, raat ka khana halka aur jaldi. Neend sudhregi toh growth apne aap badhegi."
     :slp<85?"Wahi samay par sona jo kal tha — lay hi neend ko perfect banati hai."
     :"Neend mast hai. Bas wahi samay pakad ke rakho, lay tootne mat do.");
+
+  /* Dincharya — sirf sona-uthna, Garmin auto; khana/manual nahi */
+  (function(){
+    const rows=hist.filter(x=>num(x.sleepStartMin)!==null&&num(x.sleepEndMin)!==null).slice(-14);
+    const last=rows[rows.length-1];
+    const fmtMin=m=>{m=((Math.round(m)%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60;
+      const ap=h<12?"AM":"PM";let h12=h%12||12;return h12+":"+(mm<10?"0":"")+mm+" "+ap;};
+    const fmtStr=t=>{if(!t)return null;const[a,b]=String(t).split(":").map(Number);
+      return isFinite(a)&&isFinite(b)?fmtMin(a*60+b):null;};
+    $("d-bed").textContent=last?(fmtStr(last.sleepStart)||fmtMin(last.sleepStartMin)):"Data unavailable";
+    $("d-wake").textContent=last?(fmtStr(last.sleepEnd)||fmtMin(last.sleepEndMin)):"Data unavailable";
+    $("d-nights").textContent=rows.length?rows.length+" raat":"–";
+    if(rows.length>=3){
+      const med=a=>{a=[...a].sort((x,y)=>x-y);return a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2;};
+      const sd=a=>{const m=a.reduce((s,v)=>s+v,0)/a.length;
+        return Math.sqrt(a.reduce((s,v)=>s+(v-m)*(v-m),0)/a.length);};
+      const bed=rows.map(x=>(x.sleepStartMin+720)%1440),wake=rows.map(x=>x.sleepEndMin);
+      const usualBed=(med(bed)-720+1440)%1440,usualWake=med(wake);
+      const score=Math.round(clamp(100-((sd(bed)+sd(wake))/2)*1.2,0,100));
+      $("d-usual-bed").textContent=fmtMin(usualBed);
+      $("d-usual-wake").textContent=fmtMin(usualWake);
+      $("d-lay").textContent=(score>=80?"Pakki ✦":score>=60?"Theek":"Tooti")+" · "+score+"%";
+      $("d-action").innerHTML="<b>Aaj raat ka samay</b>"+fmtMin(usualBed)+" tak so jana — wahi usual samay pakdo, lay pakki hogi toh neend aur HRV dono sudhrenge.";
+    }else{
+      $("d-usual-bed").textContent="Ban raha";$("d-usual-wake").textContent="Ban raha";
+      $("d-lay").textContent="Ban rahi";
+      $("d-action").innerHTML="<b>Aaj raat ka samay</b>"+(last
+        ?"Kal raat "+(fmtStr(last.sleepStart)||fmtMin(last.sleepStartMin))+" soye the — aaj bhi wahi samay pakdo. 3 raat poori hote hi usual sona-uthna aur lay pakki dikhegi."
+        :"Sona-uthna ka samay abhi Garmin se nahi mila — Data unavailable, fake samay nahi. Watch pehen kar soyein, subah sync se auto aa jayega.");
+    }
+  })();
 
   /* 2) Bimari early signal — usual se tulna */
   const sig=(name,desc,val,valText,state,stateText)=>({name,desc,val,valText,state,stateText});
