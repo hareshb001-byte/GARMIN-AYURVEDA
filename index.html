@@ -183,6 +183,45 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
 @media(max-width:430px){.dosha-clock-wrap{flex-direction:column}.clock-now{text-align:center;width:100%}.dosha-clock{width:214px;height:214px}}
 @media(max-width:370px){.ring-wrap{width:198px;height:198px}.big-ring svg{width:198px;height:198px}.ring-val b{font-size:66px}h1{font-size:31px}.sleep-big .num{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+
+/* ===== Gamification design (screenshot jaisa) ===== */
+body{background:#0a0d13}
+.glass{background:linear-gradient(160deg,rgba(28,33,45,.92),rgba(16,20,28,.94));border:1px solid rgba(255,255,255,.07)}
+.game{padding:20px 16px 18px;border-radius:26px;position:relative;overflow:hidden}
+.game:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 50% 38%,rgba(52,211,153,.16),transparent 65%),radial-gradient(300px 200px at 85% 0%,rgba(56,189,248,.12),transparent 60%);pointer-events:none}
+.lv-badge{position:absolute;top:16px;right:16px;background:rgba(249,115,22,.16);color:#fb923c;border:1px solid rgba(249,115,22,.35);font-weight:900;font-size:11px;letter-spacing:.12em;padding:6px 11px;border-radius:999px;z-index:2}
+.avatar-stage{position:relative;height:330px;margin-top:8px}
+.body-svg{position:absolute;left:50%;top:6px;transform:translateX(-50%);height:292px;filter:drop-shadow(0 0 26px rgba(52,211,153,.35))}
+.podium{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:190px;height:34px;border-radius:50%;border:2px solid rgba(52,211,153,.45);box-shadow:0 0 34px rgba(52,211,153,.35),inset 0 0 24px rgba(52,211,153,.25)}
+.node{position:absolute;text-align:center;z-index:2}
+.node .dot{width:46px;height:46px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:19px;background:#12161f;border:2px solid #2b3345}
+.node.on .dot{border-color:#5b8cff;box-shadow:0 0 0 3px rgba(91,140,255,.25),0 0 20px rgba(91,140,255,.5)}
+.node b{display:block;font-size:13px;margin-top:5px}
+.node small{font-size:10px;letter-spacing:.14em;color:#8b96a8;font-weight:800}
+.node-sleep{left:2px;top:44px}.node-train{right:2px;top:96px}.node-steps{left:2px;top:196px}
+.xp-line{text-align:center;color:#8b96a8;font-size:11px;font-weight:800;letter-spacing:.16em;margin-top:2px;position:relative}
+.xp-bar{height:8px;border-radius:99px;background:#232a38;overflow:hidden;margin:10px 6px 0;position:relative}
+.xp-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f97316,#fbbf24);transition:width 1.2s ease}
+.streak{text-align:center;margin-top:16px;position:relative}
+.streak .flame{font-size:34px;filter:drop-shadow(0 0 14px rgba(249,115,22,.7))}
+.streak b{font-size:44px;font-weight:900;vertical-align:-6px;margin:0 6px}
+.streak small{font-size:11px;letter-spacing:.14em;color:#cbd5e1;font-weight:900}
+.streak p{color:#93a6bb;font-size:13px;margin:6px 18px 0;line-height:1.5}
+.rings3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin-top:6px}
+.ring3 svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring3 .trk{stroke:#232a38}.ring3 .arc3{stroke-linecap:round;transition:stroke-dashoffset 1.3s ease}
+.ring3 .rv{margin-top:-66px;font-size:21px;font-weight:900;height:44px}
+.ring3 .rl{color:#aeb9ca;font-weight:700;font-size:13px}
+.ring3 .rd{font-size:11px;font-weight:800;margin-top:2px;min-height:14px}
+.hm-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hm{background:#171c27;border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:16px;display:flex;justify-content:space-between;gap:8px}
+.hm small{color:#aeb9ca;font-weight:800;font-size:13px}
+.hm b{display:block;font-size:27px;margin-top:6px}
+.hm b span{font-size:14px;color:#93a6bb}
+.hm .delta{font-size:11.5px;font-weight:800;margin-top:5px;color:#93a6bb}
+.vbar{width:9px;border-radius:99px;background:#232a38;position:relative;overflow:hidden;flex:none}
+.vbar i{position:absolute;left:0;right:0;bottom:0;border-radius:99px;transition:height 1.2s ease}
+@media(max-width:370px){.ring3 svg{width:84px;height:84px}.ring3 .rv{margin-top:-60px;font-size:18px}.avatar-stage{height:308px}.body-svg{height:268px}}
 </style>
 </head>
 <body>
@@ -235,6 +274,43 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
       <div><b id="q-confidence">–</b><small>Confidence</small></div>
       <div><b id="q-days">–</b><small>Din Save</small></div>
     </div>
+  </section>
+
+
+  <section class="card glass game reveal" id="game" aria-label="Body game">
+    <div class="lv-badge" id="lv-badge">LV 1</div>
+    <div class="avatar-stage">
+      <svg class="body-svg" viewBox="0 0 200 340" aria-hidden="true">
+<defs><linearGradient id="body-grad" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#f2c9a4"/><stop offset=".45" stop-color="#d99a6c"/><stop offset="1" stop-color="#8a5a3b"/></linearGradient></defs>
+<circle cx="100" cy="34" r="24" fill="url(#body-grad)"/>
+<path d="M76 30a24 24 0 0 1 48 0l-4-14a26 26 0 0 0-40 0z" fill="#1f2937"/>
+<path d="M100 58c-26 0-44 10-50 30l-12 62c-2 10 12 14 16 5l14-44v62l-8 128c-1 12 17 14 20 3l14-92c1-6 11-6 12 0l14 92c3 11 21 9 20-3l-8-128v-62l14 44c4 9 18 5 16-5l-12-62c-6-20-24-30-50-30z" fill="url(#body-grad)"/>
+<path d="M68 176h64l-4 44H72z" fill="#111827"/>
+<path d="M78 96c8 10 36 10 44 0M84 128h32M100 108v44" stroke="rgba(90,50,25,.45)" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>
+      <div class="podium"></div>
+      <div class="node node-sleep" id="node-sleep"><div class="dot">🌙</div><b id="node-sleep-v">–</b><small>SLEEP</small></div>
+      <div class="node node-train" id="node-train"><div class="dot">🏋️</div><b id="node-train-v">–</b><small>TRAIN</small></div>
+      <div class="node node-steps" id="node-steps"><div class="dot">🚶</div><b id="node-steps-v">–</b><small>STEPS</small></div>
+    </div>
+    <p class="xp-line" id="xp-line">XP data aate hi banega</p>
+    <div class="xp-bar"><i id="xp-fill"></i></div>
+    <div class="streak"><span class="flame">🔥</span><b id="streak-n">–</b><small>DAY<br>STREAK</small>
+      <p id="streak-p">Watch sync karo — streak asli saved dinon se banta hai, fake nahi.</p></div>
+  </section>
+
+  <section class="card glass reveal" id="rings" aria-label="Strain Recovery Sleep rings">
+    <div class="rings3">
+      <div class="ring3"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42" fill="none" stroke-width="10"/><circle class="arc3" id="ring-strain" cx="50" cy="50" r="42" fill="none" stroke="#f59e0b" stroke-width="10"/></svg><div class="rv" id="ring-strain-v">–</div><div class="rl">Strain</div><div class="rd" id="ring-strain-d"></div></div>
+      <div class="ring3"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42" fill="none" stroke-width="10"/><circle class="arc3" id="ring-rec" cx="50" cy="50" r="42" fill="none" stroke="#22c55e" stroke-width="10"/></svg><div class="rv" id="ring-rec-v">–</div><div class="rl">Recovery</div><div class="rd" id="ring-rec-d"></div></div>
+      <div class="ring3"><svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="42" fill="none" stroke-width="10"/><circle class="arc3" id="ring-sleep" cx="50" cy="50" r="42" fill="none" stroke="#5b8cff" stroke-width="10"/></svg><div class="rv" id="ring-sleep-v">–</div><div class="rl">Sleep</div><div class="rd" id="ring-sleep-d"></div></div>
+    </div>
+  </section>
+
+  <section class="card glass reveal" id="health-monitor" aria-label="Health Monitor">
+    <h2>Health Monitor <span class="tag">Garmin auto</span></h2>
+    <div class="hm-grid" id="hm-grid"></div>
   </section>
 
   <section class="card glass reveal" id="detail">
@@ -481,6 +557,54 @@ function render(d){
     :"Aaj aaram hi growth hai 🌙<small>Recovery kam hai. Bhaari zor chhodo, neend poori karo.</small>";
   $("p-sleep").textContent=slp===null?"–":slp+"%";
   $("p-hrv").textContent=hrv===null?"–":hrv+" ms";
+
+
+  /* ===== Gamification: avatar nodes, level/XP/streak, rings, health monitor =====
+     Sab asli Garmin/history data se. XP = har saved din 100 XP. */
+  (function(){
+    const days=hist.length;
+    const xp=days*100, level=1+Math.floor(xp/700), inLevel=xp%700;
+    $("lv-badge").textContent="LV "+level+(level>=5?" WARRIOR":level>=3?" KINDLING":" SHURUAAT");
+    $("xp-line").textContent=days?(700-inLevel)+" XP TO LEVEL "+(level+1)+" · "+days+" din save":"XP data aate hi banega";
+    requestAnimationFrame(()=>{$("xp-fill").style.width=(inLevel/700*100)+"%";});
+    let streak=0;
+    if(hist.length){streak=1;for(let i=hist.length-1;i>0;i--){if(dayDiff(hist[i].date,hist[i-1].date)===1)streak++;else break;}}
+    $("streak-n").textContent=hist.length?streak:"–";
+    $("streak-p").textContent=!hist.length?"Watch sync karo — streak asli saved dinon se banta hai, fake nahi."
+      :streak>=3?"Momentum ban raha hai bhai 🔥 Roz watch pehen kar sona, streak tootne mat do."
+      :"Ek aur din data aaya toh streak badhega. Aaj watch pehen kar sona.";
+    const setNode=(id,vid,val,on)=>{$(vid).textContent=val;$(id).classList.toggle("on",!!on);};
+    setNode("node-sleep","node-sleep-v",d.sleepMinutes!==null?fmtSleepMin(d.sleepMinutes):slp!==null?slp+"%":"–",slp!==null);
+    const trained=Array.isArray(d.exercises)&&d.exercises.length>0;
+    setNode("node-train","node-train-v",trained?"Done ✓":"Not yet",trained);
+    setNode("node-steps","node-steps-v",d.steps!==null?Number(d.steps).toLocaleString("en-IN"):"–",d.steps!==null);
+    const C3=2*Math.PI*42;
+    const setRing=(id,vid,pct,txt,delta,color)=>{
+      const el=$(id);el.style.strokeDasharray=C3;el.style.strokeDashoffset=C3;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.strokeDashoffset=pct===null?C3:C3*(1-clamp(pct/100,0,1));}));
+      $(vid).textContent=txt;
+      const dd=$(id+"-d");dd.textContent=delta||"";dd.style.color=color||"#93a6bb";
+    };
+    const recUsual=usualOf(hist,d.date,"recovery");
+    setRing("ring-strain","ring-strain-v",str===null?null:str/21*100,str===null?"–":Math.round(str/21*100)+"%",str===null?"Data unavailable":str+"/21","#f59e0b");
+    setRing("ring-rec","ring-rec-v",rec,rec===null?"–":rec+"%",
+      rec!==null&&recUsual?((rec-Math.round(recUsual.value)>=0?"↑ +":"↓ ")+(rec-Math.round(recUsual.value))+" usual se"):"",rec!==null&&recUsual&&rec>=recUsual.value?"#22c55e":"#f87171");
+    setRing("ring-sleep","ring-sleep-v",slp,slp===null?"–":slp+"%",d.sleepMinutes!==null?fmtSleepMin(d.sleepMinutes):"","#5b8cff");
+    const hm=[
+      ["〰️ HRV",hrv,"ms",u.hrv,"#22c55e",v=>clamp(v/120*100,4,100)],
+      ["♥ RHR",num(d.restingHr),"bpm",u.rhr,"#f87171",v=>clamp(v/100*100,4,100)],
+      ["🚶 Steps",d.steps,"",usualOf(hist,d.date,"steps"),"#f59e0b",v=>clamp(v/10000*100,4,100)],
+      ["🫁 RR",num(d.breathPerMin),"/min",u.breath,"#2dd4bf",v=>clamp(v/25*100,4,100)],
+      ["🌡️ Stress",num(d.stress),"",u.stress,"#a78bfa",v=>clamp(v,4,100)],
+      ["🔋 Body Battery",num(d.bodyBattery),"%",u.battery,"#38bdf8",v=>clamp(v,4,100)]
+    ];
+    $("hm-grid").innerHTML=hm.map(([label,v,unit,us,color,fill])=>{
+      const delta=v!==null&&us?((v-us.value>=0?"↑ +":"↓ ")+(Math.round((v-us.value)*10)/10)+" usual se"):"";
+      return '<div class="hm"><div><small>'+label+'</small><b>'+(v===null?"–":(label.includes("Steps")?Number(v).toLocaleString("en-IN"):v))+
+        (v!==null&&unit?' <span>'+unit+'</span>':"")+'</b><div class="delta">'+(v===null?"Data unavailable":delta)+'</div></div>'+
+        '<div class="vbar"><i style="height:'+(v===null?0:fill(v))+'%;background:'+color+'"></i></div></div>';
+    }).join("");
+  })();
 
   /* 1) Neend perfect track */
   $("sleep-num").innerHTML=slp===null?"–":slp+"<small>% score</small>";
