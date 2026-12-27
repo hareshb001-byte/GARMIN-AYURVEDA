@@ -139,14 +139,6 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
 .win{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
 .win div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:12px 8px;text-align:center}
 .win b{font-size:19px;display:block;color:#6ee7b7}.win small{color:#8b98ab;font-size:9.5px;font-weight:850;text-transform:uppercase;display:block;margin-top:4px;line-height:1.4}
-.chakra{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
-.chakra button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 2px;color:#fff;cursor:pointer;font-size:9px;font-weight:850}
-.chakra button i{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 6px;box-shadow:0 0 14px currentColor;animation:breathe 3.5s ease-in-out infinite}
-.chakra button.on{border-color:#6ee7b7;background:rgba(16,185,129,.18)}
-.breath-orb{width:132px;height:132px;border-radius:50%;margin:16px auto 6px;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,rgba(110,231,183,.85),rgba(14,165,233,.55) 55%,rgba(139,92,246,.35));box-shadow:0 0 44px rgba(52,211,153,.45);transition:transform 4s ease-in-out;font-weight:900}
-.breath-orb small{display:block;font-size:11px;font-weight:800;opacity:.85}
-.btnrow{display:flex;gap:8px;margin-top:12px}.btnrow button{flex:1;padding:12px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(90deg,#10b981,#0ea5e9);color:#fff;font-weight:900;cursor:pointer}
-.btnrow button.ghost{background:rgba(255,255,255,.08)}
 @media(max-width:370px){.big-ring{width:148px;height:148px}.big-ring svg{width:148px;height:148px}.big-ring .val b{font-size:50px}.charge-val{font-size:29px}h1{font-size:30px}.metric .mv{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
@@ -284,17 +276,6 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
       <p class="note" id="dosha-note">Manual kuch nahi — HRV, saans, stress, neend aur Body Battery pattern se auto. Paramparik andaza hai, diagnosis nahi.</p>
     </div>
 
-    <div class="dosha">
-      <h2>Seven Chakra <span class="tag trad">Educational · Meditation</span></h2>
-      <div class="chakra" id="chakra"></div>
-      <p class="note" id="chakra-note">Chakra tap karo — dhyaan ka kendra aur paramparik arth dikhega. Watch chakra nahi napti.</p>
-    </div>
-    <div class="dosha">
-      <h2>Guided Breathing · Meditation <span class="tag">Tracker</span></h2>
-      <div class="breath-orb" id="orb"><span id="orb-t">Taiyaar</span><small id="orb-s">4-4 saans · 2 minute</small></div>
-      <div class="btnrow"><button type="button" id="breath-start">Saans Shuru Karo</button><button type="button" class="ghost" id="breath-stop">Roko</button></div>
-      <p class="note" id="breath-note">Session phone mein save hota hai. Garmin data auto hi rehta hai.</p>
-    </div>
   </section>
 
   <p class="foot">Sirf Garmin Forerunner 165 · Roz subah 7 + shaam 7 baje auto sync<br>Measured data Garmin ka hai · Aura/Naadi/Dosha traditional interpretation hai.</p>
@@ -631,23 +612,6 @@ function render(d){
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 }
 
-const CHAKRAS=[["Muladhara","#ef4444","Jad · sthirta — pairon par dhyaan, gehri saans."],["Svadhisthana","#f97316","Pravah · bhavna — nabhi ke neeche shaant dhyaan."],["Manipura","#eab308","Agni · ichha shakti — pet par dhyaan, seedhi kamar."],["Anahata","#22c55e","Hriday · prem — chhati ke beech karuna dhyaan."],["Vishuddha","#38bdf8","Kantha · satya — gale par dhyaan, dheemi saans."],["Ajna","#6366f1","Teesri aankh · antardrishti — bhru-madhya dhyaan."],["Sahasrara","#a855f7","Shirsh · chetna — sir ke upar shaant dhyaan."]];
-$("chakra").innerHTML=CHAKRAS.map((c,i)=>'<button type="button" data-i="'+i+'" style="color:'+c[1]+'"><i style="background:'+c[1]+'"></i><span style="color:#fff">'+c[0].slice(0,4)+'</span></button>').join("");
-document.querySelectorAll("#chakra button").forEach(b=>b.addEventListener("click",()=>{
-  document.querySelectorAll("#chakra button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
-  const c=CHAKRAS[Number(b.dataset.i)];$("chakra-note").textContent=c[0]+" — "+c[2]+" Paramparik shiksha hai, watch se napaa nahi jata.";
-}));
-let breathTimer=null,breathSec=0;
-function breathDone(){try{const k="nadived-breath-sessions";const a=JSON.parse(localStorage.getItem(k)||"[]");a.push(new Date().toISOString());localStorage.setItem(k,JSON.stringify(a.slice(-365)));
-  $("breath-note").textContent="Session save ho gaya · kul "+a.length+" session. Roz ka abhyaas Aura journey mein judta hai.";}catch(e){}}
-$("breath-start").addEventListener("click",()=>{
-  if(breathTimer)return;breathSec=0;const orb=$("orb");
-  const phase=()=>{const inh=breathSec%8<4;$("orb-t").textContent=inh?"Saans Lo":"Saans Chhodo";
-    orb.style.transform=inh?"scale(1.16)":"scale(0.92)";$("orb-s").textContent=Math.floor(breathSec/60)+":"+String(breathSec%60).padStart(2,"0")+" / 2:00";};
-  phase();breathTimer=setInterval(()=>{breathSec++;if(breathSec>=120){clearInterval(breathTimer);breathTimer=null;$("orb-t").textContent="Poora Hua";orb.style.transform="scale(1)";breathDone();return;}phase();},1000);
-});
-$("breath-stop").addEventListener("click",()=>{if(breathTimer){clearInterval(breathTimer);breathTimer=null;$("orb-t").textContent="Ruka";$("orb").style.transform="scale(1)";}});
-try{const a=JSON.parse(localStorage.getItem("nadived-breath-sessions")||"[]");if(a.length)$("breath-note").textContent="Ab tak "+a.length+" breathing session save hain. Garmin data auto hi rehta hai.";}catch(e){}
 fetch("data/garmin.json",{cache:"no-store"})
   .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(render).catch(()=>render(FALLBACK));

@@ -39,8 +39,6 @@ medical diagnosis nahi; lakshan ho toh doctor.
 - Advanced HRV + respiration pattern vs personal baseline
 - Body Battery / recovery intelligence, sleep + stress trends
 - Chandra/Surya + Vata/Pitta/Kapha traditional interpretation (alag chinhit)
-- Seven Chakra educational meditation module
 - AI Morning + Evening Wellness Reports (engine insights se)
-- Guided breathing/meditation tracker (session phone localStorage mein)
 - 7/30/90-day analytics, data quality + confidence
 - Personalized lifestyle recommendations asli data se
