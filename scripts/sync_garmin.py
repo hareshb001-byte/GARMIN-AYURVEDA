@@ -463,6 +463,25 @@ def history_from_api(summaries, sleep, hrv, battery, stress, activities=None):
                         "_measured": m, "_scores": sc})
     return entries
 
+def _merge_entry(old, new):
+    """Same date par adhura naya record poore purane ko na mitaye.
+
+    Naya non-null value jeetega; null/empty aaye toh usi date ka pehle
+    sync hua asli value bacha rahega. Alag date kabhi mix nahi hoti.
+    """
+    if not isinstance(old, dict):
+        return dict(new)
+    out = dict(old)
+    for k, v in new.items():
+        if v is None or v == [] or v == {} or v == "Data unavailable":
+            out.setdefault(k, v)
+        elif k in ("sleepMinutes", "steps") and v == 0 and out.get(k):
+            continue  # 0 = adhura/no-wear, purana asli value rakho
+        else:
+            out[k] = v
+    return out
+
+
 def merge_history(prev, today_iso, entry, api_entries=None):
     """Har din auto save: purani history kabhi delete nahi hoti.
 
@@ -488,9 +507,10 @@ def merge_history(prev, today_iso, entry, api_entries=None):
             merged.setdefault(str(prev["date"])[:10],
                               {"date": str(prev["date"])[:10],
                                **{k: prev.get(k) for k in keep}})
-    for e in (api_entries or []):  # API asli source hai, usi ka din jeetega
-        merged[e["date"]] = {k: v for k, v in e.items() if not k.startswith("_")}
-    merged[today_iso] = entry
+    for e in (api_entries or []):  # API fresh hai, par adhura record poora din na mitaye
+        clean = {k: v for k, v in e.items() if not k.startswith("_")}
+        merged[e["date"]] = _merge_entry(merged.get(e["date"]), clean)
+    merged[today_iso] = _merge_entry(merged.get(today_iso), entry)
     return [merged[d] for d in sorted(merged)][-365:]
 
 
@@ -699,7 +719,72 @@ def build_insights(d, scores, history, bases):
 
 
 
-def build_output(prev, measured, today_iso, synced_at, api_entries=None, scores=None, activities=None):
+SCORE_KEYS = ["recovery", "auraScore", "naadiScore", "strain", "chandra",
+              "surya", "dominant", "dosha", "illnessRisk", "scoreMeta"]
+
+
+def choose_top(prev, api_entries):
+    """Top par sabse naya POORA din — API aur saved history dono mein se.
+
+    Bug fix (27 Dec): API ne sirf 13 Dec ka adhura sleep record diya aur
+    purana code use hi top par rakh diya, jabki history mein 27 Dec ka
+    poora din (Recovery/HRV) safe tha. Ab purana adhura din naye poore
+    din ko kabhi peeche nahi dhakel sakta. Poora = recovery ban saka.
+    Koi poora din na ho toh sabse naya din, tie par fresh API jeetega.
+    """
+    cands = []  # (date, fresh_rank, measured, scores)
+    for e in (api_entries or []):
+        cands.append((e["date"], 1, e["_measured"], e["_scores"]))
+    if isinstance(prev, dict):
+        rows = [h for h in (prev.get("history") or []) if isinstance(h, dict) and h.get("date")]
+        if prev.get("date"):
+            rows.append(prev)
+        seen = {}
+        for h in rows:  # same date ka sabse poora record rakho
+            d = str(h["date"])[:10]
+            try:
+                date.fromisoformat(d)
+            except ValueError:
+                continue
+            if d not in seen or (h.get("recovery") is not None and seen[d].get("recovery") is None):
+                seen[d] = h
+        hist_sorted = [seen[d] for d in sorted(seen)]
+        for h in hist_sorted:
+            d = str(h["date"])[:10]
+            measured = {k: h.get(k) for k in MEASURED + EXTRA_MEASURED + ACTIVITY_DAILY}
+            if measured.get("sleepMinutes") == 0:
+                measured["sleepMinutes"] = None
+            if measured.get("steps") == 0:
+                measured["steps"] = None
+            scores = {k: h.get(k) for k in SCORE_KEYS}
+            if scores.get("recovery") is None:
+                prior = [x for x in hist_sorted if str(x["date"])[:10] < d]
+                fresh = analyse(measured, prior)
+                if fresh["recovery"] is not None:
+                    scores = fresh
+            else:
+                # Purana saved score waisa hi rakho — bina naye data ke
+                # number chup-chaap badalna sahi nahi. Sirf khaali
+                # field (strain/dosha) usi measured data se bharo.
+                if any(scores.get(k) is None for k in SCORE_KEYS):
+                    prior = [x for x in hist_sorted if str(x["date"])[:10] < d]
+                    fresh = analyse(measured, prior)
+                    for k in SCORE_KEYS:
+                        if scores.get(k) is None:
+                            scores[k] = fresh.get(k)
+                if not scores.get("scoreMeta"):
+                    scores["scoreMeta"] = {"confidence": "Low — baseline ban raha hai",
+                                           "baselineDays": 0}
+            cands.append((d, 0, measured, scores))
+    if not cands:
+        return None
+    complete = [c for c in cands if c[3].get("recovery") is not None]
+    pool = complete or cands
+    chosen = max(pool, key=lambda c: (c[0], c[1]))
+    return chosen[2], chosen[0], chosen[3]
+
+
+def build_output(prev, measured, today_iso, synced_at, api_entries=None, scores=None, activities=None, activity_date=None):
     if scores is None:
         prior = []
         if isinstance(prev, dict) and isinstance(prev.get("history"), list):
@@ -729,7 +814,7 @@ def build_output(prev, measured, today_iso, synced_at, api_entries=None, scores=
                         "autoSave": "Roz subah 7 + shaam 7 baje IST auto sync; "
                                     "har date ka data history mein save hota hai (365 din)."},
         "activities": (activities or [])[:30],
-        "activitySummary": activity_summary(activities or [], today_iso),
+        "activitySummary": activity_summary(activities or [], activity_date or today_iso),
         "baselines": bases,
         "insights": build_insights(measured, scores, history, bases),
         "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = "
@@ -779,27 +864,25 @@ def main():
 
     activities = normalize_activities(raw_activities)
     api_entries = history_from_api(summaries, sleep, hrv, battery, stress, activities)
-    chosen_scores = None
-    complete = [en for en in api_entries if en["_scores"]["recovery"] is not None]
-    if complete:  # sabse naya poora din — aaj adhura ho toh kal ka poora sach dikhega
-        chosen = complete[-1]
-        measured, data_date, chosen_scores = chosen["_measured"], chosen["date"], chosen["_scores"]
-    elif api_entries:
-        chosen = api_entries[-1]
-        measured, data_date, chosen_scores = chosen["_measured"], chosen["date"], chosen["_scores"]
-    else:  # date field na mile toh purana tareeka
-        measured = measured_for(latest(summaries), latest(sleep), latest(hrv),
-                                latest(battery), latest(stress))
-        data_date = today.isoformat()
-    e = data_date
     prev = None
     if OUT.exists():
         try:
             prev = json.loads(OUT.read_text(encoding="utf-8"))
         except Exception:
             prev = None
+    # Top = sabse naya poora din, API + saved history dono dekh kar.
+    # API sirf purana adhura din de toh top peeche nahi jayega.
+    picked = choose_top(prev, api_entries)
+    if picked:
+        measured, data_date, chosen_scores = picked
+    else:  # date field na mile toh purana tareeka
+        measured = measured_for(latest(summaries), latest(sleep), latest(hrv),
+                                latest(battery), latest(stress))
+        data_date, chosen_scores = today.isoformat(), None
+    e = data_date
     out = build_output(prev, measured, e,
-                       datetime.now(IST).isoformat(timespec="minutes"), api_entries, chosen_scores, activities)
+                       datetime.now(IST).isoformat(timespec="minutes"), api_entries,
+                       chosen_scores, activities, activity_date=today.isoformat())
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Sync ho gaya: {e} Aura {out['auraScore']} Naadi {out['naadiScore']} "

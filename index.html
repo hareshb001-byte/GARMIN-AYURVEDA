@@ -422,6 +422,16 @@ function hrvUsualRange(hist,date,current,meta){
     confidence:vals.length>=14?"High":vals.length>=7?"Pakka":"Provisional"};
 }
 function render(d){
+  /* Suraksha: top par purana adhura din aa jaye toh history ka sabse
+     naya poora din (Recovery wala) hi dikhao — 13 Dec wala bug dobara nahi. */
+  if(Array.isArray(d.history)){
+    const complete=d.history.filter(x=>x&&x.date&&num(x.recovery)!==null)
+      .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+    const best=complete[complete.length-1];
+    if(best&&(num(d.recovery)===null||String(best.date)>String(d.date||"")))
+      d={...d,...best,syncedAt:d.syncedAt,history:d.history,
+         activities:d.activities,activitySummary:d.activitySummary,insights:d.insights};
+  }
   d={...d,sleepMinutes:positive(d.sleepMinutes),steps:positive(d.steps)};
   const rec=num(d.recovery),slp=num(d.sleepScore),hrv=num(d.hrvMs),str=strainOf(d);
   let hist=(Array.isArray(d.history)?d.history:[])
@@ -450,7 +460,9 @@ function render(d){
   const synced=d.syncedAt?new Date(d.syncedAt):null;
   const ageH=synced?(Date.now()-synced.getTime())/36e5:null;
   if(ageH!==null&&ageH>36){$("sync").classList.add("stale");$("sync-t").textContent="Data purana hai";}
-  else if(synced)$("sync-t").textContent="Live · "+synced.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+  else if(synced){const todayIso=new Date().toLocaleDateString("en-CA");
+    $("sync-t").textContent="Live · "+synced.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+
+      (d.date&&d.date!==todayIso?" · data "+new Date(d.date+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"");}
   const arc=$("arc-rec"),C=2*Math.PI*99;
   arc.style.strokeDasharray=C;arc.style.strokeDashoffset=C;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
