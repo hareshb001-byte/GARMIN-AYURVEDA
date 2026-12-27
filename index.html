@@ -30,7 +30,7 @@ h3{font-family:"Playfair Display",serif;font-size:22px;font-weight:500;margin-bo
 .drow{display:grid;grid-template-columns:58px 1fr 42px;gap:10px;align-items:center;margin:14px 0;font-size:13px}
 .note{background:#eef2e8;border-radius:14px;padding:12px;font-size:12.5px;line-height:1.5}
 .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eee7d8;font-size:13px}.row:last-child{border:0}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:rgba(255,253,248,.96);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 8px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eee7d8;text-align:center;font-size:11px;color:#8a8f82}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:rgba(255,253,248,.96);display:grid;grid-template-columns:repeat(5,1fr);padding:10px 8px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eee7d8;text-align:center;font-size:11px;color:#8a8f82}
 nav a{color:inherit;text-decoration:none}nav b{display:block;font-size:19px;color:#7d9b76}
 .clickable{cursor:pointer}.clickable:active{transform:scale(.99)}
 .ayuBtn{display:block;width:100%;margin-top:14px;border:0;background:#2f5d4a;color:#fff;border-radius:14px;padding:13px;font:700 14px Inter;cursor:pointer}
@@ -62,6 +62,8 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div id="doshaRows"></div><div class="note" id="doshaNote">Data unavailable — HRV aane par dosha estimate banega.</div><button class="ayuBtn" type="button">🍃 Ayurveda Solution Dekho →</button></section>
 
 <section class="card" id="signal"><h3>Bimari Early Signal</h3><p class="mut" id="signalText">Baseline ban raha hai.</p></section>
+
+<section class="card clickable" id="doctorCard" onclick="openDoctor()"><h3>🩺 Nadi Ved Doctor</h3><p class="mut" id="docTeaser">Pura Garmin data dekh kar aaj ka gyaan — tap karo</p><button class="ayuBtn" type="button">Doctor Consult Dekho →</button></section>
 
 <section class="card" id="hafta"><h3>📅 Hafta Report</h3><p class="mut" id="haftaSub">Pichhle 7 din · asli Garmin data se</p><div id="haftaBody"><p class="mut">Data load ho raha hai…</p></div></section>
 
@@ -102,18 +104,37 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 </section>
 <p class="mut" style="text-align:center">Wellness suggestion hai, medical diagnosis nahi. Takleef zyada ho toh doctor ko dikhao.</p>
 </section>
-<footer id="foot">Nadi Ved · Asli Garmin data hi · v hafta1</footer></div>
+<section id="doctor" class="hidden">
+<button class="back" type="button" onclick="closePages()">← Wapas Today</button>
+<h1 style="margin-top:0">Nadi Ved Doctor</h1><p class="date">Pura Garmin data dekh kar · aaj ka consult</p>
+<section class="card"><p class="eyebrow">DOCTOR KA VERDICT · AAJ</p>
+<h3 id="docTitle" style="margin-top:6px">Data load ho raha hai…</h3>
+<p class="mut" id="docVerdict"></p><div id="docTags" style="margin-top:10px"></div></section>
+<section class="card"><h3>Pura Data · Doctor ne dekha</h3><div id="docData"></div></section>
+<section class="card"><h3>Kya Sahi · Kya Kam</h3><div id="docGoodBad"></div></section>
+<section class="card"><h3>Aaj Ka Plan</h3><p class="mut">Simple — sirf ye karo, aur gyaan ki jarurat nahi</p><div id="docPlan"></div></section>
+<section class="card"><h3>Kab Asli Doctor Ko Dikhao</h3>
+<div class="sol"><span>⚠️</span><div>Seene me dard, saans phoolna, behoshi jaisa lage — turant doctor / hospital.</div></div>
+<div class="sol"><span>🌡</span><div>Bukhar 2 din se zyada, ya SpO2 baar-baar 94% se neeche — doctor ko dikhao.</div></div>
+<div class="sol"><span>☾</span><div>Neend 1 hafte se roz 5 ghante se kam — doctor se baat karo.</div></div>
+<div class="note" style="margin-top:12px">Ye page tumhare Garmin data par wellness gyaan deta hai — ye asli doctor nahi hai aur medical diagnosis nahi karta. Data jo Garmin se nahi aaya, woh "Data unavailable" hi rahega, fake number nahi.</div></section>
+</section>
+<footer id="foot">Nadi Ved · Asli Garmin data hi · v doctor1</footer></div>
 
-<nav><a href="#today" onclick="closeAyurveda()"><b>❀</b>Today</a><a href="#signal" onclick="closeAyurveda()"><b>∿</b>Rhythm</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#history" onclick="closeAyurveda()"><b>◷</b>History</a></nav>
+<nav><a href="#today" onclick="closePages()"><b>❀</b>Today</a><a href="#doctor" onclick="openDoctor();return false"><b>🩺</b>Doctor</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#signal" onclick="closePages()"><b>∿</b>Rhythm</a><a href="#history" onclick="closePages()"><b>◷</b>History</a></nav>
 <script>
 const $=id=>document.getElementById(id), fmt=(v,s='')=>v==null?'–':Math.round(v)+s;
 const now=new Date(), h=now.getHours();
 $('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Haresh';
 $('date').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
 
-function openAyurveda(){document.querySelectorAll('.wrap > section, .wrap > .grid, .wrap > h1, .wrap > .date').forEach(e=>{if(e.id!=='ayurveda')e.classList.add('hidden')});$('ayurveda').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-function closeAyurveda(){document.querySelectorAll('.wrap > section, .wrap > .grid, .wrap > h1, .wrap > .date').forEach(e=>e.classList.remove('hidden'));$('ayurveda').classList.add('hidden');}
+function showOnly(id){document.querySelectorAll('.wrap > section, .wrap > .grid, .wrap > h1, .wrap > .date').forEach(e=>e.classList.toggle('hidden',e.id!==id));window.scrollTo({top:0,behavior:'smooth'});}
+function openAyurveda(){showOnly('ayurveda');}
+function openDoctor(){showOnly('doctor');}
+function closePages(){document.querySelectorAll('.wrap > section, .wrap > .grid, .wrap > h1, .wrap > .date').forEach(e=>e.classList.remove('hidden'));$('ayurveda').classList.add('hidden');$('doctor').classList.add('hidden');}
+function closeAyurveda(){closePages();}
 if(location.hash==='#ayurveda')openAyurveda();
+if(location.hash==='#doctor')openDoctor();
 function solRow(icon,text){return `<div class="sol"><span>${icon}</span><div>${text}</div></div>`}
 function renderAyurveda(d){
  const sleepLow=d.sleepMinutes!=null&&d.sleepMinutes<420, sleepVeryLow=d.sleepMinutes!=null&&d.sleepMinutes<360;
@@ -177,6 +198,53 @@ function renderHafta(d){
   :'Aaj lakshya se '+hm(goal-today)+' kam hai ('+Math.round(today/goal*100)+'% pura). Aaj raat 10:30 so jao, 6:00 utho — lakshya pura.';
  $('lakWeek').textContent=sleeps.length?('Is hafte lakshya pura: '+goalDays+'/'+sleeps.length+' din · hafta average '+hm(avg(sleeps))):'Is hafte ka neend data abhi nahi aaya.';
 }
+function renderDoctor(d){
+ const hist=(d.history||[]).filter(x=>x.date);
+ const sleep=d.sleepMinutes, score=d.sleepScore;
+ let title,verdict;
+ if(sleep!=null&&sleep<360){title='Aaj sabse badi dawa: neend';verdict='Doctor ne pura data dekha — neend sirf '+hm(sleep)+' (score '+Math.round(score||0)+'%) hai, lakshya 7h 30m se '+hm(450-sleep)+' kam. Baaki sab baad me, aaj raat jaldi sona hi ilaaj hai.';}
+ else if(sleep!=null&&sleep<450){title='Neend thodi kam, body theek hai';verdict='Neend '+hm(sleep)+' hai, lakshya se '+hm(450-sleep)+' kam. Aaj time par so jao, kal fresh uthoge.';}
+ else if(sleep!=null){title='Superb bhai, body sahi track par hai';verdict='Neend '+hm(sleep)+' lakshya par hai. Same routine rakho, yahi growth hai.';}
+ else{title='Data adhura hai';verdict='Aaj ka neend data Garmin se nahi aaya. Watch pehen ke so, subah sync ke baad pura consult milega.';}
+ if(d.hrvMs==null)verdict+=' HRV/stress/steps abhi Garmin se nahi aaye — woh aate hi consult aur pakka hoga.';
+ $('docTitle').textContent=title;$('docVerdict').textContent=verdict;
+ $('docTeaser').textContent=title+' — tap karke pura consult dekho';
+ const tags=[];
+ if(sleep)tags.push('☾ Neend '+hm(sleep)); if(score!=null)tags.push('Score '+Math.round(score)+'%');
+ tags.push(d.hrvMs!=null?'♥ HRV '+Math.round(d.hrvMs)+' ms':'♥ HRV unavailable');
+ if(d.spo2)tags.push('SpO2 '+Math.round(d.spo2)+'%'); if(d.breathPerMin)tags.push('∿ Saans '+d.breathPerMin+'/min');
+ $('docTags').innerHTML=tags.map(t=>`<span class="tag">${t}</span>`).join('');
+ const rows=[
+  ['☾ Neend',sleep?hm(sleep)+' · score '+Math.round(score||0)+'%':'Data unavailable'],
+  ['Sone–uthne ka time',(d.sleepStart||'–')+' – '+(d.sleepEnd||'–')],
+  ['♥ HRV',d.hrvMs!=null?Math.round(d.hrvMs)+' ms':'Data unavailable'],
+  ['♡ Resting HR',d.restingHr!=null?Math.round(d.restingHr)+' bpm':'Data unavailable'],
+  ['Stress',d.stress!=null?Math.round(d.stress):'Data unavailable'],
+  ['🔋 Body Battery',d.bodyBattery!=null?Math.round(d.bodyBattery):'Data unavailable'],
+  ['👣 Steps',d.steps!=null?d.steps.toLocaleString('en-IN'):'Data unavailable'],
+  ['∿ Saans',d.breathPerMin?d.breathPerMin+'/min':'Data unavailable'],
+  ['SpO2',d.spo2?Math.round(d.spo2)+'%':'Data unavailable'],
+  ['Recovery',d.recovery!=null?Math.round(d.recovery):'Data unavailable'],
+  ['📅 Data ke din',hist.length+' din save · baseline '+(hist.length>=7?'ready':hist.length+'/7 ban raha hai')]
+ ];
+ $('docData').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+ const gb=[];
+ if(sleep!=null&&sleep>=450)gb.push(solRow('✅','<b>Neend sahi</b> — lakshya pura, body repair ho rahi hai.'));
+ if(sleep!=null&&sleep<450)gb.push(solRow('⚠️','<b>Neend kam</b> — '+hm(450-sleep)+' kam hai, thakaan aur Vata badhega.'));
+ if(d.spo2&&d.spo2>=95)gb.push(solRow('✅','<b>SpO2 sahi</b> — '+Math.round(d.spo2)+'%, oxygen theek hai.'));
+ if(d.spo2&&d.spo2<95)gb.push(solRow('⚠️','<b>SpO2 kam</b> — '+Math.round(d.spo2)+'%, baar-baar aisa ho toh doctor ko dikhao.'));
+ if(d.stress!=null&&d.stress>50)gb.push(solRow('⚠️','<b>Stress zyada</b> — '+Math.round(d.stress)+', aaj halka rakho.'));
+ if(d.steps!=null&&d.steps<4000)gb.push(solRow('⚠️','<b>Steps kam</b> — khane ke baad walk karo.'));
+ if(d.hrvMs==null)gb.push(solRow('ℹ️','<b>HRV data nahi aaya</b> — watch pehen ke so, Garmin app sync rakho.'));
+ $('docGoodBad').innerHTML=gb.join('')||solRow('✅','Koi badi kamzori nahi dikhi.');
+ const plan=[];
+ plan.push(solRow('☾','<b>Aaj 10:30 so jao</b> — phone 30 min pehle band, room andhera.'));
+ plan.push(solRow('🚶','<b>Shaam 20 min walk</b> — halki walk, neend gehri hogi.'));
+ plan.push(solRow('🍲','<b>Halka garam khana</b> — raat ka khana sone se 2–3 ghante pehle, dopahar baad caffeine band.'));
+ plan.push(solRow('🌬','<b>Slow saans 5 min</b> — sone se pehle, mann shaant hoga.'));
+ plan.push(solRow('⌚','<b>Watch pehen ke so</b> — kal HRV/stress aayega, consult pakka hoga.'));
+ $('docPlan').innerHTML=plan.join('');
+}
 fetch('data/garmin.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  $('sync').textContent='● Synced '+(d.syncedAt?new Date(d.syncedAt).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'');
  const rec=d.recovery; $('rec').textContent=fmt(rec); $('ring').style.setProperty('--p',rec||0);
@@ -199,6 +267,6 @@ fetch('data/garmin.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const hist=(d.history||[]).slice().reverse();
  $('signalText').textContent=hist.length<7?`Baseline ban raha hai — ${hist.length}/7 din. 7 din ke baad early signal pakka hoga.`:(d.illnessRisk?('Signal: '+d.illnessRisk):'Koi bada badlav nahi dikha.');
  $('hist').innerHTML=hist.length?hist.map(x=>`<div class="row"><span>${x.date}</span><span>Neend ${fmt(x.sleepScore,'%')} · ${x.sleepMinutes?Math.floor(x.sleepMinutes/60)+'h '+String(x.sleepMinutes%60).padStart(2,'0')+'m':'–'} · HRV ${fmt(x.hrvMs)}</span></div>`).join(''):'<p class="mut">Data unavailable</p>';
- renderAyurveda(d); renderHafta(d);
+ renderAyurveda(d); renderHafta(d); renderDoctor(d);
 }).catch(()=>{$('sync').textContent='Data unavailable';$('recTitle').textContent='Data load nahi hua.';});
 </script></body></html>
