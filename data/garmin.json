@@ -2,8 +2,8 @@
   "source": "garmin-personal-api",
   "device": "Garmin Forerunner 165",
   "date": "2026-12-27",
-  "syncedAt": "2026-12-27T23:22+05:30",
-  "lastSyncAttemptAt": "2026-12-27T23:22+05:30",
+  "syncedAt": "2026-12-28T00:39+05:30",
+  "lastSyncAttemptAt": "2026-12-28T00:39+05:30",
   "dataDate": "2026-12-27",
   "hrvMs": 64.0,
   "breathPerMin": 13.0,
@@ -1805,39 +1805,39 @@
       "daysNeeded": 7,
       "windowDays": 14,
       "ready": true,
-      "hrvMs": 47.0,
-      "breathPerMin": 15.0,
+      "hrvMs": 64.0,
+      "breathPerMin": 13.0,
       "restingHr": 71.0,
-      "sleepScore": 65.0,
-      "recovery": 61,
-      "auraScore": 64
+      "sleepScore": 52.0,
+      "recovery": 75,
+      "auraScore": 76
     },
     "30": {
-      "daysCollected": 30,
+      "daysCollected": 31,
       "daysNeeded": 14,
       "windowDays": 45,
       "ready": true,
-      "hrvMs": 47.0,
-      "breathPerMin": 15.0,
-      "restingHr": 69.0,
-      "sleepScore": 65.0,
-      "recovery": 61,
-      "auraScore": 64
+      "hrvMs": 55.5,
+      "breathPerMin": 14.0,
+      "restingHr": 68.5,
+      "sleepScore": 58.5,
+      "recovery": 68.0,
+      "auraScore": 70.0
     },
     "90": {
-      "daysCollected": 30,
+      "daysCollected": 31,
       "daysNeeded": 30,
       "windowDays": 120,
       "ready": true,
-      "hrvMs": 47.0,
-      "breathPerMin": 15.0,
-      "restingHr": 69.0,
-      "sleepScore": 65.0,
-      "recovery": 61,
-      "auraScore": 64
+      "hrvMs": 55.5,
+      "breathPerMin": 14.0,
+      "restingHr": 68.5,
+      "sleepScore": 58.5,
+      "recovery": 68.0,
+      "auraScore": 70.0
     },
     "anomaly": {
-      "ready": true,
+      "ready": false,
       "flags": []
     }
   },
@@ -1894,7 +1894,7 @@
     ],
     "simple": "Aaj 3 baat mein: Recovery 75% matlab shareer taiyaar hai, neend 52%, aur nadi Chandra (traditional andaza).",
     "trend": {
-      "hrvVs7DayAvg": 17.0
+      "hrvVs7DayAvg": 0.0
     },
     "morningReport": "Recovery 75% · Sleep 52% · HRV 64 ms · saans 13/min. Shareer taiyaar hai. Traditional: Chandra nadi.",
     "eveningReport": "Strain 5.2 / 21 · Body Battery 43 · stress 16. Neend ki lay banaye rakho.",
@@ -1971,5 +1971,5 @@
     }
   },
   "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = traditional interpretation, medical diagnosis nahi. Jo data nahi mila woh null hai — fake number kabhi nahi.",
-  "dataNote": "Data 2026-12-27 ka hai; aakhri sync try 2026-12-27T23:22+05:30."
+  "dataNote": "Data 2026-12-27 ka hai, aaj (2026-12-28) ka naya poora din Garmin se nahi aaya. Watch ko Garmin app se sync karo; agle auto sync (subah 7 / shaam 7 IST) mein naya data ayega."
 }
