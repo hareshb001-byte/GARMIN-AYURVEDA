@@ -132,6 +132,7 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(sa
 nav a{flex:1;text-align:center;color:#8b98ab;text-decoration:none;font-size:10.5px;font-weight:850;letter-spacing:.05em;padding:5px 0;border-radius:19px;transition:all .25s ease}
 nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-gradient(145deg,rgba(16,185,129,.30),rgba(14,165,233,.22))}
 
+.diet-water{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px;border-radius:20px;background:linear-gradient(135deg,rgba(14,165,233,.18),rgba(16,185,129,.12));border:1px solid rgba(125,211,252,.35)}.diet-water b{font-size:26px;display:block}.diet-water small{color:#aeb9c8;font-size:12px;line-height:1.55;display:block}.diet-water .drop{font-size:30px}
 .rep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .rep div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:14px}
 .rep b{font-size:14px;display:block}.rep small{color:#aeb9c8;font-size:12px;line-height:1.6;display:block;margin-top:6px}
@@ -224,6 +225,13 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
     <p class="note">Salah aaj ke asli Garmin number aur apne usual se badlav par banti hai. Ye wellness guidance hai, medical diagnosis nahi.</p>
   </section>
 
+
+  <section class="card reveal" id="diet">
+    <h2>Aaj ka Diet · Paani <span class="tag">HRV + Stress se auto</span></h2>
+    <div class="diet-water"><span class="drop">💧</span><div><b id="water-target">–</b><small id="water-note">Data load ho raha hai…</small></div></div>
+    <ul class="sugg" id="diet-list"></ul>
+    <p class="note">Garmin paani peena nahi napta — ye aaj ke HRV, stress, Recovery, neend aur dosha pattern se salah hai, intake ka daava nahi. Wazan, garmi aur kasrat se paani badal sakta hai; kidney/dil ki bimari ho toh doctor ki salah pehle. Supplement test/doctor ke baad hi.</p>
+  </section>
 
   <section class="card reveal" id="reports">
     <h2>AI Wellness Reports <span class="tag">Asli data se</span></h2>
@@ -359,6 +367,32 @@ function suggestionsOf(d,rec,slp,dosha,u){
     "Pitta "+dosha.pitta+"% zyada hai — thanda paani, halka khana, tez dhoop se bacho."]);
   return out.slice(0,4);
 }
+function dietOf(d,rec,slp,dosha,u){
+  const hrv=num(d.hrvMs),stress=num(d.stress),bb=num(d.bodyBattery),steps=positive(d.steps);
+  if(hrv===null&&stress===null&&rec===null)return{water:null,waterNote:"Data unavailable — watch sync karo, salah asli HRV/stress se hi banegi.",items:[["◐","Data unavailable","HRV/stress data nahi mila — fake diet salah nahi banayi."]]};
+  const hrvLow=u.hrv&&hrv!==null&&hrv<u.hrv.value*0.85;
+  const stressHigh=stress!==null&&stress>=50, stressMid=stress!==null&&stress>=30;
+  let lo=2.0,hi=2.5; const why=[];
+  if(stressHigh){lo+=0.3;hi+=0.3;why.push("stress "+stress+" zyada");}
+  else if(stressMid)why.push("stress "+stress+" beech ka");
+  if(steps!==null&&steps>=10000){lo+=0.5;hi+=0.5;why.push(steps.toLocaleString("en-IN")+" steps");}
+  else if(steps!==null&&steps>=7000){lo+=0.3;hi+=0.3;why.push(steps.toLocaleString("en-IN")+" steps");}
+  if(rec!==null&&rec<34)why.push("Recovery "+rec+"% kam");
+  const water=lo.toFixed(1)+"–"+hi.toFixed(1)+" litre";
+  const waterNote="Aaj ka lakshya · "+Math.round(lo/0.25)+"–"+Math.round(hi/0.25)+" glass (250 ml) · din bhar thoda-thoda, ek saath zyada nahi"+(why.length?" · "+why.join(", "):"")+". Sone se 1 ghanta pehle kam karo.";
+  const items=[];
+  if(hrvLow)items.push(["🫁","HRV usual se kam — halka, protein wala khana","HRV "+hrv+" ms, usual "+Math.round(u.hrv.value)+" ms — dal, dahi/paneer, anda/machhli (jo khate ho), sabzi; bhaari tala khana aur raat der se khana taal do. Dopahar baad caffeine band — kal HRV ke liye."]);
+  else if(rec!==null&&rec>=67)items.push(["☀️","Recovery achhi — aam santulit khana","Recovery "+rec+"%"+(hrv!==null?", HRV "+hrv+" ms":"")+" — protein + sabzi + aam roti/chawal chalega; kasrat ho toh uske baad protein aur paani."]);
+  else items.push(["🌿","Halka sattvic khana","Recovery "+(rec===null?"—":rec+"%")+(hrv!==null?", HRV "+hrv+" ms":"")+" — khichdi/dal-sabzi jaisa halka khana, pet bhar kar nahi; raat ka khana sone se 2–3 ghante pehle."]);
+  if(stressHigh)items.push(["◐","Stress zyada — caffeine/shakkar kam","Stress "+stress+" hai — chai/coffee dopahar baad band, meetha aur tala kam; garam haldi-doodh ya nariyal paani chalega. Magnesium jaisa supplement bina test/doctor nahi."]);
+  else if(stressMid)items.push(["◐","Stress beech ka — caffeine seema mein","Stress "+stress+" hai — chai/coffee subah tak rakho, dopahar baad band; khana samay par, bhooke pet der tak mat raho."]);
+  if(slp!==null&&slp<75)items.push(["🌙","Neend kam — raat halki","Sleep "+slp+"% hai — raat ka khana halka aur jaldi, sone se pehle bhaari/meetha nahi; kal HRV aur Recovery dono sudhrenge."]);
+  if(dosha)items.push(["✦",dosha.dominant+" ke hisaab se (traditional)",
+    dosha.dominant==="Kapha"?"Kapha "+dosha.kapha+"% zyada — garam, halka, kam meetha/tala; subah adrak wali chai chalegi.":
+    dosha.dominant==="Vata"?"Vata "+dosha.vata+"% zyada — garam, naram khana samay par; thanda/sookha khana kam.":
+    "Pitta "+dosha.pitta+"% zyada — thanda paani, kheera/nariyal, mirch-masala aur tez dhoop kam."]);
+  return{water,waterNote,items:items.slice(0,4)};
+}
 function ring(id,val,max){
   const arc=$(id),C=2*Math.PI*Number(arc.getAttribute("r"));
   arc.style.strokeDasharray=C;
@@ -467,6 +501,10 @@ function render(d){
   miniBars("bars-rhr","restingHr");
   const dosha=doshaOf(d);
   $("sugg").innerHTML=suggestionsOf(d,rec,slp,dosha,u).map(x=>'<li><span class="ic">'+x[0]+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>').join("");
+  const diet=(d.insights&&d.insights.diet&&d.insights.diet.items)?d.insights.diet:dietOf(d,rec,slp,dosha,u);
+  $("water-target").textContent=diet.water||"Data unavailable";
+  $("water-note").textContent=diet.waterNote||"";
+  $("diet-list").innerHTML=(diet.items||[]).map(x=>'<li><span class="ic">'+x[0]+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>').join("");
   /* health monitor — status shabdon mein, sirf rang par nirbhar nahi */
   const rows=[
     ["HRV","Dil ki lay · apne usual se tulna",num(d.hrvMs),"ms","#4ade80",u.hrv,

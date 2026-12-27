@@ -366,7 +366,7 @@ def build_insights(d, scores, history, bases):
            "components": meta.get("components", {}), "deltas": meta.get("deltas", {}),
            "adverseSignals": meta.get("adverseSignals", []),
            "decision": None, "why": None, "morning": [], "simple": None, "trend": {},
-           "morningReport": None, "eveningReport": None, "analytics": {}, "lifestyle": []}
+           "morningReport": None, "eveningReport": None, "analytics": {}, "lifestyle": [], "diet": None}
     prev = [h for h in history if h.get("auraScore") is not None]
     if len(prev) >= 2 and scores["auraScore"] is not None:
         out["trend"]["auraDelta"] = scores["auraScore"] - prev[-2]["auraScore"]
@@ -419,6 +419,54 @@ def build_insights(d, scores, history, bases):
     out["eveningReport"] = (f"Strain {scores.get('strain')} / 21 · Body Battery {d['bodyBattery']:g} · "
         f"stress {d['stress']:g}. " +
         ("Urja kam hai — jaldi sona." if d["bodyBattery"] < 40 else "Neend ki lay banaye rakho."))
+
+    # Diet + paani — HRV/stress/Recovery/neend/steps se auto (Garmin intake nahi napta)
+    _hrv, _stress, _steps = d.get("hrvMs"), d.get("stress"), d.get("steps")
+    _lo, _hi, _why = 2.0, 2.5, []
+    if _stress is not None and _stress >= 50:
+        _lo += 0.3; _hi += 0.3; _why.append(f"stress {_stress:g} zyada")
+    elif _stress is not None and _stress >= 30:
+        _why.append(f"stress {_stress:g} beech ka")
+    if _steps:
+        if _steps >= 10000:
+            _lo += 0.5; _hi += 0.5; _why.append(f"{int(_steps)} steps")
+        elif _steps >= 7000:
+            _lo += 0.3; _hi += 0.3; _why.append(f"{int(_steps)} steps")
+    if rec < 34:
+        _why.append(f"Recovery {rec}% kam")
+    _items = []
+    _b7hrv = b7.get("hrvMs") if b7.get("ready") else None
+    if _b7hrv and _hrv is not None and _hrv < _b7hrv * 0.85:
+        _items.append(["🫁", "HRV usual se kam — halka, protein wala khana",
+                       f"HRV {_hrv:g} ms, usual {round(_b7hrv)} ms — dal, dahi/paneer, sabzi; bhaari tala aur der raat khana taal do. Dopahar baad caffeine band."])
+    elif rec >= 67:
+        _items.append(["☀️", "Recovery achhi — aam santulit khana",
+                       f"Recovery {rec}%, HRV {_hrv:g} ms — protein + sabzi + aam roti/chawal; kasrat ke baad protein aur paani."])
+    else:
+        _items.append(["🌿", "Halka sattvic khana",
+                       f"Recovery {rec}%, HRV {_hrv:g} ms — khichdi/dal-sabzi jaisa halka khana; raat ka khana sone se 2-3 ghante pehle."])
+    if _stress is not None and _stress >= 50:
+        _items.append(["◐", "Stress zyada — caffeine/shakkar kam",
+                       f"Stress {_stress:g} hai — chai/coffee dopahar baad band, meetha/tala kam. Supplement bina test/doctor nahi."])
+    elif _stress is not None and _stress >= 30:
+        _items.append(["◐", "Stress beech ka — caffeine seema mein",
+                       f"Stress {_stress:g} hai — chai/coffee subah tak, dopahar baad band; khana samay par."])
+    if d.get("sleepScore") is not None and d["sleepScore"] < 75:
+        _items.append(["🌙", "Neend kam — raat halki",
+                       f"Sleep {d['sleepScore']:g}% hai — raat ka khana halka aur jaldi; kal HRV/Recovery sudhrenge."])
+    _dosha = scores.get("dosha") or {}
+    if _dosha.get("dominant"):
+        _dom = _dosha["dominant"]
+        _items.append(["✦", f"{_dom} ke hisaab se (traditional)",
+                       {"Kapha": f"Kapha {_dosha.get('kapha')}% zyada — garam, halka, kam meetha/tala.",
+                        "Vata": f"Vata {_dosha.get('vata')}% zyada — garam, naram khana samay par; thanda/sookha kam.",
+                        "Pitta": f"Pitta {_dosha.get('pitta')}% zyada — thanda paani, kheera/nariyal, mirch-masala kam."}[_dom]])
+    out["diet"] = {"water": f"{_lo:.1f}–{_hi:.1f} litre",
+                   "waterNote": (f"Aaj ka lakshya · {round(_lo/0.25)}–{round(_hi/0.25)} glass (250 ml) · "
+                                 "din bhar thoda-thoda, ek saath zyada nahi"
+                                 + (f" · {', '.join(_why)}" if _why else "")
+                                 + ". Sone se 1 ghanta pehle kam karo. Garmin intake nahi napta — ye salah hai."),
+                   "items": _items[:4]}
     out["lifestyle"] = [m[0] + " — " + m[1] for m in out["morning"]]
     return out
 
