@@ -1,44 +1,34 @@
-# NADI VED — Ancient Wisdom · Modern Intelligence
+# NADI VED — Health Pulse
 
-Garmin Forerunner 165 · premium black / emerald / electric blue, Whoop-Oura style.
-Measured Garmin data aur traditional Ayurveda interpretation alag-alag chinhit hain.
-Jo data nahi mila woh "Data unavailable" hai — fake number kabhi nahi.
-7/30/90 din baseline aur anomaly sirf asli jama history se bante hain.
-
-**Focus: Spiritual progress + Aura extend.**
-Sirf **Garmin Forerunner 165** ka data — manual entry kuch nahi,
-sab HRV + saans + sensor data se auto.
+Garmin Forerunner 165 ka health-first animated dashboard.
+Recovery, Sleep, HRV, Resting HR, saans, stress, Body Battery aur roz ka
+history upar hai; Aura, Chandra-Surya aur Vata-Pitta-Kapha neeche
+traditional interpretation ke roop mein alag chinhit hain.
 
 Site: https://hareshb001-byte.github.io/GARMIN-AYURVEDA/
 
-## Page par kya hai (simple Whoop design)
+## Accuracy rules
 
-- **Recovery / Sleep / Body Battery rings** — Whoop-style, kaala theme
-- **Aura Score** — recovery, neend, HRV, saans mila kar
-- **Naadi** — Chandra / Surya Nadi, Naadi Score, HRV, saans, RHR, stress
-- **Garmin Coach** — aaj kya karna hai, asli number ke hisaab se
-- **Bimari Warning** — HRV gira + saans tez + RHR bada = pehle alert
+- Sirf Garmin measured data; manual entry nahi, fake number nahi.
+- Jo signal nahi mila woh `null` / "Data unavailable" hai.
+- Recovery = Sleep 30% + HRV 30% + Resting HR 15% + Saans 10% +
+  Body Battery 10% + Stress 5%.
+- HRV pehle Garmin balanced range se, phir apne pichhle dinon ke median
+  baseline se judge hota hai. Baseline kam ho toh confidence Low saaf dikhta hai.
+- Health/illness signal ek number se nahi banta; personal baseline se kai
+  adverse badlav (HRV, Resting HR, saans, sleep, stress) ek saath dekhe jate hain.
+- History har date ka ek entry, 365 din tak auto save; purana data delete nahi hota.
+- Dosha/Chandra-Surya/Aura traditional andaza hai, medical diagnosis nahi.
 
-Jaap tracker nahi hai.
+## Data flow
 
-## Data kaise aata hai
+Garmin 165 → Garmin Connect → GitHub Actions (roz 7 AM / 7 PM IST) →
+`scripts/sync_garmin.py` official Garmin Personal API se pichhle 31 din tak
+ke summaries la kar history/baseline/insights banata hai →
+`data/garmin.json` → ye page.
 
-- `.github/workflows/garmin-sync.yml` roz subah 7 + shaam 7 baje IST chalta hai
-- `scripts/sync_garmin.py` official Garmin Personal API se data la kar
-  `data/garmin.json` likhta hai; page wahi padhti hai
-- API key sirf GitHub secret `GARMIN_PERSONAL_API_KEY` mein hai —
-  password/key kabhi repo ya chat mein nahi dalna
+API key sirf GitHub secret `GARMIN_PERSONAL_API_KEY` mein hai.
+Password/key kabhi repo ya chat mein nahi dalna.
 
-## Sachi baat
-
-Ye spiritual / wellness andaza hai, **medical diagnosis nahi**.
-Garmin 165 mein skin temperature nahi hai. Supplement hamesha
-khoon test aur doctor ke baad.
-
-## Data flow (asli, static nahi)
-Garmin 165 → Garmin Connect → GitHub Actions (roz 7 AM / 7 PM IST, `scripts/sync_garmin.py`,
-key sirf `GARMIN_PERSONAL_API_KEY` secret mein) → 90 din tak ka measured data
-(HRV, saans, resting HR, stress, Body Battery, sleep) → Nadi Analysis Engine
-(history, 7/30/90 baseline, anomaly, Aura/Naadi/Chandra-Surya, AI Coach insights)
-→ `data/garmin.json` → ye page. Jo data nahi mila woh `null` / "Data unavailable" —
-fake number kabhi nahi. Measured aur traditional interpretation har jagah alag chinhit.
+Garmin 165 mein skin temperature nahi hai. Ye wellness guidance hai,
+medical diagnosis nahi; lakshan ho toh doctor.
