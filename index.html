@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NADI VED — Pura Data Detail · Neend · Early Signal</title>
+<title>NADI VED — Neend · HRV · Growth</title>
 <meta name="description" content="Garmin 165 auto dashboard: body growth, bimari ka early signal aur perfect sleep tracking. Sirf important cheezein, fake number nahi.">
 <meta name="theme-color" content="#04060c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
@@ -288,6 +291,63 @@ nav a{font-size:9.5px;padding:4px 0;border-radius:16px}nav a svg{margin-bottom:2
  .dosha-clock{width:132px!important;height:132px!important}.clock-hand{height:52px}.clock-center b{font-size:18px}
  .sleep-big .num{font-size:38px}.card{padding:12px}.detail b,.hm b{font-size:19px}
 }
+
+/* ===== 2026 fitness design: latest font, short, animated, easy read ===== */
+:root{--bg:#07090f;--card:#11151f;--card2:#161c29;--line:rgba(255,255,255,.09);--txt:#f7f9fc;--mut:#a9b7ca;--grn:#34d399;--blu:#38bdf8;--vio:#a78bfa;--amb:#fbbf24}
+body{background:var(--bg);color:var(--txt);font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;font-size:14.5px;line-height:1.5;letter-spacing:-.01em;text-rendering:optimizeLegibility}
+h1,.card h2,.ring-val b,.sleep-big .num,.detail b,.hm b,.pillar b,.kpi b,.streak b,.clock-center b,.who b{font-family:Sora,Inter,-apple-system,system-ui,sans-serif}
+b,strong{font-weight:750}
+.aurora{opacity:.5;filter:blur(52px);animation-duration:22s}.stars{opacity:.18}
+.app{padding:0 12px 88px}
+.top{padding:14px 2px 0}.avatar{width:40px;height:40px;border-radius:13px;animation:none;box-shadow:0 8px 24px rgba(52,211,153,.28)}
+.who b{font-size:16px;letter-spacing:.14em}.who small{color:var(--mut);font-size:11px;font-weight:600}
+.sync{font-size:11px;font-weight:700;padding:6px 10px;background:rgba(255,255,255,.07)}
+.date{color:var(--grn);font-size:11px;font-weight:800;letter-spacing:.12em;margin:16px 2px 3px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.035em;line-height:1.12}
+.sub{color:var(--mut);font-size:13.5px;line-height:1.55;margin-top:6px;max-width:36ch}
+.glass{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 12px 32px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.06)}
+.hero{margin-top:13px;padding:15px 13px 13px;border-radius:24px}
+.hero-lab{color:var(--mut);font-size:10.5px;font-weight:800;letter-spacing:.14em}
+.ring-wrap{width:138px;height:138px;margin:7px auto 0}.big-ring svg{width:138px;height:138px}
+.ring-val small{color:var(--mut);font-size:9.5px;letter-spacing:.14em}.ring-val b{font-size:46px;font-weight:800}.ring-val span{font-size:12.5px}
+.verdict{font-size:14.5px;font-weight:750;line-height:1.45}.verdict small{color:var(--mut);font-size:12px;font-weight:550;line-height:1.5}
+.ecg{height:20px;margin-top:5px}
+.pillars{gap:8px;margin-top:10px}.pillar{background:rgba(255,255,255,.045);border-color:var(--line);border-radius:16px;padding:10px 4px}
+.pillar b{font-size:17px}.pillar small{color:var(--mut);font-size:9.5px;font-weight:750;letter-spacing:.07em;margin-top:3px}
+.quality{gap:7px;margin-top:8px}.quality div{background:rgba(255,255,255,.04);border-color:var(--line);border-radius:14px;padding:8px 3px}
+.quality b{font-size:13.5px}.quality small{color:var(--mut);font-size:8.8px;font-weight:750;letter-spacing:.05em}
+.card{border-radius:22px;padding:15px;margin-top:10px;transition:transform .35s cubic-bezier(.2,.9,.25,1.2),border-color .3s}
+.card::before{height:2px;opacity:.85}
+.card h2{font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.25}
+.tag{font-size:10px;font-weight:750;padding:4px 8px}
+.lead{color:var(--mut);font-size:12.8px;line-height:1.58;margin-top:6px}
+.game{padding:14px 12px 12px;border-radius:22px}.avatar-stage{height:196px}.body-svg{height:172px}
+.node b{font-size:12px}.node small{font-size:9px;letter-spacing:.1em;color:var(--mut)}
+.streak b{font-size:32px}.streak p{color:var(--mut);font-size:12px;line-height:1.55}
+.ring3 .rv{font-family:Sora,Inter,sans-serif;font-size:17px}.ring3 .rl{font-size:12.5px;font-weight:700;color:#c6d2e2}.ring3 .rd{font-size:10.5px}
+.hm-grid{gap:8px;margin-top:11px}.hm{background:rgba(255,255,255,.04);border-color:var(--line);border-radius:17px;padding:12px}
+.hm small{color:#c6d2e2;font-size:12px;font-weight:700}.hm b{font-size:22px}.hm .delta{color:var(--mut);font-size:11px;line-height:1.45}
+.detail-grid{gap:8px;margin-top:11px}.detail{background:rgba(255,255,255,.04);border-color:var(--line);border-radius:17px;padding:12px}
+.detail small{color:var(--mut);font-size:9.5px;font-weight:800;letter-spacing:.09em}.detail b{font-size:22px}.detail p{color:var(--mut);font-size:11.3px;line-height:1.52}
+.sleep-big .num{font-size:44px}.sleep-big .meta b{font-size:14.5px}.sleep-big .meta small{color:var(--mut);font-size:11.8px;line-height:1.55}
+.bars{height:64px;margin-top:12px}.bar-col small{color:var(--mut);font-size:9.5px}
+.kpis{gap:8px;margin-top:11px}.kpi{background:rgba(255,255,255,.04);border-color:var(--line);border-radius:15px;padding:10px 4px}
+.kpi b{font-size:15.5px}.kpi small{color:var(--mut);font-size:9.3px;font-weight:750;letter-spacing:.05em;line-height:1.4}
+.action{font-size:13px;line-height:1.58;border-radius:16px;padding:12px}.action b{font-size:14px}
+.row .nm b,.growth-row .top-line b,.act-main b,.hmain b,.dosha-time b{font-size:14px;font-weight:700}
+.row .nm small,.growth-row small,.act-main small,.hmain small,.dosha-time small,.clock-now p{color:var(--mut);font-size:11.5px;line-height:1.52}
+.row .num b,.act-num b{font-size:16px;font-family:Sora,Inter,sans-serif}
+.signal-head .txt b{font-size:16.5px}.signal-head .txt small{color:var(--mut);font-size:12px;line-height:1.58}
+.clock-now b{font-size:15.5px}.clock-next{font-size:12px;line-height:1.55}
+.stage-note{font-size:12.3px;line-height:1.55}.stage-legend div{font-size:12px}.stage-legend b{font-size:15px}
+.foot{color:#8296ad;font-size:11px;line-height:1.65}
+nav{background:rgba(13,17,26,.88);border-color:rgba(255,255,255,.13);border-radius:24px;padding:7px 6px;box-shadow:0 18px 42px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.14)}
+nav a{color:#9fb0c4;font-size:10px;font-weight:750;letter-spacing:.01em;padding:5px 0;border-radius:17px;transition:all .3s cubic-bezier(.2,.9,.25,1.25)}
+nav a:active{transform:scale(.94)}nav a.on{color:#fff;background:linear-gradient(145deg,rgba(52,211,153,.42),rgba(56,189,248,.32))}
+.reveal{transform:translateY(16px) scale(.992);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.9,.25,1.15)}
+.rise{animation-duration:.65s}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+@media(max-width:370px){h1{font-size:24px}.card{padding:13px}.detail b,.hm b{font-size:20px}.sleep-big .num{font-size:40px}}
 </style>
 </head>
 <body>
