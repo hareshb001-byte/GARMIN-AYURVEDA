@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NADI VED — Oura Glass</title>
+<title>NADI VED 2.0 — Ancient Wisdom · Modern Intelligence</title>
 <meta name="description" content="Garmin 165 auto health dashboard: Recovery, Sleep, HRV, Resting HR, saans, stress, Body Battery, roz ka history aur Vata-Pitta-Kapha traditional andaza.">
 <meta name="theme-color" content="#05070d">
 <link rel="manifest" href="manifest.json">
@@ -131,6 +131,21 @@ h1{font-size:34px;font-weight:780;letter-spacing:-.04em;line-height:1.06}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 28px);max-width:402px;background:rgba(10,15,24,.72);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.17);border-radius:28px;box-shadow:0 22px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);z-index:9;display:flex;padding:10px 8px}
 nav a{flex:1;text-align:center;color:#8b98ab;text-decoration:none;font-size:10.5px;font-weight:850;letter-spacing:.05em;padding:5px 0;border-radius:19px;transition:all .25s ease}
 nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-gradient(145deg,rgba(16,185,129,.30),rgba(14,165,233,.22))}
+
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.rep div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:14px}
+.rep b{font-size:14px;display:block}.rep small{color:#aeb9c8;font-size:12px;line-height:1.6;display:block;margin-top:6px}
+.win{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.win div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:12px 8px;text-align:center}
+.win b{font-size:19px;display:block;color:#6ee7b7}.win small{color:#8b98ab;font-size:9.5px;font-weight:850;text-transform:uppercase;display:block;margin-top:4px;line-height:1.4}
+.chakra{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.chakra button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px 2px;color:#fff;cursor:pointer;font-size:9px;font-weight:850}
+.chakra button i{display:block;width:22px;height:22px;border-radius:50%;margin:0 auto 6px;box-shadow:0 0 14px currentColor;animation:breathe 3.5s ease-in-out infinite}
+.chakra button.on{border-color:#6ee7b7;background:rgba(16,185,129,.18)}
+.breath-orb{width:132px;height:132px;border-radius:50%;margin:16px auto 6px;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 30%,rgba(110,231,183,.85),rgba(14,165,233,.55) 55%,rgba(139,92,246,.35));box-shadow:0 0 44px rgba(52,211,153,.45);transition:transform 4s ease-in-out;font-weight:900}
+.breath-orb small{display:block;font-size:11px;font-weight:800;opacity:.85}
+.btnrow{display:flex;gap:8px;margin-top:12px}.btnrow button{flex:1;padding:12px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(90deg,#10b981,#0ea5e9);color:#fff;font-weight:900;cursor:pointer}
+.btnrow button.ghost{background:rgba(255,255,255,.08)}
 @media(max-width:370px){.big-ring{width:148px;height:148px}.big-ring svg{width:148px;height:148px}.big-ring .val b{font-size:50px}.charge-val{font-size:29px}h1{font-size:30px}.metric .mv{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
@@ -139,7 +154,7 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
 <div class="app">
   <div class="top rise">
     <div class="avatar">NV</div>
-    <div class="who"><b>NADI VED</b><small>Oura Glass · Health first · Garmin auto</small></div>
+    <div class="who"><b>NADI VED</b><small>2.0 · Ancient Wisdom · Modern Intelligence</small></div>
     <div class="sync" id="sync"><i></i><span id="sync-t">Garmin 165</span></div>
   </div>
 
@@ -209,6 +224,13 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
     <p class="note">Salah aaj ke asli Garmin number aur apne usual se badlav par banti hai. Ye wellness guidance hai, medical diagnosis nahi.</p>
   </section>
 
+
+  <section class="card reveal" id="reports">
+    <h2>AI Wellness Reports <span class="tag">Asli data se</span></h2>
+    <div class="rep"><div><b>🌅 Morning Report</b><small id="rep-morning">Data load ho raha hai…</small></div>
+    <div><b>🌙 Evening Report</b><small id="rep-evening">Data load ho raha hai…</small></div></div>
+    <p class="note">Report Garmin measured data + apne baseline se banti hai. Traditional salah alag chinhit hai.</p>
+  </section>
   <section class="card reveal" id="last7">
     <div class="last7-head"><h2>Last 7 Days <span class="tag">Recovery</span></h2>
       <div class="last7-avg"><b id="last7-avg">–</b><small>Average</small></div></div>
@@ -216,6 +238,13 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
     <p class="note" id="last7-note">Roz ka Garmin data auto judta hai.</p>
   </section>
 
+
+  <section class="card reveal" id="analytics">
+    <h2>7 · 30 · 90 Day Analytics <span class="tag">Personal baseline</span></h2>
+    <div class="win" id="win"></div>
+    <p class="note" id="win-note">Din judte jayenge, analytics apne aap pakka hoga — fake average nahi.</p>
+    <div class="rows" id="patterns"></div>
+  </section>
   <section class="card reveal" id="history">
     <h2>Roz ka Data · History <span class="tag" id="trend-tag">Auto save</span></h2>
     <div class="mtabs" id="mtabs">
@@ -245,6 +274,18 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
       <div class="drow"><span class="dn" style="color:#fbbf24">Pitta</span><div class="bar"><i id="bar-pitta" style="background:linear-gradient(90deg,#f59e0b,#f43f5e)"></i></div><span class="dp" id="p-pitta">–</span></div>
       <div class="drow"><span class="dn" style="color:#4ade80">Kapha</span><div class="bar"><i id="bar-kapha" style="background:linear-gradient(90deg,#15803d,#4ade80)"></i></div><span class="dp" id="p-kapha">–</span></div>
       <p class="note" id="dosha-note">Manual kuch nahi — HRV, saans, stress, neend aur Body Battery pattern se auto. Paramparik andaza hai, diagnosis nahi.</p>
+    </div>
+
+    <div class="dosha">
+      <h2>Seven Chakra <span class="tag trad">Educational · Meditation</span></h2>
+      <div class="chakra" id="chakra"></div>
+      <p class="note" id="chakra-note">Chakra tap karo — dhyaan ka kendra aur paramparik arth dikhega. Watch chakra nahi napti.</p>
+    </div>
+    <div class="dosha">
+      <h2>Guided Breathing · Meditation <span class="tag">Tracker</span></h2>
+      <div class="breath-orb" id="orb"><span id="orb-t">Taiyaar</span><small id="orb-s">4-4 saans · 2 minute</small></div>
+      <div class="btnrow"><button type="button" id="breath-start">Saans Shuru Karo</button><button type="button" class="ghost" id="breath-stop">Roko</button></div>
+      <p class="note" id="breath-note">Session phone mein save hota hai. Garmin data auto hi rehta hai.</p>
     </div>
   </section>
 
@@ -524,10 +565,51 @@ function render(d){
   }));
   if(dosha){$("p-vata").textContent=dosha.vata+"%";$("p-pitta").textContent=dosha.pitta+"%";$("p-kapha").textContent=dosha.kapha+"%";
     $("dosha-note").textContent="Aaj "+dosha.dominant+" pravritti zyada hai. Manual kuch nahi — Garmin pattern se auto. Paramparik andaza hai, diagnosis nahi.";}
+
+  /* Nadi Ved 2.0 — reports, analytics, patterns (asli history se) */
+  const avg=(arr,k)=>{const v=arr.map(x=>num(x[k])).filter(v=>v!==null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;};
+  const wins=[7,30,90].map(n=>{const part=histAll.slice(-n);return{n,days:part.length,rec:avg(part,"recovery"),hrv:avg(part,"hrvMs"),slp:avg(part,"sleepScore")};});
+  $("win").innerHTML=wins.map(w=>'<div><b>'+(w.rec===null?"—":w.rec)+'</b><small>'+w.n+' din Recovery<br>'+w.days+' din data · HRV '+(w.hrv===null?"—":w.hrv)+' · Sleep '+(w.slp===null?"—":w.slp)+'</small></div>').join("");
+  $("win-note").textContent="Baseline "+Math.min(baselineDays,14)+" din · Confidence "+$("trust-confidence").textContent+" · Data quality "+quality+"%. 90 din poore hone par long-term trend pakka hoga.";
+  const pat=(name,desc,val,unit)=>'<div class="row"><span class="dot" style="background:#38bdf8"></span><span class="nm"><b>'+name+'</b><small>'+desc+'</small></span><span class="num">'+(val===null?'<b class="na">Data unavailable</b>':'<b>'+val+'</b><small>'+unit+'</small>')+'</span></div>';
+  const hrvTrend=(()=>{const v=histAll.map(x=>num(x.hrvMs)).filter(v=>v!==null);if(v.length<4)return null;const a=v.slice(-7),b=v.slice(-14,-7);if(!b.length)return null;const d=Math.round(a.reduce((x,y)=>x+y,0)/a.length-b.reduce((x,y)=>x+y,0)/b.length);return (d>0?"+":"")+d;})();
+  $("patterns").innerHTML=
+    pat("HRV Analysis","Usual "+(u.hrv?Math.round(u.hrv.value)+" ms":"ban raha hai")+" · 7-din trend pichhle 7 se",hrvTrend,"ms trend")+
+    pat("Respiration Pattern","Saans usual "+(u.breath?u.breath.value.toFixed(1)+"/min":"ban raha hai")+" · sthir saans = shaant pattern",num(d.breathPerMin),"/min aaj")+
+    pat("Sleep Trend","7-din average sleep score",wins[0].slp,"% avg")+
+    pat("Stress Trend","7-din average stress",avg(histAll.slice(-7),"stress"),"avg")+
+    pat("Body Battery Intelligence","Urja kharch aur bharav ka pattern",bb,"aaj");
+  const ins=d.insights||{};
+  $("rep-morning").textContent=ins.morningReport||(rec===null?"Data unavailable — watch sync karo.":
+    "Recovery "+rec+"% · Sleep "+(slp===null?"—":slp+"%")+" · HRV "+(num(d.hrvMs)===null?"—":d.hrvMs+" ms")+". "+
+    (rec>=67?"Shareer taiyaar hai, kaam/kasrat chalegi.":rec>=34?"Halka din rakho, zor sambhal ke.":"Aaram pehle, bhaari zor nahi.")+
+    (dom?" Traditional: "+dom+" nadi — "+(dom==="Chandra"?"dhyaan ka samay.":"sakriya kaam ka samay."):""));
+  $("rep-evening").textContent=ins.eveningReport||(rec===null?"Data unavailable — shaam sync ke baad report banegi.":
+    "Strain "+(str===null?"—":str+"/21")+" · Body Charge "+(bb===null?"—":bb+"/100")+" · Stress "+(num(d.stress)===null?"—":d.stress)+". "+
+    (bb!==null&&bb<40?"Urja kam hai — jaldi sona, phone pehle band.":"Neend ki lay banaye rakho, samay par sona.")+
+    (dosha?" Traditional: "+dosha.dominant+" santulan par dhyaan.":""));
   /* scroll reveal */
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.08});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 }
+
+const CHAKRAS=[["Muladhara","#ef4444","Jad · sthirta — pairon par dhyaan, gehri saans."],["Svadhisthana","#f97316","Pravah · bhavna — nabhi ke neeche shaant dhyaan."],["Manipura","#eab308","Agni · ichha shakti — pet par dhyaan, seedhi kamar."],["Anahata","#22c55e","Hriday · prem — chhati ke beech karuna dhyaan."],["Vishuddha","#38bdf8","Kantha · satya — gale par dhyaan, dheemi saans."],["Ajna","#6366f1","Teesri aankh · antardrishti — bhru-madhya dhyaan."],["Sahasrara","#a855f7","Shirsh · chetna — sir ke upar shaant dhyaan."]];
+$("chakra").innerHTML=CHAKRAS.map((c,i)=>'<button type="button" data-i="'+i+'" style="color:'+c[1]+'"><i style="background:'+c[1]+'"></i><span style="color:#fff">'+c[0].slice(0,4)+'</span></button>').join("");
+document.querySelectorAll("#chakra button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("#chakra button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+  const c=CHAKRAS[Number(b.dataset.i)];$("chakra-note").textContent=c[0]+" — "+c[2]+" Paramparik shiksha hai, watch se napaa nahi jata.";
+}));
+let breathTimer=null,breathSec=0;
+function breathDone(){try{const k="nadived-breath-sessions";const a=JSON.parse(localStorage.getItem(k)||"[]");a.push(new Date().toISOString());localStorage.setItem(k,JSON.stringify(a.slice(-365)));
+  $("breath-note").textContent="Session save ho gaya · kul "+a.length+" session. Roz ka abhyaas Aura journey mein judta hai.";}catch(e){}}
+$("breath-start").addEventListener("click",()=>{
+  if(breathTimer)return;breathSec=0;const orb=$("orb");
+  const phase=()=>{const inh=breathSec%8<4;$("orb-t").textContent=inh?"Saans Lo":"Saans Chhodo";
+    orb.style.transform=inh?"scale(1.16)":"scale(0.92)";$("orb-s").textContent=Math.floor(breathSec/60)+":"+String(breathSec%60).padStart(2,"0")+" / 2:00";};
+  phase();breathTimer=setInterval(()=>{breathSec++;if(breathSec>=120){clearInterval(breathTimer);breathTimer=null;$("orb-t").textContent="Poora Hua";orb.style.transform="scale(1)";breathDone();return;}phase();},1000);
+});
+$("breath-stop").addEventListener("click",()=>{if(breathTimer){clearInterval(breathTimer);breathTimer=null;$("orb-t").textContent="Ruka";$("orb").style.transform="scale(1)";}});
+try{const a=JSON.parse(localStorage.getItem("nadived-breath-sessions")||"[]");if(a.length)$("breath-note").textContent="Ab tak "+a.length+" breathing session save hain. Garmin data auto hi rehta hai.";}catch(e){}
 fetch("data/garmin.json",{cache:"no-store"})
   .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(render).catch(()=>render(FALLBACK));

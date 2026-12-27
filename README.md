@@ -1,4 +1,4 @@
-# NADI VED — Health Pulse
+# NADI VED 2.0 — Ancient Wisdom · Modern Intelligence
 
 Garmin Forerunner 165 ka health-first animated dashboard.
 Recovery, Sleep, HRV, Resting HR, saans, stress, Body Battery aur roz ka
@@ -32,3 +32,15 @@ Password/key kabhi repo ya chat mein nahi dalna.
 
 Garmin 165 mein skin temperature nahi hai. Ye wellness guidance hai,
 medical diagnosis nahi; lakshan ho toh doctor.
+
+## 2.0 upgrades
+
+- Premium mobile dashboard (Home · Health · History · Nadi tabs preserved)
+- Advanced HRV + respiration pattern vs personal baseline
+- Body Battery / recovery intelligence, sleep + stress trends
+- Chandra/Surya + Vata/Pitta/Kapha traditional interpretation (alag chinhit)
+- Seven Chakra educational meditation module
+- AI Morning + Evening Wellness Reports (engine insights se)
+- Guided breathing/meditation tracker (session phone localStorage mein)
+- 7/30/90-day analytics, data quality + confidence
+- Personalized lifestyle recommendations asli data se

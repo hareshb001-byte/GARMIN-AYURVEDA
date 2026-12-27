@@ -365,7 +365,8 @@ def build_insights(d, scores, history, bases):
            "confidence": meta.get("confidence"), "baselineDays": meta.get("baselineDays", 0),
            "components": meta.get("components", {}), "deltas": meta.get("deltas", {}),
            "adverseSignals": meta.get("adverseSignals", []),
-           "decision": None, "why": None, "morning": [], "simple": None, "trend": {}}
+           "decision": None, "why": None, "morning": [], "simple": None, "trend": {},
+           "morningReport": None, "eveningReport": None, "analytics": {}, "lifestyle": []}
     prev = [h for h in history if h.get("auraScore") is not None]
     if len(prev) >= 2 and scores["auraScore"] is not None:
         out["trend"]["auraDelta"] = scores["auraScore"] - prev[-2]["auraScore"]
@@ -402,7 +403,25 @@ def build_insights(d, scores, history, bases):
     if scores["illnessRisk"] in ("Watch", "High"):
         out["morning"].insert(0, ["Bimari signal par dhyaan",
             "HRV/saans/resting HR ka pattern aaram maang raha hai — aaj halka khana, jaldi sona. Lakshan ho toh doctor."])
+    # Nadi Ved 2.0 — morning/evening report + 7/30/90 analytics, asli history se
+    def _avg(rows, key):
+        vals = [h[key] for h in rows if isinstance(h.get(key), (int, float))]
+        return round(sum(vals) / len(vals)) if vals else None
+    for n in (7, 30, 90):
+        part = history[-n:]
+        out["analytics"][str(n)] = {"days": len(part),
+            "recoveryAvg": _avg(part, "recovery"), "hrvAvg": _avg(part, "hrvMs"),
+            "sleepAvg": _avg(part, "sleepScore"), "stressAvg": _avg(part, "stress")}
+    out["morningReport"] = (f"Recovery {rec}% · Sleep {d['sleepScore']:g}% · HRV {d['hrvMs']:g} ms · "
+        f"saans {d['breathPerMin']:g}/min. " +
+        ("Shareer taiyaar hai." if rec >= 67 else "Halka din rakho." if rec >= 34 else "Aaram pehle.") +
+        f" Traditional: {dom} nadi.")
+    out["eveningReport"] = (f"Strain {scores.get('strain')} / 21 · Body Battery {d['bodyBattery']:g} · "
+        f"stress {d['stress']:g}. " +
+        ("Urja kam hai — jaldi sona." if d["bodyBattery"] < 40 else "Neend ki lay banaye rakho."))
+    out["lifestyle"] = [m[0] + " — " + m[1] for m in out["morning"]]
     return out
+
 
 
 def build_output(prev, measured, today_iso, synced_at, api_entries=None, scores=None):
