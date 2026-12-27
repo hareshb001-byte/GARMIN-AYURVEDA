@@ -1,44 +1,37 @@
-# NADI VED 2.0 — Ancient Wisdom · Modern Intelligence
+# NADI VED — Body Growth · Neend · Early Signal
 
-Garmin Forerunner 165 ka health-first animated dashboard.
-Recovery, Sleep, HRV, Resting HR, saans, stress, Body Battery aur roz ka
-history upar hai; Aura, Chandra-Surya aur Vata-Pitta-Kapha neeche
-traditional interpretation ke roop mein alag chinhit hain.
+Garmin Forerunner 165 ka focused animated dashboard. Sirf teen important
+cheezein, clutter nahi:
+
+1. **Neend Perfect Track** — sleep score, samay, usual, 7 raat ki lay,
+   aaj raat ka lakshya.
+2. **Bimari Early Signal** — HRV, Resting HR, saans, neend, stress aur
+   Body Battery apne personal usual se ek saath badle toh pehla sanket.
+3. **Body Growth** — Neend/HRV/Recovery ka 7-din trend pichhle 7 din se,
+   Body Battery, Strain, Steps aur aaj ka growth kadam.
 
 Site: https://hareshb001-byte.github.io/GARMIN-AYURVEDA/
 
 ## Accuracy rules
 
 - Sirf Garmin measured data; manual entry nahi, fake number nahi.
-- Jo signal nahi mila woh `null` / "Data unavailable" hai.
+- Jo signal nahi mila woh "Data unavailable" hai.
 - Recovery = Sleep 30% + HRV 30% + Resting HR 15% + Saans 10% +
   Body Battery 10% + Stress 5%.
-- HRV pehle Garmin balanced range se, phir apne pichhle dinon ke median
-  baseline se judge hota hai. Baseline kam ho toh confidence Low saaf dikhta hai.
-- Health/illness signal ek number se nahi banta; personal baseline se kai
-  adverse badlav (HRV, Resting HR, saans, sleep, stress) ek saath dekhe jate hain.
-- History har date ka ek entry, 365 din tak auto save; purana data delete nahi hota.
-- Dosha/Chandra-Surya/Aura traditional andaza hai, medical diagnosis nahi.
+- Early Signal ek number se nahi banta; personal baseline (7+ din) se kai
+  adverse badlav ek saath dekhe jate hain. Baseline kam ho toh saaf
+  "Baseline ban raha hai" dikhta hai.
+- History har date ka ek entry, 365 din tak auto save; purana data
+  delete nahi hota. Page par sirf Neend · HRV · Recovery dikhta hai.
+- Ye wellness sanket hai, medical diagnosis nahi. Lakshan ho toh doctor.
+- Garmin 165 mein skin temperature nahi hai.
 
 ## Data flow
 
 Garmin 165 → Garmin Connect → GitHub Actions (roz 7 AM / 7 PM IST) →
-`scripts/sync_garmin.py` official Garmin Personal API se pichhle 31 din tak
-ke summaries la kar history/baseline/insights banata hai →
+`scripts/sync_garmin.py` official Garmin Personal API se pichhle dinon ke
+summaries la kar history/baseline/insights banata hai →
 `data/garmin.json` → ye page.
 
 API key sirf GitHub secret `GARMIN_PERSONAL_API_KEY` mein hai.
 Password/key kabhi repo ya chat mein nahi dalna.
-
-Garmin 165 mein skin temperature nahi hai. Ye wellness guidance hai,
-medical diagnosis nahi; lakshan ho toh doctor.
-
-## 2.0 upgrades
-
-- Premium mobile dashboard (Home · Health · History · Nadi tabs preserved)
-- Advanced HRV + respiration pattern vs personal baseline
-- Body Battery / recovery intelligence, sleep + stress trends
-- Chandra/Surya + Vata/Pitta/Kapha traditional interpretation (alag chinhit)
-- AI Morning + Evening Wellness Reports (engine insights se)
-- 7/30/90-day analytics, data quality + confidence
-- Personalized lifestyle recommendations asli data se

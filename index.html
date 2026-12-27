@@ -3,289 +3,219 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NADI VED 2.0 — Ancient Wisdom · Modern Intelligence</title>
-<meta name="description" content="Garmin 165 auto health dashboard: Recovery, Sleep, HRV, Resting HR, saans, stress, Body Battery, roz ka history aur Vata-Pitta-Kapha traditional andaza.">
-<meta name="theme-color" content="#05070d">
+<title>NADI VED — Body Growth · Neend · Early Signal</title>
+<meta name="description" content="Garmin 165 auto dashboard: body growth, bimari ka early signal aur perfect sleep tracking. Sirf important cheezein, fake number nahi.">
+<meta name="theme-color" content="#04060c">
 <link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{background:#05070d;color:#f7f9fc;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;will-change:transform}
-body::before{width:460px;height:460px;left:-190px;top:-170px;background:radial-gradient(circle,rgba(16,185,129,.42),rgba(14,165,233,.20) 52%,transparent 72%);animation:orb1 14s ease-in-out infinite alternate}
-body::after{width:430px;height:430px;right:-200px;top:34%;background:radial-gradient(circle,rgba(59,130,246,.34),rgba(139,92,246,.18) 55%,transparent 72%);animation:orb2 17s ease-in-out infinite alternate}
-@keyframes orb1{to{transform:translate(70px,80px) scale(1.12)}}
-@keyframes orb2{to{transform:translate(-70px,-60px) scale(.92)}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}50%{box-shadow:0 0 0 7px rgba(52,211,153,0)}}
+body{background:#04060c;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:
+ radial-gradient(42% 34% at 18% 12%,rgba(16,185,129,.42),transparent 70%),
+ radial-gradient(40% 32% at 86% 20%,rgba(14,165,233,.36),transparent 70%),
+ radial-gradient(46% 38% at 70% 82%,rgba(139,92,246,.30),transparent 72%),
+ radial-gradient(34% 28% at 12% 88%,rgba(245,158,11,.16),transparent 70%);
+filter:blur(46px);animation:aurora 16s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate(3%,2%) scale(1.08) rotate(2deg)}}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 82% 12%,#a5f3fc,transparent),radial-gradient(1.5px 1.5px at 68% 38%,#fff,transparent),radial-gradient(1px 1px at 28% 58%,#bbf7d0,transparent),radial-gradient(1.5px 1.5px at 90% 66%,#fff,transparent),radial-gradient(1px 1px at 8% 82%,#ddd6fe,transparent);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes shimmer{to{background-position:-200% 0}}
-@keyframes ecg{to{stroke-dashoffset:-320}}
-@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@keyframes sheen{0%{transform:translateX(-130%) skewX(-18deg)}55%,100%{transform:translateX(240%) skewX(-18deg)}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.app{max-width:430px;margin:0 auto;min-height:100vh;padding:0 16px 118px;position:relative;z-index:1;background:linear-gradient(180deg,rgba(16,185,129,.10),rgba(59,130,246,.05) 340px,transparent 620px)}
-.rise{animation:rise .75s cubic-bezier(.2,.8,.2,1) both}.d1{animation-delay:.07s}.d2{animation-delay:.14s}.d3{animation-delay:.21s}.d4{animation-delay:.28s}.d5{animation-delay:.35s}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}50%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+@keyframes ecg{to{stroke-dashoffset:-340}}
+@keyframes sheen{0%{transform:translateX(-140%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.app{max-width:430px;margin:0 auto;min-height:100vh;padding:0 16px 116px;position:relative;z-index:1}
+.rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
-.top{display:flex;align-items:center;gap:11px;padding:20px 0 4px}
-.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#10b981,#0ea5e9 55%,#8b5cf6);display:grid;place-items:center;font-weight:900;font-size:14px;color:#fff;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 12px 30px rgba(16,185,129,.35);animation:breathe 4.5s ease-in-out infinite}
-.top .who{flex:1;min-width:0}.top .who b{font-size:16px;letter-spacing:.22em;background:linear-gradient(90deg,#fff,#6ee7b7,#7dd3fc,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite}
-.top .who small{display:block;color:#9aa7b8;font-size:11.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sync{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800;color:#d1fae5;white-space:nowrap;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.top{display:flex;align-items:center;gap:11px;padding:20px 0 2px}
+.avatar{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,#10b981,#0ea5e9 55%,#8b5cf6);display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:0 14px 34px rgba(16,185,129,.4),inset 0 1px 0 rgba(255,255,255,.45);animation:breathe 4.5s ease-in-out infinite}
+.who{flex:1;min-width:0}.who b{font-size:17px;letter-spacing:.24em;background:linear-gradient(90deg,#fff,#6ee7b7,#7dd3fc,#c4b5fd,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+.who small{display:block;color:#9fb0c3;font-size:11.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sync{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:7px 11px;font-size:11px;font-weight:800;color:#d1fae5;white-space:nowrap;backdrop-filter:blur(18px)}
 .sync i{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulseDot 2s infinite}
 .sync.stale{color:#fde68a}.sync.stale i{background:#facc15;animation:none}
 .date{color:#6ee7b7;font-size:11.5px;font-weight:850;letter-spacing:.18em;text-transform:uppercase;margin:24px 0 4px}
-h1{font-size:34px;font-weight:780;letter-spacing:-.04em;line-height:1.06}
-.sub{color:#aeb9c8;font-size:14px;line-height:1.6;margin-top:8px}.sub b{color:#fff}
-.hero{margin-top:20px;padding:22px 18px 17px;border-radius:36px;background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 46%,rgba(16,185,129,.08));border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 28px 60px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.28);overflow:hidden;position:relative}
-.hero::before{content:"";position:absolute;top:0;bottom:0;width:38%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);animation:sheen 6.5s ease-in-out infinite;pointer-events:none}
-.hero::after{content:"";position:absolute;inset:auto -30% -72% -30%;height:160px;background:radial-gradient(ellipse,rgba(16,185,129,.34),transparent 70%);filter:blur(18px);pointer-events:none}
-.hero-grid{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
-.big-ring{position:relative;width:170px;height:170px;flex:none;animation:floaty 6s ease-in-out infinite}.big-ring svg{transform:rotate(-90deg);width:170px;height:170px}
+h1{font-size:35px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.sub{color:#aebdd0;font-size:14.5px;line-height:1.6;margin-top:9px}.sub b{color:#fff}
+.glass{background:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 48%,rgba(16,185,129,.07));border:1px solid rgba(255,255,255,.19);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);box-shadow:0 28px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)}
+.hero{margin-top:20px;padding:24px 18px 18px;border-radius:38px;overflow:hidden;position:relative;text-align:center}
+.hero::before{content:"";position:absolute;top:0;bottom:0;width:36%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:sheen 6s ease-in-out infinite;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto -25% -68% -25%;height:190px;background:radial-gradient(ellipse,rgba(16,185,129,.42),transparent 70%);filter:blur(20px);pointer-events:none}
+.hero-lab{color:#9fb0c3;font-size:11px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;position:relative;z-index:1}
+.ring-wrap{position:relative;width:226px;height:226px;margin:14px auto 4px;animation:floaty 6s ease-in-out infinite}
+.halo{position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18%,rgba(52,211,153,.85) 26%,transparent 36%,transparent 55%,rgba(56,189,248,.8) 64%,transparent 74%,transparent 88%,rgba(167,139,250,.8) 95%,transparent);filter:blur(7px);animation:spin 9s linear infinite;opacity:.9}
+.big-ring{position:absolute;inset:0}
+.big-ring svg{transform:rotate(-90deg);width:226px;height:226px}
 .big-ring .track{stroke:rgba(255,255,255,.10)}
-.big-ring .arc{stroke-linecap:round;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 13px rgba(52,211,153,.65))}
-.big-ring .val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
-.big-ring .val small{color:#9aa7b8;font-size:10.5px;font-weight:850;letter-spacing:.20em;text-transform:uppercase}
-.big-ring .val b{font-size:60px;font-weight:760;letter-spacing:-.06em;line-height:1.02}
-.big-ring .val span{color:#6ee7b7;font-size:13px;font-weight:850}
-.hero-side{flex:1;min-width:0}.charge-lab{color:#9aa7b8;font-size:10.5px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
-.charge-val{font-size:35px;font-weight:780;letter-spacing:-.045em;line-height:1.1}.charge-val small{color:#8b98ab;font-size:14px}
-.battery{margin-top:10px;height:22px;border:2px solid rgba(255,255,255,.42);border-radius:8px;padding:3px;position:relative;background:rgba(255,255,255,.05)}
-.battery::after{content:"";position:absolute;right:-8px;top:5px;width:4px;height:8px;border-radius:2px;background:rgba(255,255,255,.42)}
-.battery i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#10b981,#0ea5e9,#8b5cf6);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.segs{display:flex;gap:3px;margin-top:8px}.segs i{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.13)}.segs i.on{background:linear-gradient(90deg,#10b981,#38bdf8)}
-.note{color:#93a2b5;font-size:11.5px;line-height:1.6;margin-top:12px}
-.ecg{width:100%;height:32px;display:block;margin-top:12px;position:relative;z-index:1;opacity:.9}
-.ecg path{fill:none;stroke:url(#ecg-grad);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160 160;animation:ecg 3.4s linear infinite;filter:drop-shadow(0 0 6px rgba(52,211,153,.6))}
-.hero-chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;position:relative;z-index:1}
-.chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:7px 11px;font-size:11.5px;font-weight:800;color:#e0f2fe;backdrop-filter:blur(14px)}.chip b{color:#6ee7b7;font-size:13px}
-.trust{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
-.trust div{padding:13px 9px;border-radius:21px;background:linear-gradient(155deg,rgba(255,255,255,.11),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.trust b{font-size:17px;display:block;letter-spacing:-.02em}.trust small{color:#8b98ab;font-size:9.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;display:block;margin-top:4px;line-height:1.35}
-.card{background:linear-gradient(155deg,rgba(255,255,255,.115),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:19px;margin-top:14px;backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);box-shadow:0 22px 48px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.18)}
-.card h2{font-size:12px;font-weight:850;letter-spacing:.17em;text-transform:uppercase;color:#eef6ff;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tag{letter-spacing:.03em;text-transform:none;font-size:10.5px;color:#6ee7b7;background:rgba(16,185,129,.15);border:1px solid rgba(110,231,183,.18);padding:4px 8px;border-radius:99px;font-weight:850;white-space:nowrap}
-.tag.trad{color:#fde68a;background:rgba(250,204,21,.12);border-color:rgba(253,230,138,.16)}
-.why{margin-top:14px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;position:relative;z-index:1}
-.why summary{cursor:pointer;font-size:13px;font-weight:850;color:#a7f3d0;list-style:none}.why summary::-webkit-details-marker{display:none}
-.why summary::after{content:" +";color:#7dd3fc}.why[open] summary::after{content:" −"}
-.comp{display:grid;grid-template-columns:92px 1fr 34px;align-items:center;gap:9px;margin-top:10px;font-size:11.5px;color:#aeb9c8}
-.comp .bar{margin:0}.comp b{text-align:right;color:#fff}
-.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#10b981,#0ea5e9,#8b5cf6);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
-.section-title{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:26px 2px 3px}
-.section-sub{color:#93a2b5;font-size:12.5px;line-height:1.55;margin:0 2px}
-.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:13px}
-.metric{position:relative;overflow:hidden;padding:16px 12px 13px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.125),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);box-shadow:0 16px 36px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .25s ease}
-.metric::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#10b981,#0ea5e9)}
-.metric.sleep::before{background:linear-gradient(90deg,#8b5cf6,#38bdf8)}
-.metric.rhr::before{background:linear-gradient(90deg,#fb7185,#f59e0b)}
-.metric:active{transform:scale(.97)}
-.metric .ml{font-size:10px;font-weight:850;letter-spacing:.15em;text-transform:uppercase;color:#9aa7b8}
-.metric .mv{font-size:26px;font-weight:800;letter-spacing:-.045em;margin-top:7px;line-height:1}.metric .mv small{font-size:11px;color:#8b98ab}
-.metric .mu{color:#8b98ab;font-size:10.5px;font-weight:700;margin-top:6px;line-height:1.4;min-height:30px}
-.status{display:inline-block;margin-top:7px;padding:4px 7px;border-radius:99px;font-size:9.5px;font-weight:900;letter-spacing:.04em}
-.status.good{color:#86efac;background:rgba(74,222,128,.14)}.status.ok{color:#fde68a;background:rgba(250,204,21,.14)}
-.status.watch{color:#fda4af;background:rgba(244,63,94,.15)}.status.na{color:#9aa7b8;background:rgba(255,255,255,.08)}
-.minibars{display:flex;align-items:flex-end;gap:3px;height:34px;margin-top:9px}
-.minibars i{flex:1;border-radius:4px 4px 2px 2px;background:rgba(255,255,255,.14);min-height:4px;transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
-.minibars i.has{background:linear-gradient(180deg,#7dd3fc,#10b981)}.minibars i.today{background:linear-gradient(180deg,#6ee7b7,#0ea5e9);box-shadow:0 0 11px rgba(52,211,153,.5)}
-.metric.sleep .mv{color:#c4b5fd}.metric.hrv .mv{color:#6ee7b7}.metric.rhr .mv{color:#fda4af}
-.rows{margin-top:5px}.row{display:flex;align-items:center;gap:11px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.09)}
-.row:last-child{border-bottom:0;padding-bottom:2px}.dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
-.row .nm{flex:1;min-width:0}.row .nm b{font-size:15px;display:block}.row .nm small{color:#8b98ab;font-size:11.5px;line-height:1.45;display:block;margin-top:2px}
-.row .num{text-align:right}.row .num b{font-size:19px;font-weight:850;letter-spacing:-.02em}.row .num small{display:block;color:#8b98ab;font-size:10px;font-weight:800;margin-top:1px}
-.na{color:#7d8a9c!important;font-size:12px!important}
-.sugg{list-style:none;margin-top:5px}.sugg li{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09)}
-.sugg li:last-child{border-bottom:0;padding-bottom:2px}
-.sugg .ic{width:36px;height:36px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:16px;background:linear-gradient(145deg,rgba(16,185,129,.20),rgba(14,165,233,.14));border:1px solid rgba(255,255,255,.16)}
-.sugg b{font-size:15px;display:block}.sugg small{color:#aeb9c8;font-size:12.5px;line-height:1.55;display:block;margin-top:3px}
-.last7-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.last7-avg{text-align:right}.last7-avg b{font-size:28px;font-weight:850;color:#6ee7b7}.last7-avg small{display:block;color:#8b98ab;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-.last7-svg{width:100%;height:auto;display:block;margin-top:8px}
-.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
-.kpi{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:19px;padding:13px 8px;text-align:center}
-.kpi b{font-size:21px;font-weight:850;display:block}.kpi small{color:#8b98ab;font-size:9.5px;font-weight:850;letter-spacing:.09em;text-transform:uppercase;display:block;margin-top:4px}
-.balance{display:flex;height:14px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.10);margin-top:14px}
-.balance i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.split{display:flex;justify-content:space-between;margin-top:10px;font-size:13px}.split b{font-size:17px}
-.dosha{margin-top:18px}.drow{display:flex;align-items:center;gap:10px;margin-top:12px}
-.drow .dn{width:52px;font-size:13px;font-weight:850}.drow .bar{flex:1}.drow .dp{width:42px;text-align:right;font-weight:850}
-.mtabs{display:flex;gap:7px;margin-top:14px}.mtabs button{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#cbd5e1;border-radius:99px;padding:9px 4px;font-size:11.5px;font-weight:850;cursor:pointer;transition:all .25s ease}
-.mtabs button.on{background:linear-gradient(90deg,#10b981,#0ea5e9,#8b5cf6);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(14,165,233,.32)}
-.trend{display:flex;align-items:flex-end;gap:7px;height:96px;margin-top:16px}
-.trend .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
-.trend .col i{width:100%;max-width:30px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#6ee7b7,#10b981 48%,#0369a1);height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
-.trend .col small{color:#8b98ab;font-size:10px;font-weight:750;text-align:center}.trend .col.today i{background:linear-gradient(180deg,#7dd3fc,#10b981);box-shadow:0 0 19px rgba(52,211,153,.55)}
-.hlist{margin-top:8px;max-height:440px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.hrow{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09)}.hrow:last-child{border-bottom:0}
-.hdate{width:52px;flex:none;text-align:center;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:15px;padding:8px 2px;height:fit-content}
-.hdate b{font-size:17px;display:block;line-height:1.1}.hdate small{color:#8b98ab;font-size:9.5px;font-weight:850;text-transform:uppercase}
-.hmain{flex:1;min-width:0}.hmain .top2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.hmain .top2 b{font-size:14.5px}.hmain .top2 span{color:#6ee7b7;font-weight:900;white-space:nowrap}
-.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-.hgrid div{background:rgba(255,255,255,.055);border-radius:10px;padding:6px 3px;text-align:center}
-.hgrid b{font-size:13px;display:block}.hgrid small{color:#8b98ab;font-size:8.5px;font-weight:850;text-transform:uppercase}
-.hsub{color:#8b98ab;font-size:11px;margin-top:7px;line-height:1.5}
-.foot{color:#6f7d90;font-size:11px;line-height:1.65;text-align:center;margin-top:24px}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 28px);max-width:402px;background:rgba(10,15,24,.72);backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.17);border-radius:28px;box-shadow:0 22px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);z-index:9;display:flex;padding:10px 8px}
-nav a{flex:1;text-align:center;color:#8b98ab;text-decoration:none;font-size:10.5px;font-weight:850;letter-spacing:.05em;padding:5px 0;border-radius:19px;transition:all .25s ease}
-nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-gradient(145deg,rgba(16,185,129,.30),rgba(14,165,233,.22))}
-
-.diet-water{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px;border-radius:20px;background:linear-gradient(135deg,rgba(14,165,233,.18),rgba(16,185,129,.12));border:1px solid rgba(125,211,252,.35)}.diet-water b{font-size:26px;display:block}.diet-water small{color:#aeb9c8;font-size:12px;line-height:1.55;display:block}.diet-water .drop{font-size:30px}
-.rep{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.rep div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:20px;padding:14px}
-.rep b{font-size:14px;display:block}.rep small{color:#aeb9c8;font-size:12px;line-height:1.6;display:block;margin-top:6px}
-.win{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
-.win div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:18px;padding:12px 8px;text-align:center}
-.win b{font-size:19px;display:block;color:#6ee7b7}.win small{color:#8b98ab;font-size:9.5px;font-weight:850;text-transform:uppercase;display:block;margin-top:4px;line-height:1.4}
-@media(max-width:370px){.big-ring{width:148px;height:148px}.big-ring svg{width:148px;height:148px}.big-ring .val b{font-size:50px}.charge-val{font-size:29px}h1{font-size:30px}.metric .mv{font-size:22px}}
+.big-ring .arc{stroke-linecap:round;transition:stroke-dashoffset 2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 16px rgba(52,211,153,.75))}
+.ring-val{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring-val small{color:#9fb0c3;font-size:10.5px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}
+.ring-val b{font-size:76px;font-weight:800;letter-spacing:-.06em;line-height:1}
+.ring-val span{color:#6ee7b7;font-size:15px;font-weight:900}
+.verdict{position:relative;z-index:1;font-size:16.5px;font-weight:800;line-height:1.5;margin-top:8px}
+.verdict small{display:block;color:#aebdd0;font-size:12.5px;font-weight:650;margin-top:4px}
+.ecg{width:100%;height:34px;display:block;margin-top:12px;position:relative;z-index:1}
+.ecg path{fill:none;stroke:url(#ecg-grad);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:170 170;animation:ecg 3.2s linear infinite;filter:drop-shadow(0 0 7px rgba(52,211,153,.65))}
+.pillars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:14px;position:relative;z-index:1}
+.pillar{background:rgba(4,10,18,.42);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:13px 6px;text-align:center}
+.pillar b{font-size:19px;display:block;letter-spacing:-.02em}.pillar small{color:#93a6bb;font-size:9.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:4px;line-height:1.35}
+.card{border-radius:32px;padding:20px;margin-top:16px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#10b981,#0ea5e9,#8b5cf6)}
+.card.sleep-card::before{background:linear-gradient(90deg,#8b5cf6,#38bdf8,#34d399)}
+.card.signal-card::before{background:linear-gradient(90deg,#f59e0b,#fb7185,#8b5cf6)}
+.card h2{font-size:21px;font-weight:850;letter-spacing:-.03em;display:flex;justify-content:space-between;align-items:center;gap:9px}
+.tag{font-size:10.5px;color:#6ee7b7;background:rgba(16,185,129,.16);border:1px solid rgba(110,231,183,.22);padding:5px 9px;border-radius:99px;font-weight:900;white-space:nowrap;letter-spacing:.02em}
+.tag.warn{color:#fde68a;background:rgba(250,204,21,.13);border-color:rgba(253,230,138,.22)}
+.tag.bad{color:#fda4af;background:rgba(244,63,94,.15);border-color:rgba(253,164,175,.25)}
+.lead{color:#aebdd0;font-size:13px;line-height:1.6;margin-top:7px}.lead b{color:#fff}
+.sleep-big{display:flex;align-items:flex-end;gap:14px;margin-top:16px}
+.sleep-big .num{font-size:64px;font-weight:850;letter-spacing:-.06em;line-height:.95;color:#c4b5fd;text-shadow:0 0 34px rgba(139,92,246,.55)}
+.sleep-big .num small{font-size:18px;color:#93a6bb}
+.sleep-big .meta{flex:1;padding-bottom:6px}.sleep-big .meta b{font-size:16px;display:block}.sleep-big .meta small{color:#93a6bb;font-size:12px;line-height:1.55;display:block;margin-top:3px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:104px;margin-top:18px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bar-col i{width:100%;max-width:34px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#c4b5fd,#38bdf8 58%,#0369a1);height:0;transition:height 1.25s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 16px rgba(56,189,248,.28)}
+.bar-col.today i{background:linear-gradient(180deg,#6ee7b7,#0ea5e9);box-shadow:0 0 22px rgba(52,211,153,.6)}
+.bar-col.empty i{background:rgba(255,255,255,.12);box-shadow:none}
+.bar-col small{color:#93a6bb;font-size:10px;font-weight:800;text-align:center;line-height:1.35}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:16px}
+.kpi{background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.13);border-radius:19px;padding:13px 7px;text-align:center}
+.kpi b{font-size:18px;font-weight:850;display:block;letter-spacing:-.02em}.kpi small{color:#93a6bb;font-size:9.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:4px;line-height:1.4}
+.action{margin-top:15px;padding:15px;border-radius:21px;background:linear-gradient(135deg,rgba(16,185,129,.20),rgba(14,165,233,.13));border:1px solid rgba(110,231,183,.30);font-size:14px;line-height:1.6}
+.action b{display:block;font-size:15.5px;margin-bottom:2px}
+.signal-head{display:flex;align-items:center;gap:15px;margin-top:16px}
+.signal-orb{width:86px;height:86px;flex:none;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;font-size:13px;line-height:1.25;padding:10px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.28),rgba(16,185,129,.24) 45%,rgba(4,20,16,.72));border:1px solid rgba(110,231,183,.45);box-shadow:0 0 42px rgba(16,185,129,.42),inset 0 1px 0 rgba(255,255,255,.4);animation:breathe 3.8s ease-in-out infinite}
+.signal-orb.warn{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.3),rgba(245,158,11,.30) 45%,rgba(28,18,2,.75));border-color:rgba(253,224,71,.5);box-shadow:0 0 42px rgba(245,158,11,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.signal-orb.bad{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.3),rgba(244,63,94,.34) 45%,rgba(30,4,12,.78));border-color:rgba(253,164,175,.55);box-shadow:0 0 46px rgba(244,63,94,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+.signal-head .txt{flex:1}.signal-head .txt b{font-size:19px;display:block;line-height:1.3}.signal-head .txt small{color:#aebdd0;font-size:12.5px;line-height:1.6;display:block;margin-top:4px}
+.rows{margin-top:8px}.row{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.row:last-child{border-bottom:0;padding-bottom:2px}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}
+.dot.good{background:#4ade80;box-shadow:0 0 13px #4ade80}.dot.watch{background:#facc15;box-shadow:0 0 13px #facc15}.dot.bad{background:#fb7185;box-shadow:0 0 13px #fb7185}.dot.na{background:#64748b}
+.row .nm{flex:1;min-width:0}.row .nm b{font-size:15px;display:block}.row .nm small{color:#93a6bb;font-size:11.5px;line-height:1.45;display:block;margin-top:2px}
+.row .num{text-align:right}.row .num b{font-size:18px;font-weight:850}.row .num small{display:block;color:#93a6bb;font-size:10px;font-weight:850;margin-top:1px}
+.na{color:#7d8fa5!important;font-size:12px!important}
+.growth-row{margin-top:16px}
+.growth-row .top-line{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.growth-row .top-line b{font-size:15px}.growth-row .top-line span{font-weight:900;font-size:15px}
+.growth-row small{color:#93a6bb;font-size:11.5px;display:block;margin-top:3px;line-height:1.5}
+.track{height:11px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden;margin-top:8px}
+.track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#10b981,#0ea5e9,#8b5cf6);transition:width 1.5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 16px rgba(14,165,233,.45)}
+.up{color:#6ee7b7}.down{color:#fda4af}.flat{color:#fde68a}
+.hrow{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.hrow:last-child{border-bottom:0;padding-bottom:2px}
+.hdate{width:50px;flex:none;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:8px 2px}
+.hdate b{font-size:17px;display:block;line-height:1.1}.hdate small{color:#93a6bb;font-size:9.5px;font-weight:900;text-transform:uppercase}
+.hmain{flex:1;min-width:0}.hmain b{font-size:14px;display:block}.hmain small{color:#93a6bb;font-size:11.5px;line-height:1.5;display:block;margin-top:2px}
+.hrec{text-align:right}.hrec b{font-size:19px;color:#6ee7b7}.hrec small{display:block;color:#93a6bb;font-size:9.5px;font-weight:900;text-transform:uppercase}
+.foot{color:#71839a;font-size:11px;line-height:1.7;text-align:center;margin-top:24px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 28px);max-width:402px;background:rgba(8,13,22,.74);backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);border:1px solid rgba(255,255,255,.18);border-radius:29px;box-shadow:0 24px 52px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2);z-index:9;display:flex;padding:10px 8px}
+nav a{flex:1;text-align:center;color:#93a6bb;text-decoration:none;font-size:10.5px;font-weight:900;letter-spacing:.04em;padding:6px 0;border-radius:20px;transition:all .25s ease}
+nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-gradient(145deg,rgba(16,185,129,.36),rgba(14,165,233,.26));box-shadow:0 8px 22px rgba(16,185,129,.28)}
+@media(max-width:370px){.ring-wrap{width:198px;height:198px}.big-ring svg{width:198px;height:198px}.ring-val b{font-size:66px}h1{font-size:31px}.sleep-big .num{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="aurora"></div><div class="stars"></div>
 <div class="app">
   <div class="top rise">
     <div class="avatar">NV</div>
-    <div class="who"><b>NADI VED</b><small>2.0 · Ancient Wisdom · Modern Intelligence</small></div>
+    <div class="who"><b>NADI VED</b><small>Body Growth · Neend · Early Signal</small></div>
     <div class="sync" id="sync"><i></i><span id="sync-t">Garmin 165</span></div>
   </div>
 
   <p class="date rise d1" id="date">Aaj</p>
   <h1 class="rise d1" id="greet">Namaste, Haresh</h1>
-  <p class="sub rise d1" id="simple">Garmin health data load ho raha hai…</p>
+  <p class="sub rise d1" id="simple">Garmin data load ho raha hai…</p>
 
-  <section class="hero rise d2" id="home" aria-label="Aaj ki health recovery">
-    <div class="hero-grid">
+  <section class="hero glass rise d2" id="home" aria-label="Aaj ka body signal">
+    <p class="hero-lab">Aaj ka Body Signal</p>
+    <div class="ring-wrap">
+      <div class="halo"></div>
       <div class="big-ring">
-        <svg width="166" height="166" viewBox="0 0 166 166">
+        <svg viewBox="0 0 226 226" aria-hidden="true">
           <defs><linearGradient id="rec-grad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#10b981"/><stop offset=".55" stop-color="#0ea5e9"/><stop offset="1" stop-color="#8b5cf6"/>
+            <stop offset="0" stop-color="#34d399"/><stop offset=".52" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/>
           </linearGradient></defs>
-          <circle class="track" cx="83" cy="83" r="73" fill="none" stroke-width="15"/>
-          <circle class="arc" id="arc-rec" cx="83" cy="83" r="73" fill="none" stroke="url(#rec-grad)" stroke-width="15"/>
+          <circle class="track" cx="113" cy="113" r="99" fill="none" stroke-width="17"/>
+          <circle class="arc" id="arc-rec" cx="113" cy="113" r="99" fill="none" stroke="url(#rec-grad)" stroke-width="17"/>
         </svg>
-        <div class="val"><small>Recovery</small><b id="v-rec">–</b><span id="s-rec">—</span></div>
-      </div>
-      <div class="hero-side">
-        <p class="charge-lab">Body Charge</p>
-        <p class="charge-val"><span id="v-charge">–</span><small> / 100</small></p>
-        <div class="battery"><i id="charge-fill"></i></div>
-        <div class="segs" id="charge-segs"></div>
-        <p class="note" id="charge-note" style="margin-top:9px">Garmin Body Battery se auto</p>
+        <div class="ring-val"><small>Recovery</small><b id="v-rec">–</b><span id="s-rec">—</span></div>
       </div>
     </div>
-    <svg class="ecg" viewBox="0 0 360 36" aria-hidden="true">
-      <defs><linearGradient id="ecg-grad" x1="0" x2="1"><stop offset="0" stop-color="#10b981"/><stop offset=".55" stop-color="#0ea5e9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
-      <path d="M0 19 H54 L66 19 L74 8 L84 30 L92 19 H142 L154 19 L162 5 L174 33 L182 19 H236 L248 19 L256 9 L266 29 L274 19 H360"/>
+    <p class="verdict" id="verdict">Data aa raha hai…<small>Neend + HRV se aaj ka faisla banega.</small></p>
+    <svg class="ecg" viewBox="0 0 340 34" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="ecg-grad" x1="0" x2="1"><stop offset="0" stop-color="#34d399"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+      <path d="M0 17 H52 L62 17 L70 5 L80 29 L88 17 H132 L142 17 L150 5 L160 29 L168 17 H212 L222 17 L230 5 L240 29 L248 17 H340"/>
     </svg>
-    <div class="hero-chips">
-      <span class="chip">Sleep <b id="chip-slp">–</b></span>
-      <span class="chip">Strain <b id="v-str">–</b> / 21 · <span id="s-str">—</span></span>
-      <span class="chip">Aura <b id="hero-aura">–</b></span>
+    <div class="pillars">
+      <div class="pillar"><b id="p-sleep" style="color:#c4b5fd">–</b><small>Neend</small></div>
+      <div class="pillar"><b id="p-hrv" style="color:#6ee7b7">–</b><small>HRV</small></div>
+      <div class="pillar"><b id="p-signal" style="color:#fde68a;font-size:15px;padding-top:3px">–</b><small>Early Signal</small></div>
     </div>
-    <details class="why" id="why">
-      <summary>Recovery contributors · score kyun?</summary>
-      <div id="components"></div>
-      <p class="note" id="method-note">Score Garmin measured signal se banta hai.</p>
-    </details>
   </section>
 
-  <section class="trust rise d3" aria-label="Data quality aur confidence">
-    <div><b id="trust-quality">–</b><small>Data quality</small></div>
-    <div><b id="trust-baseline">–</b><small>Personal baseline</small></div>
-    <div><b id="trust-confidence">–</b><small>Score confidence</small></div>
-  </section>
-
-  <h2 class="section-title rise d3">Aaj shareer kaisa hai?</h2>
-  <p class="section-sub rise d3">Teen sabse important signal — apne usual se tulna ke saath.</p>
-  <section class="metrics rise d3" aria-label="Sleep HRV Resting HR">
-    <div class="metric sleep"><p class="ml">Sleep</p><p class="mv" id="v-slp">–</p><p class="mu" id="usual-slp">Usual · baseline ban raha hai</p><span class="status na" id="st-slp">—</span><div class="minibars" id="bars-slp"></div></div>
-    <div class="metric hrv"><p class="ml">HRV</p><p class="mv" id="card-hrv">–</p><p class="mu" id="usual-hrv">Usual · baseline ban raha hai</p><span class="status na" id="st-hrv">—</span><div class="minibars" id="bars-hrv"></div></div>
-    <div class="metric rhr"><p class="ml">Resting HR</p><p class="mv" id="card-rhr">–</p><p class="mu" id="usual-rhr">Usual · baseline ban raha hai</p><span class="status na" id="st-rhr">—</span><div class="minibars" id="bars-rhr"></div></div>
-  </section>
-
-  <section class="card reveal" id="health">
-    <h2>Health Monitor <span class="tag">Garmin measured</span></h2>
-    <div class="rows" id="rows"></div>
-    <p class="note" id="missing-note">Jo signal Garmin se nahi mila, wahan Data unavailable dikhega — fake number nahi.</p>
-  </section>
-
-  <section class="card reveal" id="suggestion">
-    <h2>Aaj ka Suggestion <span class="tag">Health pehle</span></h2>
-    <ul class="sugg" id="sugg"></ul>
-    <p class="note">Salah aaj ke asli Garmin number aur apne usual se badlav par banti hai. Ye wellness guidance hai, medical diagnosis nahi.</p>
-  </section>
-
-
-  <section class="card reveal" id="diet">
-    <h2>Aaj ka Diet · Paani <span class="tag">HRV + Stress se auto</span></h2>
-    <div class="diet-water"><span class="drop">💧</span><div><b id="water-target">–</b><small id="water-note">Data load ho raha hai…</small></div></div>
-    <ul class="sugg" id="diet-list"></ul>
-    <p class="note">Garmin paani peena nahi napta — ye aaj ke HRV, stress, Recovery, neend aur dosha pattern se salah hai, intake ka daava nahi. Wazan, garmi aur kasrat se paani badal sakta hai; kidney/dil ki bimari ho toh doctor ki salah pehle. Supplement test/doctor ke baad hi.</p>
-  </section>
-
-  <section class="card reveal" id="reports">
-    <h2>AI Wellness Reports <span class="tag">Asli data se</span></h2>
-    <div class="rep"><div><b>🌅 Morning Report</b><small id="rep-morning">Data load ho raha hai…</small></div>
-    <div><b>🌙 Evening Report</b><small id="rep-evening">Data load ho raha hai…</small></div></div>
-    <p class="note">Report Garmin measured data + apne baseline se banti hai. Traditional salah alag chinhit hai.</p>
-  </section>
-  <section class="card reveal" id="last7">
-    <div class="last7-head"><h2>Last 7 Days <span class="tag">Recovery</span></h2>
-      <div class="last7-avg"><b id="last7-avg">–</b><small>Average</small></div></div>
-    <svg class="last7-svg" id="last7-svg" viewBox="0 0 320 118" role="img" aria-label="Last 7 days recovery chart"></svg>
-    <p class="note" id="last7-note">Roz ka Garmin data auto judta hai.</p>
-  </section>
-
-
-  <section class="card reveal" id="analytics">
-    <h2>7 · 30 · 90 Day Analytics <span class="tag">Personal baseline</span></h2>
-    <div class="win" id="win"></div>
-    <p class="note" id="win-note">Din judte jayenge, analytics apne aap pakka hoga — fake average nahi.</p>
-    <div class="rows" id="patterns"></div>
-  </section>
-  <section class="card reveal" id="history">
-    <h2>Roz ka Data · History <span class="tag" id="trend-tag">Auto save</span></h2>
-    <div class="mtabs" id="mtabs">
-      <button type="button" data-m="recovery" class="on">Recovery</button>
-      <button type="button" data-m="sleepScore">Sleep</button>
-      <button type="button" data-m="hrvMs">HRV</button>
-      <button type="button" data-m="auraScore">Aura</button>
+  <section class="card glass sleep-card reveal" id="sleep">
+    <h2>🌙 Neend Perfect Track <span class="tag" id="sleep-tag">Garmin auto</span></h2>
+    <p class="lead">Body growth ki neev neend hai. <b>Score, samay aur 7 raat ki lay</b> — teeno ek jagah.</p>
+    <div class="sleep-big">
+      <div class="num" id="sleep-num">–</div>
+      <div class="meta"><b id="sleep-status">Data load ho raha hai</b><small id="sleep-meta">Usual se tulna baseline bante hi pakki hogi.</small></div>
     </div>
-    <div class="trend" id="trend"></div>
-    <p class="note" id="trend-note">Har din ka Garmin data auto save hota hai.</p>
-    <div class="hlist" id="hlist"></div>
-  </section>
-
-  <section class="card reveal" id="nadi">
-    <h2>Nadi · Aura <span class="tag trad">Traditional andaza</span></h2>
+    <div class="bars" id="sleep-bars" aria-label="Pichhli 7 raat sleep score"></div>
     <div class="kpis">
-      <div class="kpi"><b id="k-naadi" style="color:#67e8f9">–</b><small>Naadi</small></div>
-      <div class="kpi"><b id="k-dom">–</b><small>Aaj ki Nadi</small></div>
-      <div class="kpi"><b id="k-risk">–</b><small>Health signal</small></div>
+      <div class="kpi"><b id="sleep-avg">–</b><small>7 raat average</small></div>
+      <div class="kpi"><b id="sleep-usual">–</b><small>Usual score</small></div>
+      <div class="kpi"><b id="sleep-lay">–</b><small>Neend ki lay</small></div>
     </div>
-    <div class="balance"><i id="bal-c" style="background:linear-gradient(90deg,#0284c7,#818cf8)"></i><i id="bal-s" style="background:linear-gradient(90deg,#f59e0b,#f43f5e)"></i></div>
-    <div class="split"><span>Chandra <b id="v-chan">–</b></span><span>Surya <b id="v-sur">–</b></span></div>
-    <p class="note">Chandra = shaant, dhyaan ka samay · Surya = sakriya, kaam ka samay. Watch seedha naadi nahi napti; ye HRV + saans pattern ki traditional vyakhya hai.</p>
-    <div class="dosha">
-      <h2>Vata · Pitta · Kapha <span class="tag trad">HRV se auto</span></h2>
-      <div class="drow"><span class="dn" style="color:#67e8f9">Vata</span><div class="bar"><i id="bar-vata" style="background:linear-gradient(90deg,#0284c7,#67e8f9)"></i></div><span class="dp" id="p-vata">–</span></div>
-      <div class="drow"><span class="dn" style="color:#fbbf24">Pitta</span><div class="bar"><i id="bar-pitta" style="background:linear-gradient(90deg,#f59e0b,#f43f5e)"></i></div><span class="dp" id="p-pitta">–</span></div>
-      <div class="drow"><span class="dn" style="color:#4ade80">Kapha</span><div class="bar"><i id="bar-kapha" style="background:linear-gradient(90deg,#15803d,#4ade80)"></i></div><span class="dp" id="p-kapha">–</span></div>
-      <p class="note" id="dosha-note">Manual kuch nahi — HRV, saans, stress, neend aur Body Battery pattern se auto. Paramparik andaza hai, diagnosis nahi.</p>
-    </div>
-
+    <div class="action" id="sleep-action"><b>Aaj raat ka lakshya</b>Data aate hi salah banegi.</div>
   </section>
 
-  <p class="foot">Sirf Garmin Forerunner 165 · Roz subah 7 + shaam 7 baje auto sync<br>Measured data Garmin ka hai · Aura/Naadi/Dosha traditional interpretation hai.</p>
+  <section class="card glass signal-card reveal" id="signal">
+    <h2>🛡️ Bimari Early Signal <span class="tag warn" id="signal-tag">Baseline</span></h2>
+    <p class="lead">Ek number se nahi — <b>HRV, dil, saans, neend, stress, urja</b> apne usual se ek saath badle toh pehla sanket milta hai.</p>
+    <div class="signal-head">
+      <div class="signal-orb warn" id="signal-orb">–</div>
+      <div class="txt"><b id="signal-title">Signal check ho raha hai</b><small id="signal-note">Baseline bante hi ye aur pakka hoga. Ye early sanket hai, diagnosis nahi.</small></div>
+    </div>
+    <div class="rows" id="signal-rows"></div>
+    <div class="action" id="signal-action"><b>Aaj kya karna hai</b>Data aate hi salah banegi.</div>
+  </section>
+
+  <section class="card glass reveal" id="growth">
+    <h2>📈 Body Growth <span class="tag" id="growth-tag">7 din trend</span></h2>
+    <p class="lead">Growth matlab roz zor nahi — <b>neend, HRV aur Recovery ka trend upar</b> jana hi asli pragati hai.</p>
+    <div id="growth-rows"></div>
+    <div class="kpis">
+      <div class="kpi"><b id="g-battery">–</b><small>Body Battery</small></div>
+      <div class="kpi"><b id="g-strain">–</b><small>Strain / 21</small></div>
+      <div class="kpi"><b id="g-steps">–</b><small>Steps</small></div>
+    </div>
+    <div class="action" id="growth-action"><b>Aaj ka growth kadam</b>Data aate hi salah banegi.</div>
+  </section>
+
+  <section class="card glass reveal" id="history">
+    <h2>🗓️ Roz ka Data <span class="tag" id="history-tag">Auto save</span></h2>
+    <p class="lead">Har din auto save hota hai. Neeche sirf kaam ke number — <b>Neend · HRV · Recovery</b>.</p>
+    <div id="history-list"></div>
+  </section>
+
+  <p class="foot">Sirf Garmin Forerunner 165 · Roz subah 7 + shaam 7 baje auto sync<br>
+  Jo data nahi mila wahan Data unavailable — fake number kabhi nahi.<br>
+  Early Signal wellness sanket hai, medical diagnosis nahi. Lakshan ho toh doctor.</p>
 </div>
 
 <nav>
-  <a href="#home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-  <a href="#health"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Health</a>
-  <a href="#history"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>History</a>
-  <a href="#nadi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 13A8.5 8.5 0 1 1 11 4a7 7 0 0 0 9 9z"/></svg>Nadi</a>
+  <a href="#home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Aaj</a>
+  <a href="#sleep"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 13A8.5 8.5 0 1 1 11 4a7 7 0 0 0 9 9z"/></svg>Neend</a>
+  <a href="#signal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Signal</a>
+  <a href="#growth"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Growth</a>
 </nav>
 
 <script>
@@ -295,8 +225,31 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const num=v=>(typeof v==="number"&&isFinite(v))?v:null;
 const positive=v=>num(v)>0?v:null;
 /* Aakhri asli sync — sirf tab jab data file load na ho; date saaf dikhti hai */
-const FALLBACK={source:"garmin-personal-api",device:"Garmin Forerunner 165",date:"2026-12-27",syncedAt:"2026-12-27T04:42+05:30",hrvMs:50,breathPerMin:14,restingHr:55,stress:30,bodyBattery:50,sleepScore:70,sleepMinutes:null,steps:null,chandra:58,surya:42,dominant:"Chandra",naadiScore:71,recovery:68,auraScore:70,illnessRisk:"Baseline pending",history:[],insights:null,scoreMeta:{confidence:"Low — baseline ban raha hai",baselineDays:0,components:{sleep:70,hrv:60,restingHr:70,breathing:95,stress:70,bodyBattery:50},method:"Sleep 30% + HRV 30% + Resting HR 15% + Saans 10% + Body Battery 10% + Stress 5%",hrvMethod:"Provisional HRV scale — personal baseline ban raha hai"}};
+const FALLBACK={source:"garmin-personal-api",device:"Garmin Forerunner 165",date:"2026-12-27",
+ syncedAt:"2026-12-27T04:42+05:30",hrvMs:50,breathPerMin:14,restingHr:55,stress:30,
+ bodyBattery:50,sleepScore:70,sleepMinutes:null,steps:null,recovery:62,
+ illnessRisk:"Baseline pending",history:[],scoreMeta:{baselineDays:0,confidence:"Low"}};
 
+function median(a){const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+function usualOf(hist,date,key){
+  const vals=hist.filter(x=>x.date<date&&positive(x[key])!==null).slice(-14).map(x=>x[key]);
+  return vals.length?{value:median(vals),days:vals.length}:null;
+}
+function avgOf(arr,key){
+  const v=arr.map(x=>num(x[key])).filter(v=>v!==null);
+  return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
+}
+function fmtSleepMin(m){return m===null?"Data unavailable":Math.floor(m/60)+"h "+String(m%60).padStart(2,"0")+"m";}
+function fmtDate(iso){
+  try{return new Date(iso+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});}
+  catch(e){return iso||"Aaj";}
+}
+function count(id,val,dec){
+  const el=$(id);if(val===null){el.textContent="–";return;}
+  const t0=performance.now(),dur=1400;
+  (function step(t){const p=clamp((t-t0)/dur,0,1),e=1-Math.pow(1-p,3);
+    el.textContent=(val*e).toFixed(dec||0);if(p<1)requestAnimationFrame(step);})(t0);
+}
 function strainOf(d){
   if(num(d.strain)!==null)return d.strain;
   if(num(d.stress)===null||num(d.bodyBattery)===null)return null;
@@ -304,311 +257,200 @@ function strainOf(d){
   if(positive(d.steps))s+=Math.min(d.steps/10000,1)*4;
   return Math.round(clamp(s,0,21)*10)/10;
 }
-function doshaOf(d){
-  if(d.dosha&&num(d.dosha.vata)!==null)return d.dosha;
-  const need=["hrvMs","breathPerMin","restingHr","stress","bodyBattery","sleepScore"];
-  if(need.some(k=>num(d[k])===null))return null;
-  const hrvLow=clamp((65-d.hrvMs)/40,0,1),stressN=d.stress/100,
-        breathFast=clamp((d.breathPerMin-12)/6,0,1),sleepPoor=1-d.sleepScore/100,
-        rhrHigh=clamp((d.restingHr-50)/25,0,1),bbLow=1-d.bodyBattery/100,
-        actLow=positive(d.steps)?1-Math.min(d.steps/8000,1):0.5;
-  const v=20+30*hrvLow+25*stressN+15*breathFast+20*sleepPoor;
-  const p=20+20*rhrHigh+25*stressN+15*breathFast+20*bbLow;
-  const k=15+25*actLow+20*(1-stressN)+20*bbLow+10*(d.sleepScore/100);
-  const t=v+p+k;let vata=Math.round(v/t*100),pitta=Math.round(p/t*100),kapha=100-vata-pitta;
-  return{vata,pitta,kapha,dominant:vata>=pitta&&vata>=kapha?"Vata":pitta>=kapha?"Pitta":"Kapha"};
-}
-function median(a){const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;}
-function usualOf(hist,date,key){
-  const vals=hist.filter(x=>x.date<date&&positive(x[key])!==null).slice(-14).map(x=>x[key]);
-  return vals.length?{value:median(vals),days:vals.length}:null;
-}
-function deltaText(cur,usual,unit,dec){
-  if(cur===null)return "Data unavailable";
-  if(!usual)return "Usual · baseline ban raha hai";
-  const d=cur-usual.value,sign=d>0?"+":"";
-  return "Usual "+usual.value.toFixed(dec||0)+unit+" · aaj "+sign+d.toFixed(dec||0);
-}
-function setStatus(id,text,cls){const el=$(id);el.textContent=text;el.className="status "+cls;}
-function suggestionsOf(d,rec,slp,dosha,u){
-  const out=[],hrv=num(d.hrvMs),rhr=num(d.restingHr),breath=num(d.breathPerMin),stress=num(d.stress);
-  if(rec===null)out.push(["◐","Data unavailable","Recovery ka data nahi mila — watch sync karo, salah asli number se hi banegi."]);
-  else if(rec<34)out.push(["🌿","Aaj pura aaram","Recovery sirf "+rec+"% hai — bhaari kasrat chhodo, halki sair aur jaldi sona pehle."]);
-  else if(rec<67)out.push(["🌿","Aaj halka din rakho","Recovery "+rec+"% hai — halki sair/dhyaan sahi, bhaari zor kal par rakho."]);
-  else out.push(["☀️","Shareer taiyaar hai","Recovery "+rec+"% hai — kaam aur kasrat chalegi, bas Strain had mein rakho."]);
-  if(u.hrv&&hrv!==null&&hrv<u.hrv.value*0.85)out.push(["🫁","HRV usual se kam hai","HRV "+hrv+" ms, usual "+Math.round(u.hrv.value)+" ms — aaj zor kam, 10 minute dheemi saans aur jaldi sona."]);
-  else if(u.rhr&&rhr!==null&&rhr>=u.rhr.value+4)out.push(["♥","Resting HR usual se zyada","Resting HR "+rhr+" bpm, usual "+Math.round(u.rhr.value)+" bpm — aaram, paani aur neend par dhyaan do."]);
-  else if(u.breath&&breath!==null&&breath>=u.breath.value+1.5)out.push(["🫁","Saans usual se tez hai","Saans "+breath+"/min, usual "+u.breath.value.toFixed(1)+"/min — aaj halka din rakho; lakshan ho toh doctor."]);
-  if(slp!==null&&slp<75)out.push(["🌙","Aaj jaldi sona","Sleep score "+slp+"% hai — phone pehle band karke samay par so jao, kal Recovery upar jayegi."]);
-  else if(slp!==null)out.push(["🌙","Neend ki lay banaye rakho","Sleep score "+slp+"% hai — aaj bhi wahi samay par sona, lay tootne mat do."]);
-  if(stress!==null&&stress>=50)out.push(["◐","Stress kam karo","Stress "+stress+" hai — 4 gin kar saans lo, 6 gin kar chhodo, phir 10 minute shaant baitho."]);
-  else if(dosha)out.push(["✦",dosha.dominant+" santulan",
-    dosha.dominant==="Kapha"?"Kapha "+dosha.kapha+"% zyada hai — subah halki dhoop/sair, khana halka.":
-    dosha.dominant==="Vata"?"Vata "+dosha.vata+"% zyada hai — garam khana, niyamit routine, jaldi sona.":
-    "Pitta "+dosha.pitta+"% zyada hai — thanda paani, halka khana, tez dhoop se bacho."]);
-  return out.slice(0,4);
-}
-function dietOf(d,rec,slp,dosha,u){
-  const hrv=num(d.hrvMs),stress=num(d.stress),bb=num(d.bodyBattery),steps=positive(d.steps);
-  if(hrv===null&&stress===null&&rec===null)return{water:null,waterNote:"Data unavailable — watch sync karo, salah asli HRV/stress se hi banegi.",items:[["◐","Data unavailable","HRV/stress data nahi mila — fake diet salah nahi banayi."]]};
-  const hrvLow=u.hrv&&hrv!==null&&hrv<u.hrv.value*0.85;
-  const stressHigh=stress!==null&&stress>=50, stressMid=stress!==null&&stress>=30;
-  let lo=2.0,hi=2.5; const why=[];
-  if(stressHigh){lo+=0.3;hi+=0.3;why.push("stress "+stress+" zyada");}
-  else if(stressMid)why.push("stress "+stress+" beech ka");
-  if(steps!==null&&steps>=10000){lo+=0.5;hi+=0.5;why.push(steps.toLocaleString("en-IN")+" steps");}
-  else if(steps!==null&&steps>=7000){lo+=0.3;hi+=0.3;why.push(steps.toLocaleString("en-IN")+" steps");}
-  if(rec!==null&&rec<34)why.push("Recovery "+rec+"% kam");
-  const water=lo.toFixed(1)+"–"+hi.toFixed(1)+" litre";
-  const waterNote="Aaj ka lakshya · "+Math.round(lo/0.25)+"–"+Math.round(hi/0.25)+" glass (250 ml) · din bhar thoda-thoda, ek saath zyada nahi"+(why.length?" · "+why.join(", "):"")+". Sone se 1 ghanta pehle kam karo.";
-  const items=[];
-  if(hrvLow)items.push(["🫁","HRV usual se kam — halka, protein wala khana","HRV "+hrv+" ms, usual "+Math.round(u.hrv.value)+" ms — dal, dahi/paneer, anda/machhli (jo khate ho), sabzi; bhaari tala khana aur raat der se khana taal do. Dopahar baad caffeine band — kal HRV ke liye."]);
-  else if(rec!==null&&rec>=67)items.push(["☀️","Recovery achhi — aam santulit khana","Recovery "+rec+"%"+(hrv!==null?", HRV "+hrv+" ms":"")+" — protein + sabzi + aam roti/chawal chalega; kasrat ho toh uske baad protein aur paani."]);
-  else items.push(["🌿","Halka sattvic khana","Recovery "+(rec===null?"—":rec+"%")+(hrv!==null?", HRV "+hrv+" ms":"")+" — khichdi/dal-sabzi jaisa halka khana, pet bhar kar nahi; raat ka khana sone se 2–3 ghante pehle."]);
-  if(stressHigh)items.push(["◐","Stress zyada — caffeine/shakkar kam","Stress "+stress+" hai — chai/coffee dopahar baad band, meetha aur tala kam; garam haldi-doodh ya nariyal paani chalega. Magnesium jaisa supplement bina test/doctor nahi."]);
-  else if(stressMid)items.push(["◐","Stress beech ka — caffeine seema mein","Stress "+stress+" hai — chai/coffee subah tak rakho, dopahar baad band; khana samay par, bhooke pet der tak mat raho."]);
-  if(slp!==null&&slp<75)items.push(["🌙","Neend kam — raat halki","Sleep "+slp+"% hai — raat ka khana halka aur jaldi, sone se pehle bhaari/meetha nahi; kal HRV aur Recovery dono sudhrenge."]);
-  if(dosha)items.push(["✦",dosha.dominant+" ke hisaab se (traditional)",
-    dosha.dominant==="Kapha"?"Kapha "+dosha.kapha+"% zyada — garam, halka, kam meetha/tala; subah adrak wali chai chalegi.":
-    dosha.dominant==="Vata"?"Vata "+dosha.vata+"% zyada — garam, naram khana samay par; thanda/sookha khana kam.":
-    "Pitta "+dosha.pitta+"% zyada — thanda paani, kheera/nariyal, mirch-masala aur tez dhoop kam."]);
-  return{water,waterNote,items:items.slice(0,4)};
-}
-function ring(id,val,max){
-  const arc=$(id),C=2*Math.PI*Number(arc.getAttribute("r"));
-  arc.style.strokeDasharray=C;
-  if(val===null){arc.style.strokeDashoffset=C;return;}
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{arc.style.strokeDashoffset=C*(1-clamp(val/max,0,1));}));
-}
-function count(id,val,dec){
-  const el=$(id);if(val===null){el.textContent="–";return;}
-  const t0=performance.now(),dur=1300;
-  (function step(t){const p=clamp((t-t0)/dur,0,1),e=1-Math.pow(1-p,3);
-    el.textContent=(val*e).toFixed(dec||0);if(p<1)requestAnimationFrame(step);})(t0);
-}
-function fmtDate(iso){
-  try{return new Date(iso+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});}catch(e){return iso||"Aaj";}
-}
+
 function render(d){
-  /* Purani file ke 0 ko measured sach mat mano */
   d={...d,sleepMinutes:positive(d.sleepMinutes),steps:positive(d.steps)};
-  const rec=num(d.recovery),slp=num(d.sleepScore),str=strainOf(d);
-  let histAll=(Array.isArray(d.history)?d.history:[])
+  const rec=num(d.recovery),slp=num(d.sleepScore),hrv=num(d.hrvMs),str=strainOf(d);
+  let hist=(Array.isArray(d.history)?d.history:[])
     .filter(x=>x&&x.date).map(x=>({...x,sleepMinutes:positive(x.sleepMinutes),steps:positive(x.steps)}))
     .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  if(!histAll.length&&d.date){
-    histAll=[{date:d.date,hrvMs:d.hrvMs,breathPerMin:d.breathPerMin,restingHr:d.restingHr,
-      stress:d.stress,bodyBattery:d.bodyBattery,sleepScore:d.sleepScore,sleepMinutes:d.sleepMinutes,
-      steps:d.steps,recovery:d.recovery,auraScore:d.auraScore,naadiScore:d.naadiScore,
-      strain:str,chandra:d.chandra,surya:d.surya,dominant:d.dominant,spo2:num(d.spo2)}];
-  }
-  const u={sleep:usualOf(histAll,d.date,"sleepScore"),sleepMin:usualOf(histAll,d.date,"sleepMinutes"),
-    hrv:usualOf(histAll,d.date,"hrvMs"),rhr:usualOf(histAll,d.date,"restingHr"),
-    breath:usualOf(histAll,d.date,"breathPerMin"),stress:usualOf(histAll,d.date,"stress"),
-    battery:usualOf(histAll,d.date,"bodyBattery")};
-  const priorDays=histAll.filter(x=>x.date<d.date).length;
-  const meta=d.scoreMeta||(d.insights?{confidence:d.insights.confidence,baselineDays:d.insights.baselineDays,components:d.insights.components}:null)||{};
+  if(!hist.length&&d.date)hist=[{date:d.date,hrvMs:d.hrvMs,breathPerMin:d.breathPerMin,
+    restingHr:d.restingHr,stress:d.stress,bodyBattery:d.bodyBattery,sleepScore:d.sleepScore,
+    sleepMinutes:d.sleepMinutes,steps:d.steps,recovery:d.recovery,illnessRisk:d.illnessRisk}];
+  const u={sleep:usualOf(hist,d.date,"sleepScore"),sleepMin:usualOf(hist,d.date,"sleepMinutes"),
+    hrv:usualOf(hist,d.date,"hrvMs"),rhr:usualOf(hist,d.date,"restingHr"),
+    breath:usualOf(hist,d.date,"breathPerMin"),stress:usualOf(hist,d.date,"stress"),
+    battery:usualOf(hist,d.date,"bodyBattery")};
+  const meta=d.scoreMeta||{};
+  const priorDays=hist.filter(x=>x.date<d.date).length;
   const baselineDays=num(meta.baselineDays)!==null?meta.baselineDays:Math.min(priorDays,14);
-  const core=["hrvMs","breathPerMin","restingHr","stress","bodyBattery","sleepScore","sleepMinutes","steps"];
-  const labels={hrvMs:"HRV",breathPerMin:"Saans rate",restingHr:"Resting HR",stress:"Stress",bodyBattery:"Body Battery",sleepScore:"Sleep score",sleepMinutes:"Neend ka samay",steps:"Steps"};
-  const present=core.filter(k=>num(d[k])!==null),missing=core.filter(k=>num(d[k])===null);
-  const quality=(d.insights&&num(d.insights.dataQuality)!==null)?d.insights.dataQuality:Math.round(present.length/core.length*100);
-  $("trust-quality").textContent=quality+"%";
-  $("trust-baseline").textContent=Math.min(baselineDays,7)+"/7 din";
-  $("trust-confidence").textContent=baselineDays>=14?"High":baselineDays>=7?"Medium":"Low";
-  $("missing-note").textContent=missing.length
-    ?"Abhi unavailable: "+missing.map(k=>labels[k]).join(", ")+". Fake number nahi dikhaya."
-    :"Saare core Garmin signal mil gaye hain.";
+
+  /* header + hero */
   $("date").textContent=fmtDate(d.date);
   const h=new Date().getHours();
   $("greet").textContent=(h<12?"Suprabhat":h<17?"Namaste":"Shubh Sandhya")+", Haresh";
-  $("simple").innerHTML=rec===null?"Health data unavailable hai — <b>watch sync karo</b>, data aate hi sab auto dikhega.":
-    "Aaj Recovery <b>"+rec+"%</b> · Sleep <b>"+(slp===null?"—":slp+"%")+"</b> · HRV <b>"+(num(d.hrvMs)===null?"—":d.hrvMs+" ms")+"</b>. "+
-    (rec>=67?"Shareer taiyaar hai.":rec>=34?"Sambhal ke chalna hai.":"Aaram pehle hai.");
+  $("simple").innerHTML=rec===null
+    ?"Health data unavailable hai — <b>watch sync karo</b>, data aate hi sab auto dikhega."
+    :"Neend <b>"+(slp===null?"—":slp+"%")+"</b> · HRV <b>"+(hrv===null?"—":hrv+" ms")+
+     "</b> · Recovery <b>"+rec+"%</b>. "+(rec>=67?"Shareer taiyaar hai.":rec>=34?"Sambhal ke chalna hai.":"Aaram pehle hai.");
   const synced=d.syncedAt?new Date(d.syncedAt):null;
   const ageH=synced?(Date.now()-synced.getTime())/36e5:null;
   if(ageH!==null&&ageH>36){$("sync").classList.add("stale");$("sync-t").textContent="Data purana hai";}
   else if(synced)$("sync-t").textContent="Live · "+synced.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
-  else $("sync-t").textContent="Garmin 165";
-  ring("arc-rec",rec,100);count("v-rec",rec);
-  $("s-rec").textContent=rec===null?"Data unavailable":rec>=67?"Taiyaar":rec>=34?"Sambhal ke":"Aaram";
-  const bb=num(d.bodyBattery);count("v-charge",bb);
-  $("charge-segs").innerHTML=Array.from({length:10},(_,i)=>'<i class="'+(bb!==null&&i<Math.round(bb/10)?"on":"")+'"></i>').join("");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{$("charge-fill").style.width=(bb===null?0:clamp(bb,0,100))+"%";}));
-  $("charge-note").textContent=bb===null?"Data unavailable — watch sync karo":bb>=70?"Urja bhari hai":bb>=40?"Beech ki urja — sambhal ke kharch karo":"Urja kam hai — aaram aur neend pehle";
-  $("chip-slp").textContent=slp===null?"–":slp+"%";count("v-str",str,1);
-  $("s-str").textContent=str===null?"Data unavailable":str<10?"Halka din":str<15?"Beech ka zor":"Bhaari zor";
-  /* Recovery kyun — component bars */
-  const comp=meta.components||{};
-  const compRows=[["Sleep",comp.sleep],["HRV",comp.hrv],["Resting HR",comp.restingHr],
-    ["Saans",comp.breathing],["Body Battery",comp.bodyBattery],["Stress",comp.stress]];
-  $("components").innerHTML=compRows.map(r=>'<div class="comp"><span>'+r[0]+'</span><span class="bar"><i data-w="'+(num(r[1])===null?0:clamp(r[1],0,100))+'"></i></span><b>'+(num(r[1])===null?"—":r[1])+'</b></div>').join("");
-  $("method-note").textContent=(meta.method||"Sleep + HRV + Resting HR + Saans + Body Battery + Stress se score banta hai.")
-    +" "+(meta.hrvMethod||"Personal baseline bante hi score aur sahi hoga.")
-    +" Confidence: "+(meta.confidence||(baselineDays>=7?"Medium":"Low — baseline ban raha hai"))+".";
-  $("why").addEventListener("toggle",()=>{
-    if($("why").open)requestAnimationFrame(()=>document.querySelectorAll("#components .bar i").forEach(el=>el.style.width=el.dataset.w+"%"));
-  },{once:false});
-  /* teen health signal */
-  const miniBars=(id,key)=>{
-    const vals=histAll.slice(-7).map(x=>positive(x[key]));
-    const max=Math.max(...vals.filter(v=>v!==null),1);
-    const slots=Array.from({length:7-vals.length},()=>null).concat(vals);
-    $(id).innerHTML=slots.map((v,i)=>'<i class="'+(v===null?"":i===6?"has today":"has")+'" style="height:'+(v===null?12:clamp(v/max*100,14,100))+'%"></i>').join("");
-  };
-  const sleepMin=d.sleepMinutes;
-  $("v-slp").innerHTML=sleepMin!==null?Math.floor(sleepMin/60)+'h '+(sleepMin%60)+'<small>m</small>'
-    :slp!==null?slp+'<small>% score</small>':'<small>Data unavailable</small>';
-  $("usual-slp").textContent=sleepMin!==null&&u.sleepMin?deltaText(sleepMin,u.sleepMin,"m")
-    :deltaText(slp,u.sleep,"%");
-  setStatus("st-slp",slp===null?"Data unavailable":slp>=85?"Achha":slp>=70?"Theek":"Dhyaan do",
-    slp===null?"na":slp>=85?"good":slp>=70?"ok":"watch");
-  miniBars("bars-slp",sleepMin!==null||u.sleepMin?"sleepMinutes":"sleepScore");
-  $("card-hrv").innerHTML=num(d.hrvMs)!==null?d.hrvMs+'<small> ms</small>':'<small>Data unavailable</small>';
-  $("usual-hrv").textContent=deltaText(num(d.hrvMs),u.hrv," ms");
-  if(num(d.hrvMs)===null)setStatus("st-hrv","Data unavailable","na");
-  else if(!u.hrv)setStatus("st-hrv","Baseline ban raha","ok");
-  else if(d.hrvMs>=u.hrv.value*0.95)setStatus("st-hrv","Usual jaisa","good");
-  else if(d.hrvMs>=u.hrv.value*0.85)setStatus("st-hrv","Thoda kam","ok");
-  else setStatus("st-hrv","Dhyaan do","watch");
-  miniBars("bars-hrv","hrvMs");
-  $("card-rhr").innerHTML=num(d.restingHr)!==null?d.restingHr+'<small> bpm</small>':'<small>Data unavailable</small>';
-  $("usual-rhr").textContent=deltaText(num(d.restingHr),u.rhr," bpm");
-  if(num(d.restingHr)===null)setStatus("st-rhr","Data unavailable","na");
-  else if(!u.rhr)setStatus("st-rhr","Baseline ban raha","ok");
-  else if(d.restingHr<=u.rhr.value+1)setStatus("st-rhr","Usual jaisa","good");
-  else if(d.restingHr<=u.rhr.value+3)setStatus("st-rhr","Thoda zyada","ok");
-  else setStatus("st-rhr","Dhyaan do","watch");
-  miniBars("bars-rhr","restingHr");
-  const dosha=doshaOf(d);
-  $("sugg").innerHTML=suggestionsOf(d,rec,slp,dosha,u).map(x=>'<li><span class="ic">'+x[0]+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>').join("");
-  const diet=(d.insights&&d.insights.diet&&d.insights.diet.items)?d.insights.diet:dietOf(d,rec,slp,dosha,u);
-  $("water-target").textContent=diet.water||"Data unavailable";
-  $("water-note").textContent=diet.waterNote||"";
-  $("diet-list").innerHTML=(diet.items||[]).map(x=>'<li><span class="ic">'+x[0]+'</span><span><b>'+x[1]+'</b><small>'+x[2]+'</small></span></li>').join("");
-  /* health monitor — status shabdon mein, sirf rang par nirbhar nahi */
-  const rows=[
-    ["HRV","Dil ki lay · apne usual se tulna",num(d.hrvMs),"ms","#4ade80",u.hrv,
-      v=>!u.hrv?["Baseline","ok"]:v>=u.hrv.value*.95?["Achha","good"]:v>=u.hrv.value*.85?["Theek","ok"]:["Dhyaan","watch"]],
-    ["Resting Heart Rate","Aaram mein dil ki gati",num(d.restingHr),"bpm","#fda4af",u.rhr,
-      v=>!u.rhr?["Baseline","ok"]:v<=u.rhr.value+1?["Achha","good"]:v<=u.rhr.value+3?["Theek","ok"]:["Dhyaan","watch"]],
-    ["Respiratory Rate","Saans prati minute",num(d.breathPerMin),"/min","#67e8f9",u.breath,
-      v=>!u.breath?(v<=16?["Theek","ok"]:["Dhyaan","watch"]):Math.abs(v-u.breath.value)<=.7?["Achha","good"]:v<u.breath.value+1.5?["Theek","ok"]:["Dhyaan","watch"]],
-    ["Sleep","Neend ka score",slp,"%","#c4b5fd",u.sleep,v=>v>=85?["Achha","good"]:v>=70?["Theek","ok"]:["Dhyaan","watch"]],
-    ["Stress","Garmin stress level",num(d.stress),"","#fbbf24",u.stress,v=>v<30?["Achha","good"]:v<50?["Theek","ok"]:["Dhyaan","watch"]],
-    ["Body Battery","Shareer ki urja",bb,"","#4ade80",u.battery,v=>v>=70?["Achha","good"]:v>=40?["Theek","ok"]:["Dhyaan","watch"]],
-    ["Steps","Aaj ke kadam",d.steps,"","#bef264",null,v=>v>=6000?["Achha","good"]:v>=3000?["Theek","ok"]:["Kam","watch"]]
-  ];
-  if(num(d.spo2)!==null)rows.push(["SpO2","Khoon mein oxygen (Garmin)",d.spo2,"%","#67e8f9",null,
-    v=>v>=95?["Achha","good"]:v>=90?["Theek","ok"]:["Dhyaan","watch"]]);
-  $("rows").innerHTML=rows.map(r=>{
-    const st=r[2]===null?["Data unavailable","na"]:r[6](r[2]);
-    const sub=r[5]&&r[2]!==null?r[1]+" · "+deltaText(r[2],r[5],"",r[0]==="Respiratory Rate"?1:0):r[1];
-    return '<div class="row"><span class="dot" style="background:'+(st[1]==="good"?"#4ade80":st[1]==="ok"?"#facc15":st[1]==="watch"?"#fb7185":"#64748b")+'"></span>'+
-      '<span class="nm"><b>'+r[0]+'</b><small>'+sub+'</small></span>'+
-      '<span class="num">'+(r[2]===null?'<b class="na">Data unavailable</b>':
-        '<b style="color:'+r[4]+'">'+(Number.isInteger(r[2])?r[2]:r[2].toFixed(1))+'</b><small>'+r[3]+' · '+st[0]+'</small>')+'</span></div>';
+  const arc=$("arc-rec"),C=2*Math.PI*99;
+  arc.style.strokeDasharray=C;arc.style.strokeDashoffset=C;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    arc.style.strokeDashoffset=rec===null?C:C*(1-clamp(rec/100,0,1));}));
+  count("v-rec",rec);
+  $("s-rec").textContent=rec===null?"Data unavailable":rec>=67?"Taiyaar ✦":rec>=34?"Sambhal ke":"Aaram pehle";
+  $("verdict").innerHTML=rec===null
+    ?"Data unavailable<small>Watch sync karo — fake number nahi dikhayenge.</small>"
+    :rec>=67?"Aaj shareer taiyaar hai 💪<small>Kaam aur kasrat chalegi. Neend ki lay aaj raat bhi banaye rakho.</small>"
+    :rec>=34?"Aaj halka din rakho 🌿<small>Recovery beech mein hai. Halki sair, protein-paani, aur aaj jaldi sona.</small>"
+    :"Aaj aaram hi growth hai 🌙<small>Recovery kam hai. Bhaari zor chhodo, neend poori karo.</small>";
+  $("p-sleep").textContent=slp===null?"–":slp+"%";
+  $("p-hrv").textContent=hrv===null?"–":hrv+" ms";
+
+  /* 1) Neend perfect track */
+  $("sleep-num").innerHTML=slp===null?"–":slp+"<small>% score</small>";
+  $("sleep-status").textContent=slp===null?"Data unavailable"
+    :slp>=85?"Bahut achhi neend ✦":slp>=75?"Achhi neend":slp>=65?"Theek-thaak, sudhar ki jagah hai":"Neend kamzor — aaj dhyaan do";
+  $("sleep-meta").textContent=
+    (d.sleepMinutes!==null?"Samay "+fmtSleepMin(d.sleepMinutes)
+      +(u.sleepMin?" · usual "+fmtSleepMin(Math.round(u.sleepMin.value)):"")
+      :"Neend ka samay Garmin se nahi mila — score se track ho raha hai, fake samay nahi.")
+    +(u.sleep&&slp!==null?" · Usual score "+Math.round(u.sleep.value)+"% ("+u.sleep.days+" raat)":" · Usual baseline ban raha hai");
+  const last7=hist.slice(-7);
+  const slots=Array.from({length:7-last7.length},()=>null).concat(last7);
+  $("sleep-bars").innerHTML=slots.map((x,i)=>{
+    const v=x?num(x.sleepScore):null;
+    const dt=x?new Date(x.date+"T00:00:00"):null;
+    return '<div class="bar-col'+(v===null?" empty":i===6?" today":"")+'"><i data-h="'+
+      (v===null?8:clamp(v,6,100))+'"></i><small>'+
+      (dt?dt.toLocaleDateString("en-IN",{weekday:"short"})+"<br>"+v+"%":"—")+"</small></div>";
   }).join("");
-  /* last 7 days */
-  (function(){
-    const pts=histAll.slice(-7).filter(x=>num(x.recovery)!==null),svg=$("last7-svg");
-    if(!pts.length){$("last7-avg").textContent="–";svg.innerHTML='<text x="160" y="62" fill="#8fb0c4" font-size="13" text-anchor="middle">Data unavailable</text>';return;}
-    const avg=pts.reduce((a,x)=>a+x.recovery,0)/pts.length;count("last7-avg",Math.round(avg));
-    const W=320,H=118,px=22,py=16;
-    const X=i=>pts.length===1?W/2:px+i*(W-2*px)/(pts.length-1);
-    const Y=v=>H-26-clamp(v,0,100)/100*(H-26-py);
-    const line=pts.map((x,i)=>X(i).toFixed(1)+","+Y(x.recovery).toFixed(1)).join(" ");
-    const fmt=iso=>new Date(iso+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
-    svg.innerHTML='<defs><linearGradient id="l7" x1="0" x2="1"><stop offset="0" stop-color="#10b981"/><stop offset=".55" stop-color="#0ea5e9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>'
-      +[25,50,75].map(v=>'<line x1="'+px+'" x2="'+(W-px)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="rgba(255,255,255,.09)" stroke-dasharray="3 5"/>').join("")
-      +(pts.length>1?'<polygon points="'+px+","+(H-26)+" "+line+" "+(W-px)+","+(H-26)+'" fill="rgba(52,211,153,.14)"/><polyline points="'+line+'" fill="none" stroke="url(#l7)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>':"")
-      +pts.map((x,i)=>'<circle cx="'+X(i)+'" cy="'+Y(x.recovery)+'" r="'+(i===pts.length-1?6:4)+'" fill="#041018" stroke="#34d399" stroke-width="3"/><text x="'+X(i)+'" y="'+(Y(x.recovery)-11)+'" fill="#e2f3ff" font-size="11" font-weight="700" text-anchor="middle">'+x.recovery+'</text>').join("")
-      +'<text x="'+px+'" y="'+(H-6)+'" fill="#8fb0c4" font-size="10.5">'+fmt(pts[0].date)+'</text>'
-      +'<text x="'+(W-px)+'" y="'+(H-6)+'" fill="#8fb0c4" font-size="10.5" text-anchor="end">'+fmt(pts[pts.length-1].date)+'</text>';
-    $("last7-note").textContent=pts.length<7
-      ?"Abhi "+pts.length+" din save hai — 7 din poore hote hi usual baseline pakka hoga. Fake number nahi."
-      :"Pichhle 7 din ki Recovery — average "+Math.round(avg)+"%. Roz subah 7 + shaam 7 auto sync.";
-  })();
-  /* history */
-  if(histAll.length===1&&histAll[0].date===d.date&&!histAll[0].dosha)histAll[0].dosha=dosha;
-  const savedDays=(d.historyMeta&&num(d.historyMeta.savedDays)!==null)?d.historyMeta.savedDays:histAll.length;
-  $("trend-tag").textContent=savedDays+" din save · auto";
-  const MET={recovery:"Recovery",sleepScore:"Sleep",hrvMs:"HRV",auraScore:"Aura"};
-  function drawChart(metric){
-    const cols=histAll.filter(x=>num(x[metric])!==null).slice(-14);
-    const max=metric==="hrvMs"?Math.max(60,...cols.map(x=>x[metric])):100;
-    $("trend").innerHTML=cols.map((x,i)=>{
-      const dt=new Date(x.date+"T00:00:00");
-      return '<div class="col'+(i===cols.length-1?" today":"")+'"><i data-h="'+clamp(x[metric]/max*100,4,100)+'"></i><small>'+
-        dt.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+"<br>"+x[metric]+'</small></div>';
-    }).join("")||'<p class="note">Data unavailable — pehla sync hote hi chart banega.</p>';
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-      document.querySelectorAll(".trend .col i").forEach(el=>el.style.height=el.dataset.h+"%");
-    }));
-    $("trend-note").textContent="Pichhle "+cols.length+" din ka "+MET[metric]+" chart · kul "+savedDays+" din save. Purana data delete nahi hota.";
-  }
-  drawChart("recovery");
-  document.querySelectorAll("#mtabs button").forEach(b=>b.addEventListener("click",()=>{
-    document.querySelectorAll("#mtabs button").forEach(x=>x.classList.remove("on"));
-    b.classList.add("on");drawChart(b.dataset.m);
-  }));
-  const cell=(v,lab)=>'<div><b>'+(num(v)===null?"—":v)+'</b><small>'+lab+'</small></div>';
-  $("hlist").innerHTML=histAll.slice().reverse().map(x=>{
+  const sleepAvg=avgOf(last7,"sleepScore");
+  $("sleep-avg").textContent=sleepAvg===null?"–":Math.round(sleepAvg)+"%";
+  $("sleep-usual").textContent=u.sleep?Math.round(u.sleep.value)+"%":"Ban raha";
+  const sleepVals=hist.map(x=>num(x.sleepScore)).filter(v=>v!==null).slice(-7);
+  if(sleepVals.length>=3){
+    const spread=Math.max(...sleepVals)-Math.min(...sleepVals);
+    $("sleep-lay").textContent=spread<=10?"Pakki ✦":spread<=20?"Theek":"Tooti hui";
+  }else $("sleep-lay").textContent="Ban rahi";
+  $("sleep-action").innerHTML="<b>Aaj raat ka lakshya</b>"+
+    (slp===null?"Watch pehen kar sona — subah neend ka asli data milega."
+    :slp<65?"Aaj 45 minute pehle sona, phone sone se 1 ghanta pehle band. Kal HRV aur Recovery dono upar jayenge."
+    :slp<75?"Aaj 30 minute pehle sona, raat ka khana halka aur jaldi. Neend sudhregi toh growth apne aap badhegi."
+    :slp<85?"Wahi samay par sona jo kal tha — lay hi neend ko perfect banati hai."
+    :"Neend mast hai. Bas wahi samay pakad ke rakho, lay tootne mat do.");
+
+  /* 2) Bimari early signal — usual se tulna */
+  const sig=(name,desc,val,valText,state,stateText)=>({name,desc,val,valText,state,stateText});
+  const signals=[
+    sig("HRV","Dil ki lay · usual "+(u.hrv?Math.round(u.hrv.value)+" ms":"ban raha"),hrv,
+      hrv===null?null:hrv+" ms",
+      hrv===null?"na":!u.hrv?"na":hrv>=u.hrv.value*.95?"good":hrv>=u.hrv.value*.85?"watch":"bad",
+      hrv===null?"Data unavailable":!u.hrv?"Baseline":hrv>=u.hrv.value*.95?"Achha":hrv>=u.hrv.value*.85?"Thoda kam":"Dhyaan"),
+    sig("Resting Heart Rate","Aaram mein dil · usual "+(u.rhr?Math.round(u.rhr.value)+" bpm":"ban raha"),num(d.restingHr),
+      num(d.restingHr)===null?null:d.restingHr+" bpm",
+      num(d.restingHr)===null?"na":!u.rhr?"na":d.restingHr<=u.rhr.value+1?"good":d.restingHr<=u.rhr.value+3?"watch":"bad",
+      num(d.restingHr)===null?"Data unavailable":!u.rhr?"Baseline":d.restingHr<=u.rhr.value+1?"Achha":d.restingHr<=u.rhr.value+3?"Thoda zyada":"Dhyaan"),
+    sig("Saans Rate","Prati minute · usual "+(u.breath?u.breath.value.toFixed(1):"ban raha"),num(d.breathPerMin),
+      num(d.breathPerMin)===null?null:Number(d.breathPerMin).toFixed(1)+" /min",
+      num(d.breathPerMin)===null?"na":!u.breath?(d.breathPerMin<=16?"good":"watch")
+        :d.breathPerMin<=u.breath.value+.7?"good":d.breathPerMin<u.breath.value+1.5?"watch":"bad",
+      num(d.breathPerMin)===null?"Data unavailable":!u.breath?(d.breathPerMin<=16?"Theek":"Dhyaan")
+        :d.breathPerMin<=u.breath.value+.7?"Achha":d.breathPerMin<u.breath.value+1.5?"Thoda tez":"Dhyaan"),
+    sig("Neend","Sleep score · usual "+(u.sleep?Math.round(u.sleep.value)+"%":"ban raha"),slp,
+      slp===null?null:slp+"%",
+      slp===null?"na":u.sleep?(slp>=u.sleep.value-5?"good":slp>=u.sleep.value-14?"watch":"bad")
+        :(slp>=85?"good":slp>=70?"watch":"bad"),
+      slp===null?"Data unavailable":u.sleep?(slp>=u.sleep.value-5?"Achha":slp>=u.sleep.value-14?"Thodi kam":"Dhyaan")
+        :(slp>=85?"Achha":slp>=70?"Theek":"Dhyaan")),
+    sig("Stress","Garmin stress · usual "+(u.stress?Math.round(u.stress.value):"ban raha"),num(d.stress),
+      num(d.stress)===null?null:String(d.stress),
+      num(d.stress)===null?"na":u.stress?(d.stress<=u.stress.value+5?"good":d.stress<=u.stress.value+14?"watch":"bad")
+        :(d.stress<30?"good":d.stress<50?"watch":"bad"),
+      num(d.stress)===null?"Data unavailable":u.stress?(d.stress<=u.stress.value+5?"Achha":d.stress<=u.stress.value+14?"Thoda zyada":"Dhyaan")
+        :(d.stress<30?"Achha":d.stress<50?"Beech ka":"Dhyaan")),
+    sig("Body Battery","Shareer ki urja · usual "+(u.battery?Math.round(u.battery.value):"ban raha"),num(d.bodyBattery),
+      num(d.bodyBattery)===null?null:String(d.bodyBattery),
+      num(d.bodyBattery)===null?"na":u.battery?(d.bodyBattery>=u.battery.value-5?"good":d.bodyBattery>=u.battery.value-14?"watch":"bad")
+        :(d.bodyBattery>=70?"good":d.bodyBattery>=40?"watch":"bad"),
+      num(d.bodyBattery)===null?"Data unavailable":u.battery?(d.bodyBattery>=u.battery.value-5?"Achha":d.bodyBattery>=u.battery.value-14?"Thodi kam":"Dhyaan")
+        :(d.bodyBattery>=70?"Achha":d.bodyBattery>=40?"Beech ki":"Dhyaan"))
+  ];
+  const badN=signals.filter(s=>s.state==="bad").length;
+  const watchN=signals.filter(s=>s.state==="watch").length;
+  const risk=d.illnessRisk||null;
+  let riskText,riskCls,riskTitle;
+  if(risk==="High"||badN>=3){riskText="Dhyaan Do";riskCls="bad";riskTitle="Kai signal ek saath badle hain";}
+  else if(baselineDays<7){riskText="Baseline";riskCls="warn";riskTitle="Baseline ban raha hai";}
+  else if(risk==="Watch"||badN>=1||watchN>=3){riskText="Sambhal Ke";riskCls="warn";riskTitle="Kuch signal usual se hate hain";}
+  else{riskText="Safe ✦";riskCls="";riskTitle="Sab signal usual jaise hain";}
+  $("p-signal").textContent=riskText;
+  $("p-signal").style.color=riskCls==="bad"?"#fda4af":riskCls==="warn"?"#fde68a":"#6ee7b7";
+  const orb=$("signal-orb");orb.textContent=riskText;orb.className="signal-orb"+(riskCls?" "+riskCls:"");
+  const tag=$("signal-tag");tag.textContent=baselineDays>=7?baselineDays+" din baseline":"Baseline "+Math.min(baselineDays,7)+"/7 din";
+  tag.className="tag"+(riskCls?" "+riskCls:"");
+  $("signal-title").textContent=riskTitle;
+  $("signal-note").textContent=baselineDays<7
+    ?"Abhi "+Math.min(baselineDays,7)+"/7 din ka baseline bana hai — 7 din poore hote hi early signal pakka hoga. Aaj "+badN+" signal dhyaan wale, "+watchN+" beech ke hain."
+    :"Aaj "+badN+" signal dhyaan wale, "+watchN+" beech ke hain. Ye early sanket hai, diagnosis nahi.";
+  $("signal-rows").innerHTML=signals.map(s=>
+    '<div class="row"><span class="dot '+s.state+'"></span><span class="nm"><b>'+s.name+
+    "</b><small>"+s.desc+'</small></span><span class="num">'+
+    (s.valText===null?'<b class="na">Data unavailable</b>':"<b>"+s.valText+"</b>")+
+    "<small>"+s.stateText+"</small></span></div>").join("");
+  $("signal-action").innerHTML="<b>Aaj kya karna hai</b>"+
+    (riskCls==="bad"?"Aaj pura aaram, paani zyada, jaldi sona. Bukhar/lakshan ho toh doctor ko dikhao — signal ko halke mein mat lo."
+    :riskCls==="warn"&&baselineDays>=7?"Aaj halka din rakho, zor kam, neend poori. Kal signal phir check hoga — badhe toh dhyaan dena."
+    :baselineDays<7?"Roz watch pehen kar sona. Baseline bante hi bimari ka sanket pehle milne lagega."
+    :"Sab theek hai. Neend aur routine banaye rakho, yahi sabse badi suraksha hai.");
+
+  /* 3) Body growth — trend */
+  const cur7=hist.slice(-7),prev7=hist.slice(-14,-7);
+  const growthOf=(key,label,unit)=>{
+    const cur=avgOf(cur7,key),prev=avgOf(prev7,key),today=num(d[key]);
+    const diff=(cur!==null&&prev!==null)?cur-prev:null;
+    const shown=cur!==null?cur:today;
+    const pct=shown===null?0:key==="hrvMs"?clamp(shown/90*100,0,100):clamp(shown,0,100);
+    const diffText=diff===null?"Baseline ban raha hai — 14 din mein trend pakka"
+      :(diff>0.5?"▲ Pichhle 7 din se +"+diff.toFixed(0)+unit+" upar":diff<-0.5?"▼ Pichhle 7 din se "+diff.toFixed(0)+unit+" neeche":"● Pichhle 7 din jaisa hi");
+    const cls=diff===null?"flat":diff>0.5?"up":diff<-0.5?"down":"flat";
+    return '<div class="growth-row"><div class="top-line"><b>'+label+'</b><span class="'+cls+'">'+
+      (shown===null?"Data unavailable":Math.round(shown)+unit)+'</span></div><small>7 din average · '+diffText+
+      '</small><div class="track"><i data-w="'+pct+'"></i></div></div>';
+  };
+  $("growth-rows").innerHTML=
+    growthOf("sleepScore","🌙 Neend Growth","%")+
+    growthOf("hrvMs","💚 HRV Growth"," ms")+
+    growthOf("recovery","⚡ Recovery Growth","%");
+  $("growth-tag").textContent=hist.length+" din data";
+  $("g-battery").textContent=num(d.bodyBattery)===null?"–":d.bodyBattery;
+  $("g-strain").textContent=str===null?"–":str;
+  $("g-steps").textContent=d.steps===null?"–":d.steps.toLocaleString("en-IN");
+  $("growth-action").innerHTML="<b>Aaj ka growth kadam</b>"+
+    (rec===null?"Watch sync karo — growth asli number se hi dikhegi."
+    :rec>=67?"Shareer taiyaar hai — kasrat chalegi. Uske baad protein + paani, aur raat ko samay par sona."
+    :rec>=34?"Halki sair + protein wala khana + 2–2.5 litre paani. Aaj ka asli growth kadam hai jaldi sona."
+    :"Aaj growth aaram se ayegi — halka khana, paani, aur neend poori. Zor kal par rakho.");
+
+  /* history — sirf kaam ke number */
+  const savedDays=(d.historyMeta&&num(d.historyMeta.savedDays)!==null)?d.historyMeta.savedDays:hist.length;
+  $("history-tag").textContent=savedDays+" din save · auto";
+  $("history-list").innerHTML=hist.slice(-7).reverse().map(x=>{
     const dt=new Date(x.date+"T00:00:00");
-    const sleepT=positive(x.sleepMinutes)?Math.floor(x.sleepMinutes/60)+"h "+(x.sleepMinutes%60)+"m neend":"neend ka samay unavailable";
-    const extra=[x.dominant?x.dominant+" nadi":null,x.dosha&&x.dosha.dominant?x.dosha.dominant+" pravritti":null,
-      num(x.strain)!==null?"Strain "+x.strain+"/21":null,
-      positive(x.steps)?x.steps.toLocaleString("en-IN")+" steps":null,
-      num(x.spo2)!==null?"SpO2 "+x.spo2+"%":null].filter(Boolean).join(" · ");
     return '<div class="hrow"><div class="hdate"><b>'+dt.getDate()+'</b><small>'+
       dt.toLocaleDateString("en-IN",{month:"short",weekday:"short"})+'</small></div>'+
-      '<div class="hmain"><div class="top2"><b>'+dt.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+
-      '</b><span>Recovery '+(num(x.recovery)===null?"—":x.recovery)+'</span></div>'+
-      '<div class="hgrid">'+cell(x.sleepScore,"Sleep %")+cell(x.hrvMs,"HRV ms")+cell(x.restingHr,"Rest HR")+cell(x.breathPerMin,"Saans")+
-      cell(x.stress,"Stress")+cell(x.bodyBattery,"Body Batt")+cell(x.auraScore,"Aura")+cell(x.naadiScore,"Naadi")+'</div>'+
-      '<p class="hsub">'+sleepT+(extra?" · "+extra:"")+'</p></div></div>';
-  }).join("")||'<p class="note">Data unavailable — sync hote hi pehla din save dikhega.</p>';
-  /* nadi + dosha — health ke baad, traditional alag */
-  count("hero-aura",num(d.auraScore));count("k-naadi",num(d.naadiScore));
-  const dom=d.dominant||null;$("k-dom").textContent=dom||"–";
-  $("k-dom").style.color=dom==="Chandra"?"#67e8f9":dom==="Surya"?"#fbbf24":"#fff";$("k-dom").style.fontSize="19px";
-  const risk=d.illnessRisk||null;
-  $("k-risk").textContent=risk==="Baseline pending"?"Baseline ban raha":risk||"–";
-  $("k-risk").style.fontSize=risk==="Baseline pending"?"14px":"21px";
-  $("k-risk").style.color=risk==="Low"?"#4ade80":risk==="Watch"?"#facc15":risk==="High"?"#fb7185":"#fde68a";
-  const chan=num(d.chandra),sur=num(d.surya);
-  $("v-chan").textContent=chan===null?"–":chan+"%";$("v-sur").textContent=sur===null?"–":sur+"%";
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    $("bal-c").style.width=(chan||0)+"%";$("bal-s").style.width=(sur||0)+"%";
-    if(dosha){$("bar-vata").style.width=dosha.vata+"%";$("bar-pitta").style.width=dosha.pitta+"%";$("bar-kapha").style.width=dosha.kapha+"%";}
-  }));
-  if(dosha){$("p-vata").textContent=dosha.vata+"%";$("p-pitta").textContent=dosha.pitta+"%";$("p-kapha").textContent=dosha.kapha+"%";
-    $("dosha-note").textContent="Aaj "+dosha.dominant+" pravritti zyada hai. Manual kuch nahi — Garmin pattern se auto. Paramparik andaza hai, diagnosis nahi.";}
+      '<div class="hmain"><b>'+dt.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})+'</b><small>'+
+      "Neend "+(num(x.sleepScore)===null?"—":x.sleepScore+"%")+
+      (positive(x.sleepMinutes)?" ("+fmtSleepMin(x.sleepMinutes)+")":"")+
+      " · HRV "+(num(x.hrvMs)===null?"—":x.hrvMs+" ms")+
+      " · Dil "+(num(x.restingHr)===null?"—":x.restingHr+" bpm")+
+      " · Saans "+(num(x.breathPerMin)===null?"—":Number(x.breathPerMin).toFixed(1))+
+      "</small></div>"+
+      '<div class="hrec"><b>'+(num(x.recovery)===null?"—":x.recovery)+'</b><small>Recovery</small></div></div>';
+  }).join("")||'<p class="lead">Data unavailable — sync hote hi pehla din save dikhega.</p>';
 
-  /* Nadi Ved 2.0 — reports, analytics, patterns (asli history se) */
-  const avg=(arr,k)=>{const v=arr.map(x=>num(x[k])).filter(v=>v!==null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;};
-  const wins=[7,30,90].map(n=>{const part=histAll.slice(-n);return{n,days:part.length,rec:avg(part,"recovery"),hrv:avg(part,"hrvMs"),slp:avg(part,"sleepScore")};});
-  $("win").innerHTML=wins.map(w=>'<div><b>'+(w.rec===null?"—":w.rec)+'</b><small>'+w.n+' din Recovery<br>'+w.days+' din data · HRV '+(w.hrv===null?"—":w.hrv)+' · Sleep '+(w.slp===null?"—":w.slp)+'</small></div>').join("");
-  $("win-note").textContent="Baseline "+Math.min(baselineDays,14)+" din · Confidence "+$("trust-confidence").textContent+" · Data quality "+quality+"%. 90 din poore hone par long-term trend pakka hoga.";
-  const pat=(name,desc,val,unit)=>'<div class="row"><span class="dot" style="background:#38bdf8"></span><span class="nm"><b>'+name+'</b><small>'+desc+'</small></span><span class="num">'+(val===null?'<b class="na">Data unavailable</b>':'<b>'+val+'</b><small>'+unit+'</small>')+'</span></div>';
-  const hrvTrend=(()=>{const v=histAll.map(x=>num(x.hrvMs)).filter(v=>v!==null);if(v.length<4)return null;const a=v.slice(-7),b=v.slice(-14,-7);if(!b.length)return null;const d=Math.round(a.reduce((x,y)=>x+y,0)/a.length-b.reduce((x,y)=>x+y,0)/b.length);return (d>0?"+":"")+d;})();
-  $("patterns").innerHTML=
-    pat("HRV Analysis","Usual "+(u.hrv?Math.round(u.hrv.value)+" ms":"ban raha hai")+" · 7-din trend pichhle 7 se",hrvTrend,"ms trend")+
-    pat("Respiration Pattern","Saans usual "+(u.breath?u.breath.value.toFixed(1)+"/min":"ban raha hai")+" · sthir saans = shaant pattern",num(d.breathPerMin),"/min aaj")+
-    pat("Sleep Trend","7-din average sleep score",wins[0].slp,"% avg")+
-    pat("Stress Trend","7-din average stress",avg(histAll.slice(-7),"stress"),"avg")+
-    pat("Body Battery Intelligence","Urja kharch aur bharav ka pattern",bb,"aaj");
-  const ins=d.insights||{};
-  $("rep-morning").textContent=ins.morningReport||(rec===null?"Data unavailable — watch sync karo.":
-    "Recovery "+rec+"% · Sleep "+(slp===null?"—":slp+"%")+" · HRV "+(num(d.hrvMs)===null?"—":d.hrvMs+" ms")+". "+
-    (rec>=67?"Shareer taiyaar hai, kaam/kasrat chalegi.":rec>=34?"Halka din rakho, zor sambhal ke.":"Aaram pehle, bhaari zor nahi.")+
-    (dom?" Traditional: "+dom+" nadi — "+(dom==="Chandra"?"dhyaan ka samay.":"sakriya kaam ka samay."):""));
-  $("rep-evening").textContent=ins.eveningReport||(rec===null?"Data unavailable — shaam sync ke baad report banegi.":
-    "Strain "+(str===null?"—":str+"/21")+" · Body Charge "+(bb===null?"—":bb+"/100")+" · Stress "+(num(d.stress)===null?"—":d.stress)+". "+
-    (bb!==null&&bb<40?"Urja kam hai — jaldi sona, phone pehle band.":"Neend ki lay banaye rakho, samay par sona.")+
-    (dosha?" Traditional: "+dosha.dominant+" santulan par dhyaan.":""));
-  /* scroll reveal */
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.08});
+  /* animation: bars + reveal */
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll("#sleep-bars .bar-col i").forEach(el=>el.style.height=el.dataset.h+"%");
+    document.querySelectorAll(".track i").forEach(el=>el.style.width=el.dataset.w+"%");
+  }));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
+  }),{threshold:.08});
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 }
 
