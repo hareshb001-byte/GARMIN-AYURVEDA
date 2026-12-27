@@ -1,13 +1,13 @@
 {
   "name": "Nadi Ved — Ancient Wisdom · Modern Intelligence",
   "short_name": "Nadi Ved",
-  "description": "Garmin HRV, neend, recovery, dosha ghadi aur early signal — Nadi Ved spiritual wellness dashboard.",
+  "description": "Garmin HRV, neend, recovery, dosha ghadi aur early signal — Nadi Ved minimal wellness dashboard.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0d0820",
-  "theme_color": "#0d0820",
+  "background_color": "#f6f1e7",
+  "theme_color": "#f6f1e7",
   "icons": [
     {
       "src": "icon.svg",
