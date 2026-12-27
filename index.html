@@ -144,7 +144,7 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
 .detail p{color:#aebdd0;font-size:11.5px;line-height:1.5;margin-top:4px;position:relative;z-index:1}
 .detail .mini-track{height:7px;border-radius:99px;background:rgba(255,255,255,.11);overflow:hidden;margin-top:10px;position:relative;z-index:1}
 .detail .mini-track i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.stage-bar{display:flex;height:26px;border-radius:99px;overflow:hidden;margin-top:16px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16)}
+.stage-note{font-size:12.5px;color:#cbd5e1;margin:14px 2px 8px;line-height:1.45}.stage-note b{color:#fff}.stage-bar{display:flex;height:26px;border-radius:99px;overflow:hidden;margin-top:16px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16)}
 .stage-bar i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
 .stage-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .stage-legend div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:11px 12px;font-size:12.5px}
@@ -256,6 +256,7 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
       <div class="kpi"><b id="sleep-usual">–</b><small>Usual score</small></div>
       <div class="kpi"><b id="sleep-lay">–</b><small>Neend ki lay</small></div>
     </div>
+    <div class="stage-note" id="sleep-stage-note"></div>
     <div class="stage-bar" id="sleep-stages" aria-label="Neend ke stages"></div>
     <div class="stage-legend" id="sleep-stage-legend"></div>
     <div class="action" id="sleep-action"><b>Aaj raat ka lakshya</b>Data aate hi salah banegi.</div>
@@ -406,6 +407,20 @@ function strainOf(d){
   return Math.round(clamp(s,0,21)*10)/10;
 }
 
+
+function percentile(vals,q){const a=vals.filter(v=>num(v)!==null).map(Number).sort((x,y)=>x-y);
+  if(!a.length)return null;if(a.length===1)return a[0];const p=(a.length-1)*q,l=Math.floor(p),h=Math.min(l+1,a.length-1);
+  return a[l]+(a[h]-a[l])*(p-l);}
+function hrvUsualRange(hist,date,current,meta){
+  const saved=meta&&meta.hrvUsualRange;
+  if(saved&&num(saved.low)!==null&&num(saved.high)!==null)return saved;
+  const vals=hist.filter(x=>x.date<date&&num(x.hrvMs)!==null).slice(-28).map(x=>Number(x.hrvMs));
+  if(vals.length<3||current===null)return null;
+  const low=percentile(vals,.25),high=percentile(vals,.75),med=percentile(vals,.5);
+  return {low:Math.round(low*10)/10,high:Math.round(high*10)/10,median:Math.round(med*10)/10,days:vals.length,
+    status:current<low?"usual se kam":current>high?"usual se zyada":"range ke andar",
+    confidence:vals.length>=14?"High":vals.length>=7?"Pakka":"Provisional"};
+}
 function render(d){
   d={...d,sleepMinutes:positive(d.sleepMinutes),steps:positive(d.steps)};
   const rec=num(d.recovery),slp=num(d.sleepScore),hrv=num(d.hrvMs),str=strainOf(d);
@@ -415,7 +430,7 @@ function render(d){
   if(!hist.length&&d.date)hist=[{date:d.date,hrvMs:d.hrvMs,breathPerMin:d.breathPerMin,
     restingHr:d.restingHr,stress:d.stress,bodyBattery:d.bodyBattery,sleepScore:d.sleepScore,
     sleepMinutes:d.sleepMinutes,steps:d.steps,recovery:d.recovery,illnessRisk:d.illnessRisk,
-    sleepStart:d.sleepStart,sleepEnd:d.sleepEnd,sleepStartMin:d.sleepStartMin,sleepEndMin:d.sleepEndMin}];
+    sleepStart:d.sleepStart,sleepEnd:d.sleepEnd,sleepStartMin:d.sleepStartMin,sleepEndMin:d.sleepEndMin,deepSleepMin:d.deepSleepMin,lightSleepMin:d.lightSleepMin,remSleepMin:d.remSleepMin,awakeMin:d.awakeMin}];
   const u={sleep:usualOf(hist,d.date,"sleepScore"),sleepMin:usualOf(hist,d.date,"sleepMinutes"),
     hrv:usualOf(hist,d.date,"hrvMs"),rhr:usualOf(hist,d.date,"restingHr"),
     breath:usualOf(hist,d.date,"breathPerMin"),stress:usualOf(hist,d.date,"stress"),
@@ -719,8 +734,10 @@ function render(d){
   };
   const cards=[
     ["💚 HRV",hrv,"ms",hrv===null?0:clamp(hrv/90*100,0,100),"#34d399",
-      (num(d.hrvBaselineLow)!==null&&num(d.hrvBaselineUpper)!==null
-        ?"Garmin balanced range "+Math.round(d.hrvBaselineLow)+"–"+Math.round(d.hrvBaselineUpper)+" ms · ":"")+deltaText(hrv,u.hrv," ms",false)],
+      (()=>{const r=hrvUsualRange(hist,d.date,hrv,meta);
+        const personal=r?"Aapka usual range <b>"+r.low+"–"+r.high+" ms</b> ("+r.days+" din · median "+r.median+" · "+r.confidence+") · aaj "+r.status:"Aapka usual range baseline ban raha hai (kam se kam 3 din)";
+        const garmin=(num(d.hrvBaselineLow)!==null&&num(d.hrvBaselineUpper)!==null)?" · Garmin balanced "+Math.round(d.hrvBaselineLow)+"–"+Math.round(d.hrvBaselineUpper)+" ms":"";
+        return personal+garmin;})()],
     ["🌙 Neend Score",slp,"%",slp||0,"#a78bfa",deltaText(slp,u.sleep,"%",false)],
     ["⏱️ Neend Samay",d.sleepMinutes===null?null:Math.round(d.sleepMinutes/6)/10,"ghante",d.sleepMinutes===null?0:clamp(d.sleepMinutes/480*100,0,100),"#38bdf8",
       d.sleepMinutes===null?"Data unavailable — score se track":fmtSleepMin(d.sleepMinutes)+" · "+deltaText(d.sleepMinutes,u.sleepMin," min",false)],
@@ -738,17 +755,29 @@ function render(d){
     (c[1]===null?'<span>Data unavailable</span>':c[1]+' <span>'+c[2]+'</span>')+'</b><p>'+c[5]+
     '</p><div class="mini-track"><i data-w="'+clamp(c[3],0,100)+'" style="background:'+c[4]+'"></i></div></div>').join("");
 
-  /* neend stages — Deep / Light / REM / Jaage */
-  const stages=[["Gehri Neend (Deep)",num(d.deepSleepMin),"#6366f1"],["Halki Neend (Light)",num(d.lightSleepMin),"#38bdf8"],
-    ["Sapne wali (REM)",num(d.remSleepMin),"#e879f9"],["Jaage hue",num(d.awakeMin),"#f59e0b"]];
-  const stageTotal=stages.reduce((a,x)=>a+(x[1]||0),0);
-  if(stageTotal>0){
-    $("sleep-stages").innerHTML=stages.map(x=>'<i data-w="'+((x[1]||0)/stageTotal*100)+'" style="background:'+x[2]+'"></i>').join("");
-    $("sleep-stage-legend").innerHTML=stages.map(x=>'<div><small style="color:'+x[2]+'">'+x[0]+'</small><b>'+
-      (x[1]===null?"—":fmtSleepMin(Math.round(x[1]))+" · "+Math.round(x[1]/stageTotal*100)+"%")+'</b></div>').join("");
+  /* neend stages — Deep / Light / REM / Jaage, coverage + usual tulna */
+  const stageDefs=[["Gehri Neend (Deep)","deepSleepMin","#6366f1"],["Halki Neend (Light)","lightSleepMin","#38bdf8"],
+    ["Sapne wali (REM)","remSleepMin","#e879f9"],["Jaage hue","awakeMin","#f59e0b"]];
+  const stages=stageDefs.map(x=>[x[0],num(d[x[1]]),x[2],x[1]]);
+  const coreStages=stages.slice(0,3), coreTotal=coreStages.reduce((a,x)=>a+(x[1]||0),0);
+  const trackedTotal=stages.reduce((a,x)=>a+(x[1]||0),0);
+  const coverage=num(d.sleepStageCoveragePct)!==null?Number(d.sleepStageCoveragePct):
+    (coreTotal>0&&d.sleepMinutes?Math.round(coreTotal/d.sleepMinutes*1000)/10:null);
+  const quality=d.sleepStageQuality||(coverage===null?"Data unavailable":coverage>=90&&coverage<=110?"Pakka":coverage>=75&&coverage<=125?"Theek":"Adhura");
+  if(trackedTotal>0){
+    $("sleep-stage-note").innerHTML="<b>Neend stages · "+quality+"</b> — Deep+Light+REM "+fmtSleepMin(coreTotal)+
+      (coverage!==null?" · kul neend ka "+coverage+"% track":" · kul neend samay unavailable")+
+      ". % tracked stages par hai; missing stage fake nahi banaya.";
+    $("sleep-stages").innerHTML=stages.map(x=>'<i data-w="'+((x[1]||0)/trackedTotal*100)+'" style="background:'+x[2]+'"></i>').join("");
+    $("sleep-stage-legend").innerHTML=stages.map(x=>{
+      const usual=usualOf(hist,d.date,x[3]);
+      const usualTxt=usual&&usual.days>=3?"<br><small>Usual "+fmtSleepMin(Math.round(usual.value))+" ("+usual.days+" raat)</small>":"";
+      return '<div><small style="color:'+x[2]+'">'+x[0]+'</small><b>'+
+      (x[1]===null?"Data unavailable":fmtSleepMin(Math.round(x[1]))+" · "+Math.round(x[1]/trackedTotal*100)+"%")+usualTxt+'</b></div>';}).join("");
   }else{
+    $("sleep-stage-note").innerHTML="<b>Neend stages · Data unavailable</b> — agle sync se Deep / Light / REM auto ayega, fake nahi.";
     $("sleep-stages").innerHTML='<i data-w="100" style="background:rgba(255,255,255,.14)"></i>';
-    $("sleep-stage-legend").innerHTML='<div style="grid-column:1/-1"><small>Neend ke stages</small><b style="font-size:13px">Data unavailable — agle sync se Deep / Light / REM auto ayega, fake nahi.</b></div>';
+    $("sleep-stage-legend").innerHTML='<div style="grid-column:1/-1"><small>Neend ke stages</small><b style="font-size:13px">Garmin stage data abhi nahi mila.</b></div>';
   }
 
   /* animation: bars + reveal */

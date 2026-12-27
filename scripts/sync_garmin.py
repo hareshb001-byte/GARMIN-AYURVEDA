@@ -25,7 +25,8 @@ MEASURED = ["hrvMs", "breathPerMin", "restingHr", "stress",
             "bodyBattery", "sleepScore", "sleepMinutes", "steps"]
 EXTRA_MEASURED = ["spo2", "hrvBaselineLow", "hrvBaselineUpper",
                   "sleepStart", "sleepEnd", "sleepStartMin", "sleepEndMin",
-                  "deepSleepMin", "lightSleepMin", "remSleepMin", "awakeMin"]
+                  "deepSleepMin", "lightSleepMin", "remSleepMin", "awakeMin",
+                  "sleepStageTotalMin", "sleepStageCoveragePct", "sleepStageQuality"]
 ACTIVITY_DAILY = ["activeCalories", "moderateIntensityMinutes",
                   "vigorousIntensityMinutes", "intensityMinutes",
                   "dailyDistanceKm", "floorsAscended"]
@@ -130,14 +131,86 @@ def _clock(dto, local_key, gmt_key):
     return None, None
 
 
+
+def _stage_minutes(dto, night):
+    """Garmin sleep stages explicit fields se; missing stage null, fake zero nahi.
+
+    Kuch payloads mein seconds, kuch mein minutes field aata hai. Dono ko
+    alag-alag pehchano taaki minute ko second samajh kar data kharab na ho.
+    """
+    specs = {
+        "deepSleepMin": ("deepSleepSeconds", "deepSleepDurationInSeconds", "deepSleepMinutes"),
+        "lightSleepMin": ("lightSleepSeconds", "lightSleepDurationInSeconds", "lightSleepMinutes"),
+        "remSleepMin": ("remSleepSeconds", "remSleepDurationInSeconds", "remSleepMinutes"),
+        "awakeMin": ("awakeSleepSeconds", "awakeDurationInSeconds", "awakeSleepMinutes", "awakeMinutes"),
+    }
+    out = {}
+    for field, keys in specs.items():
+        value = None
+        for src in (dto, night):
+            for key in keys:
+                raw = at_path(src, key)
+                if raw is None:
+                    continue
+                minutes = raw if key.endswith("Minutes") else raw / 60
+                if 0 <= minutes <= 24 * 60:
+                    value = int(round(minutes))
+                    break
+            if value is not None:
+                break
+        out[field] = value
+    core = [out[k] for k in ("deepSleepMin", "lightSleepMin", "remSleepMin")]
+    out["sleepStageTotalMin"] = sum(core) if all(v is not None for v in core) and sum(core) > 0 else None
+    return out
+
+
+def _percentile(vals, q):
+    vals = sorted(vals)
+    if not vals:
+        return None
+    if len(vals) == 1:
+        return vals[0]
+    pos = (len(vals) - 1) * q
+    lo = int(pos)
+    hi = min(lo + 1, len(vals) - 1)
+    return vals[lo] + (vals[hi] - vals[lo]) * (pos - lo)
+
+
+def hrv_usual_range(prior, current):
+    """Personal HRV usual range: pichhle 28 din ka beech wala 50% (IQR).
+
+    Aaj ka din range banane mein shamil nahi hota. 3 din se provisional,
+    7 din se pakka, 14 din se high confidence. Range na bane toh None.
+    """
+    vals = [float(h["hrvMs"]) for h in (prior or [])[-28:]
+            if isinstance(h.get("hrvMs"), (int, float)) and 5 <= h["hrvMs"] <= 300]
+    if len(vals) < 3 or current is None:
+        return None
+    low, high, med = _percentile(vals, .25), _percentile(vals, .75), median(vals)
+    status = "range ke andar" if low <= current <= high else "usual se kam" if current < low else "usual se zyada"
+    return {"low": round(low, 1), "high": round(high, 1), "median": round(med, 1),
+            "days": len(vals), "status": status,
+            "confidence": "High" if len(vals) >= 14 else "Pakka" if len(vals) >= 7 else "Provisional",
+            "method": "Pichhle dinon ka beech wala 50% (25th–75th percentile); aaj shamil nahi"}
+
+
 def measured_for(day, night, hrv_day, battery_item, stress_item):
     """Explicit Garmin fields only; weekly/highest/component values are not today."""
     dto = night.get("dailySleepDTO") if isinstance(night, dict) else None
     dto = dto if isinstance(dto, dict) else (night if isinstance(night, dict) else {})
+    stages = _stage_minutes(dto, night)
     sleep_secs = at_path(dto, "sleepTimeSeconds")
-    if not sleep_secs:
-        parts = [at_path(dto, k) for k in ("deepSleepSeconds", "lightSleepSeconds", "remSleepSeconds")]
-        sleep_secs = sum(parts) if all(v is not None for v in parts) and sum(parts) > 0 else None
+    if not sleep_secs and stages["sleepStageTotalMin"]:
+        sleep_secs = stages["sleepStageTotalMin"] * 60
+    sleep_minutes = int(round(sleep_secs / 60)) if sleep_secs and 30 * 60 <= sleep_secs <= 24 * 3600 else None
+    stage_coverage = None
+    stage_quality = "Data unavailable"
+    if stages["sleepStageTotalMin"] and sleep_minutes:
+        stage_coverage = round(stages["sleepStageTotalMin"] / sleep_minutes * 100, 1)
+        stage_quality = ("Pakka" if 90 <= stage_coverage <= 110 else
+                         "Theek" if 75 <= stage_coverage <= 125 else "Adhura — Garmin stage total sleep time se mel nahi khata")
+    elif stages["sleepStageTotalMin"]:
+        stage_quality = "Stages mile, kul neend samay unavailable"
     sleep_score = (at_path(dto, "sleepScores", "overall", "value")
                    or at_path(night, "sleepScores", "overall", "value")
                    or at_path(dto, "sleepScore"))
@@ -169,19 +242,18 @@ def measured_for(day, night, hrv_day, battery_item, stress_item):
         "stress": valid(stress, 0, 100),
         "bodyBattery": valid(battery, 0, 100),
         "sleepScore": valid(sleep_score, 0, 100),
-        "sleepMinutes": int(sleep_secs // 60) if sleep_secs and 30 * 60 <= sleep_secs <= 24 * 3600 else None,
+        "sleepMinutes": sleep_minutes,
         # 0 steps adhura/no-wear data ho sakta hai — unavailable hi sach hai
         "steps": int(steps) if steps and 0 < steps <= 200000 else None,
         "sleepStart": sleep_start, "sleepEnd": sleep_end,
         "sleepStartMin": sleep_start_min, "sleepEndMin": sleep_end_min,
         "spo2": valid(spo2, 50, 100),
-        # Neend ke stages — Garmin DTO ke explicit seconds se, na mile toh null
-        "deepSleepMin": (lambda v: int(v // 60) if v and 0 < v <= 24 * 3600 else None)(at_path(dto, "deepSleepSeconds")),
-        "lightSleepMin": (lambda v: int(v // 60) if v and 0 < v <= 24 * 3600 else None)(at_path(dto, "lightSleepSeconds")),
-        "remSleepMin": (lambda v: int(v // 60) if v and 0 < v <= 24 * 3600 else None)(at_path(dto, "remSleepSeconds")),
-        "awakeMin": (lambda v: int(v // 60) if v and 0 < v <= 24 * 3600 else None)(at_path(dto, "awakeSleepSeconds")),
-        "hrvBaselineLow": valid(at_path(hrv_day, "baseline", "balancedLow"), 5, 300),
-        "hrvBaselineUpper": valid(at_path(hrv_day, "baseline", "balancedUpper"), 5, 300),
+        # Neend ke stages — explicit Garmin fields, coverage quality ke saath
+        **stages,
+        "sleepStageCoveragePct": stage_coverage,
+        "sleepStageQuality": stage_quality,
+        "hrvBaselineLow": valid(at_path(hrv_day, "baseline", "balancedLow") or at_path(hrv_day, "hrvSummary", "baseline", "balancedLow"), 5, 300),
+        "hrvBaselineUpper": valid(at_path(hrv_day, "baseline", "balancedUpper") or at_path(hrv_day, "hrvSummary", "baseline", "balancedUpper"), 5, 300),
         # Activity daily summary — Garmin summary ke explicit fields only
         "activeCalories": valid(at_path(day, "activeKilocalories") or at_path(day, "wellnessActiveKilocalories"), 0, 10000),
         "moderateIntensityMinutes": valid(at_path(day, "moderateIntensityMinutes"), 0, 1440),
@@ -302,6 +374,7 @@ def analyse(d, prior=None):
             "scoreMeta": {"confidence": confidence, "baselineDays": baseline_days,
                           "components": components, "deltas": deltas,
                           "adverseSignals": adverse, "hrvMethod": hrv_method,
+                          "hrvUsualRange": hrv_usual_range(prior, d["hrvMs"]),
                           "method": "Sleep 30% + HRV 30% + Resting HR 15% + Saans 10% + Body Battery 10% + Stress 5%"}}
 
 
