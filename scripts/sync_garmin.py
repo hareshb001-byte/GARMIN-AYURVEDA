@@ -516,6 +516,20 @@ def activity_summary(activities, today_iso):
             "note": "Garmin watch par record ki gayi exercise hi dikhegi; record na ho toh Data unavailable."}
 
 
+def has_measured(entry):
+    """Asli measured value wala din hi history/baseline mein gina jayega.
+
+    Garmin API kabhi 30 din ki date list deta hai jisme zyadaatar din
+    ke saare field null hote hain. Woh khaali din savedDays, XP, streak
+    aur baseline ko jhootha bada kar dete the (27 Dec 2026: 31 din
+    dikhe, asli sirf 2). Khaali din kabhi save nahi hoga.
+    """
+    if not isinstance(entry, dict):
+        return False
+    return any(isinstance(entry.get(k), (int, float))
+               for k in MEASURED + EXTRA_MEASURED + ACTIVITY_DAILY)
+
+
 def history_from_api(summaries, sleep, hrv, battery, stress, activities=None, today_iso=None):
     """API ke saare din history mein; har din sirf usse pehle ke baseline se."""
     days, nights, hrvs = by_date(summaries), by_date(sleep), by_date(hrv)
@@ -527,6 +541,8 @@ def history_from_api(summaries, sleep, hrv, battery, stress, activities=None, to
     for d in sorted(all_dates):
         m = measured_for(days.get(d, {}), nights.get(d, {}), hrvs.get(d, {}),
                          bats.get(d, {}), strs.get(d, {}))
+        if not has_measured(m):
+            continue  # khaali null din history mein nahi jayega
         sc = analyse(m, entries, d)
         entries.append({"date": d, **{k: m.get(k) for k in MEASURED + EXTRA_MEASURED + ACTIVITY_DAILY},
                         "exercises": [a for a in (activities or []) if a.get("date") == d],
@@ -590,7 +606,11 @@ def merge_history(prev, today_iso, entry, api_entries=None):
         clean = {k: v for k, v in e.items() if not k.startswith("_")}
         merged[e["date"]] = _merge_entry(merged.get(e["date"]), clean)
     merged[today_iso] = _merge_entry(merged.get(today_iso), entry)
-    return [merged[d] for d in sorted(merged)][-365:]
+    # Purane khaali null din bhi hatao — savedDays/XP/streak sachha rahe.
+    # Aaj ka din hamesha rahega, chahe data abhi adhura ho.
+    kept = [merged[d] for d in sorted(merged)
+            if d == today_iso or has_measured(merged[d])]
+    return kept[-365:]
 
 
 def baselines(history, today_iso):
@@ -600,8 +620,8 @@ def baselines(history, today_iso):
     # 7-din baseline ke liye pichhle 14 din mein kam se kam 7 asli observation;
     # ek din miss ho toh poora baseline bekaar nahi hota.
     for days, span, needed in ((7, 14, 7), (30, 45, 14), (90, 120, 30)):
-        window = [h for h in history
-                  if 0 < (today - date.fromisoformat(h["date"])).days <= span]
+        window = [h for h in history if has_measured(h)
+                  and 0 < (today - date.fromisoformat(h["date"])).days <= span]
         base = {"daysCollected": len(window), "daysNeeded": needed,
                 "windowDays": span, "ready": len(window) >= needed}
         if base["ready"]:
@@ -611,7 +631,8 @@ def baselines(history, today_iso):
         out[str(days)] = base
     # Anomaly: aaj vs pichhle 7 din (kam se kam 7 din history chahiye)
     anomaly = {"ready": False, "flags": []}
-    prev7 = [h for h in history if 0 < (today - date.fromisoformat(h["date"])).days <= 14][-14:]
+    prev7 = [h for h in history if has_measured(h)
+             and 0 < (today - date.fromisoformat(h["date"])).days <= 14][-14:]
     today_entry = next((h for h in history if h["date"] == today_iso), None)
     if len(prev7) >= 7 and today_entry:
         anomaly["ready"] = True
