@@ -7,10 +7,10 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f6f1e7",
-  "theme_color": "#f6f1e7",
+  "theme_color": "#2f5d4a",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "icon.svg?v=lotus2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
