@@ -24,7 +24,8 @@ IST = timezone(timedelta(hours=5, minutes=30))
 MEASURED = ["hrvMs", "breathPerMin", "restingHr", "stress",
             "bodyBattery", "sleepScore", "sleepMinutes", "steps"]
 EXTRA_MEASURED = ["spo2", "hrvBaselineLow", "hrvBaselineUpper",
-                  "sleepStart", "sleepEnd", "sleepStartMin", "sleepEndMin"]
+                  "sleepStart", "sleepEnd", "sleepStartMin", "sleepEndMin",
+                  "deepSleepMin", "lightSleepMin", "remSleepMin", "awakeMin"]
 ACTIVITY_DAILY = ["activeCalories", "moderateIntensityMinutes",
                   "vigorousIntensityMinutes", "intensityMinutes",
                   "dailyDistanceKm", "floorsAscended"]
@@ -174,6 +175,11 @@ def measured_for(day, night, hrv_day, battery_item, stress_item):
         "sleepStart": sleep_start, "sleepEnd": sleep_end,
         "sleepStartMin": sleep_start_min, "sleepEndMin": sleep_end_min,
         "spo2": valid(spo2, 50, 100),
+        # Neend ke stages — Garmin DTO ke explicit seconds se, na mile toh null
+        "deepSleepMin": (lambda v: int(v // 60) if v and 0 < v <= 24 * 3600 else None)(at_path(dto, "deepSleepSeconds")),
+        "lightSleepMin": (lambda v: int(v // 60) if v and 0 < v <= 24 * 3600 else None)(at_path(dto, "lightSleepSeconds")),
+        "remSleepMin": (lambda v: int(v // 60) if v and 0 < v <= 24 * 3600 else None)(at_path(dto, "remSleepSeconds")),
+        "awakeMin": (lambda v: int(v // 60) if v and 0 < v <= 24 * 3600 else None)(at_path(dto, "awakeSleepSeconds")),
         "hrvBaselineLow": valid(at_path(hrv_day, "baseline", "balancedLow"), 5, 300),
         "hrvBaselineUpper": valid(at_path(hrv_day, "baseline", "balancedUpper"), 5, 300),
         # Activity daily summary — Garmin summary ke explicit fields only

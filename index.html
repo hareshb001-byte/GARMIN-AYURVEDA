@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NADI VED — Neend · Early Signal Alert · Activity</title>
+<title>NADI VED — Pura Data Detail · Neend · Early Signal</title>
 <meta name="description" content="Garmin 165 auto dashboard: body growth, bimari ka early signal aur perfect sleep tracking. Sirf important cheezein, fake number nahi.">
 <meta name="theme-color" content="#04060c">
 <link rel="manifest" href="manifest.json">
@@ -128,6 +128,27 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
 .act-row:last-child{border-bottom:0}.act-ico{width:46px;height:46px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:22px;background:linear-gradient(145deg,rgba(245,158,11,.30),rgba(16,185,129,.22));border:1px solid rgba(255,255,255,.18)}
 .act-main{flex:1;min-width:0}.act-main b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.act-main small{color:#93a6bb;font-size:11.5px;line-height:1.5;display:block;margin-top:2px}
 .act-num{text-align:right}.act-num b{font-size:17px;color:#6ee7b7}.act-num small{display:block;color:#93a6bb;font-size:9.5px;font-weight:900;text-transform:uppercase}
+
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.detail{background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:15px;position:relative;overflow:hidden;transition:transform .35s ease,border-color .35s ease}
+.detail:hover{transform:translateY(-3px);border-color:rgba(110,231,183,.45)}
+.detail::after{content:"";position:absolute;inset:auto -30% -70% -30%;height:80px;background:radial-gradient(ellipse,var(--glow,rgba(52,211,153,.35)),transparent 70%);filter:blur(14px)}
+.detail small{color:#93a6bb;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;display:block}
+.detail b{font-size:27px;font-weight:850;letter-spacing:-.04em;display:block;margin-top:5px;position:relative;z-index:1}
+.detail b span{font-size:13px;color:#93a6bb;font-weight:800}
+.detail p{color:#aebdd0;font-size:11.5px;line-height:1.5;margin-top:4px;position:relative;z-index:1}
+.detail .mini-track{height:7px;border-radius:99px;background:rgba(255,255,255,.11);overflow:hidden;margin-top:10px;position:relative;z-index:1}
+.detail .mini-track i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.stage-bar{display:flex;height:26px;border-radius:99px;overflow:hidden;margin-top:16px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16)}
+.stage-bar i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.stage-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.stage-legend div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:11px 12px;font-size:12.5px}
+.stage-legend b{display:block;font-size:16px;margin-top:2px}
+.stage-legend small{color:#93a6bb;font-weight:850;letter-spacing:.06em;text-transform:uppercase;font-size:9.5px}
+.quality{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+.quality div{flex:1;background:rgba(4,10,18,.45);border:1px solid rgba(255,255,255,.15);border-radius:17px;padding:11px 5px;text-align:center}
+.quality b{display:block;font-size:15px}.quality small{color:#93a6bb;font-size:9px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;display:block;margin-top:3px;line-height:1.35}
+.card{transition:transform .4s ease,border-color .4s ease}.card:hover{transform:translateY(-2px);border-color:rgba(110,231,183,.35)}
 @media(max-width:370px){.ring-wrap{width:198px;height:198px}.big-ring svg{width:198px;height:198px}.ring-val b{font-size:66px}h1{font-size:31px}.sleep-big .num{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
@@ -176,6 +197,18 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
       <div class="pillar"><b id="p-hrv" style="color:#6ee7b7">–</b><small>HRV</small></div>
       <div class="pillar"><b id="p-signal" style="color:#fde68a;font-size:15px;padding-top:3px">–</b><small>Early Signal</small></div>
     </div>
+    <div class="quality">
+      <div><b id="q-quality">–</b><small>Data Quality</small></div>
+      <div><b id="q-baseline">–</b><small>Baseline</small></div>
+      <div><b id="q-confidence">–</b><small>Confidence</small></div>
+      <div><b id="q-days">–</b><small>Din Save</small></div>
+    </div>
+  </section>
+
+  <section class="card glass reveal" id="detail">
+    <h2>🔍 Aaj ka Pura Data <span class="tag">Garmin detail</span></h2>
+    <p class="lead">Har number apne <b>usual se tulna</b> ke saath. Jo Garmin se nahi mila woh saaf Data unavailable — fake nahi.</p>
+    <div class="detail-grid" id="detail-grid"></div>
   </section>
 
   <section class="card glass sleep-card reveal" id="sleep">
@@ -191,6 +224,8 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
       <div class="kpi"><b id="sleep-usual">–</b><small>Usual score</small></div>
       <div class="kpi"><b id="sleep-lay">–</b><small>Neend ki lay</small></div>
     </div>
+    <div class="stage-bar" id="sleep-stages" aria-label="Neend ke stages"></div>
+    <div class="stage-legend" id="sleep-stage-legend"></div>
     <div class="action" id="sleep-action"><b>Aaj raat ka lakshya</b>Data aate hi salah banegi.</div>
   </section>
 
@@ -259,7 +294,7 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
 
   <section class="card glass reveal" id="history">
     <h2>🗓️ Roz ka Data <span class="tag" id="history-tag">Auto save</span></h2>
-    <p class="lead">Har din auto save hota hai. Neeche sirf kaam ke number — <b>Neend · HRV · Recovery</b>.</p>
+    <p class="lead">Har din auto save hota hai — <b>pichhle 14 din ka pura detail</b>: neend, HRV, dil, saans, stress, urja, steps.</p>
     <div id="history-list"></div>
   </section>
 
@@ -596,7 +631,7 @@ function render(d){
   /* history — sirf kaam ke number */
   const savedDays=(d.historyMeta&&num(d.historyMeta.savedDays)!==null)?d.historyMeta.savedDays:hist.length;
   $("history-tag").textContent=savedDays+" din save · auto";
-  $("history-list").innerHTML=hist.slice(-7).reverse().map(x=>{
+  $("history-list").innerHTML=hist.slice(-14).reverse().map(x=>{
     const dt=new Date(x.date+"T00:00:00");
     return '<div class="hrow"><div class="hdate"><b>'+dt.getDate()+'</b><small>'+
       dt.toLocaleDateString("en-IN",{month:"short",weekday:"short"})+'</small></div>'+
@@ -606,14 +641,65 @@ function render(d){
       " · HRV "+(num(x.hrvMs)===null?"—":x.hrvMs+" ms")+
       " · Dil "+(num(x.restingHr)===null?"—":x.restingHr+" bpm")+
       " · Saans "+(num(x.breathPerMin)===null?"—":Number(x.breathPerMin).toFixed(1))+
+      "<br>Stress "+(num(x.stress)===null?"—":x.stress)+
+      " · Battery "+(num(x.bodyBattery)===null?"—":x.bodyBattery)+
+      " · Steps "+(positive(x.steps)?x.steps.toLocaleString("en-IN"):"—")+
+      (x.dosha&&x.dosha.dominant?" · "+x.dosha.dominant+" pravritti":"")+
       "</small></div>"+
       '<div class="hrec"><b>'+(num(x.recovery)===null?"—":x.recovery)+'</b><small>Recovery</small></div></div>';
   }).join("")||'<p class="lead">Data unavailable — sync hote hi pehla din save dikhega.</p>';
 
+  /* data quality + pura detail grid */
+  const core=[hrv,slp,num(d.restingHr),num(d.breathPerMin),num(d.stress),num(d.bodyBattery),d.sleepMinutes,d.steps];
+  const got=core.filter(v=>v!==null).length;
+  $("q-quality").textContent=Math.round(got/core.length*100)+"%";
+  $("q-baseline").textContent=Math.min(baselineDays,14)+"/14 din";
+  $("q-confidence").textContent=String(meta.confidence||"Low").split(" ")[0];
+  $("q-days").textContent=(d.historyMeta&&num(d.historyMeta.savedDays)!==null)?d.historyMeta.savedDays:hist.length;
+  const deltaText=(val,u,unit,goodDown)=>{
+    if(val===null)return "Data unavailable";
+    if(!u)return "Usual baseline ban raha hai";
+    const df=val-u.value,good=goodDown?df<=0:df>=0;
+    return "Usual "+(Math.round(u.value*10)/10)+unit+" · "+(df>0?"+":"")+ (Math.round(df*10)/10)+unit+(good?" ✓":" · dhyaan");
+  };
+  const cards=[
+    ["💚 HRV",hrv,"ms",hrv===null?0:clamp(hrv/90*100,0,100),"#34d399",
+      (num(d.hrvBaselineLow)!==null&&num(d.hrvBaselineUpper)!==null
+        ?"Garmin balanced range "+Math.round(d.hrvBaselineLow)+"–"+Math.round(d.hrvBaselineUpper)+" ms · ":"")+deltaText(hrv,u.hrv," ms",false)],
+    ["🌙 Neend Score",slp,"%",slp||0,"#a78bfa",deltaText(slp,u.sleep,"%",false)],
+    ["⏱️ Neend Samay",d.sleepMinutes===null?null:Math.round(d.sleepMinutes/6)/10,"ghante",d.sleepMinutes===null?0:clamp(d.sleepMinutes/480*100,0,100),"#38bdf8",
+      d.sleepMinutes===null?"Data unavailable — score se track":fmtSleepMin(d.sleepMinutes)+" · "+deltaText(d.sleepMinutes,u.sleepMin," min",false)],
+    ["❤️ Resting HR",num(d.restingHr),"bpm",num(d.restingHr)===null?0:clamp(100-(d.restingHr-40)*2,0,100),"#fb7185",deltaText(num(d.restingHr),u.rhr," bpm",true)],
+    ["🌬️ Saans Rate",num(d.breathPerMin),"/min",num(d.breathPerMin)===null?0:clamp(100-Math.abs(d.breathPerMin-14)*10,0,100),"#22d3ee",deltaText(num(d.breathPerMin),u.breath,"/min",true)],
+    ["🧠 Stress",num(d.stress),"",num(d.stress)===null?0:100-d.stress,"#f59e0b",deltaText(num(d.stress),u.stress,"",true)],
+    ["🔋 Body Battery",num(d.bodyBattery),"",num(d.bodyBattery)||0,"#4ade80",deltaText(num(d.bodyBattery),u.battery,"",false)],
+    ["🩸 SpO2",num(d.spo2),"%",num(d.spo2)||0,"#f472b6",num(d.spo2)===null?"Data unavailable — Garmin se nahi mila":"Neend mein khoon ki oxygen"],
+    ["👣 Steps",d.steps,"",d.steps===null?0:clamp(d.steps/100,0,100),"#facc15",d.steps===null?"Data unavailable":d.steps.toLocaleString("en-IN")+" kadam aaj"],
+    ["⚡ Strain",str,"/21",str===null?0:str/21*100,"#818cf8","Stress + urja kharch se auto andaza"],
+    ["✦ Aura",num(d.auraScore),"",num(d.auraScore)||0,"#e879f9","Traditional andaza · Naadi "+(num(d.naadiScore)===null?"—":d.naadiScore)],
+    ["☾ Chandra · Surya",num(d.chandra),"% Chandra",num(d.chandra)||0,"#93c5fd",num(d.chandra)===null?"Data unavailable":"Surya "+(num(d.surya)===null?"—":d.surya)+"% · "+(d.dominant||"")+" pravritti"]
+  ];
+  $("detail-grid").innerHTML=cards.map(c=>'<div class="detail" style="--glow:'+c[4]+'55"><small>'+c[0]+'</small><b>'+
+    (c[1]===null?'<span>Data unavailable</span>':c[1]+' <span>'+c[2]+'</span>')+'</b><p>'+c[5]+
+    '</p><div class="mini-track"><i data-w="'+clamp(c[3],0,100)+'" style="background:'+c[4]+'"></i></div></div>').join("");
+
+  /* neend stages — Deep / Light / REM / Jaage */
+  const stages=[["Gehri Neend (Deep)",num(d.deepSleepMin),"#6366f1"],["Halki Neend (Light)",num(d.lightSleepMin),"#38bdf8"],
+    ["Sapne wali (REM)",num(d.remSleepMin),"#e879f9"],["Jaage hue",num(d.awakeMin),"#f59e0b"]];
+  const stageTotal=stages.reduce((a,x)=>a+(x[1]||0),0);
+  if(stageTotal>0){
+    $("sleep-stages").innerHTML=stages.map(x=>'<i data-w="'+((x[1]||0)/stageTotal*100)+'" style="background:'+x[2]+'"></i>').join("");
+    $("sleep-stage-legend").innerHTML=stages.map(x=>'<div><small style="color:'+x[2]+'">'+x[0]+'</small><b>'+
+      (x[1]===null?"—":fmtSleepMin(Math.round(x[1]))+" · "+Math.round(x[1]/stageTotal*100)+"%")+'</b></div>').join("");
+  }else{
+    $("sleep-stages").innerHTML='<i data-w="100" style="background:rgba(255,255,255,.14)"></i>';
+    $("sleep-stage-legend").innerHTML='<div style="grid-column:1/-1"><small>Neend ke stages</small><b style="font-size:13px">Data unavailable — agle sync se Deep / Light / REM auto ayega, fake nahi.</b></div>';
+  }
+
   /* animation: bars + reveal */
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     document.querySelectorAll("#sleep-bars .bar-col i").forEach(el=>el.style.height=el.dataset.h+"%");
-    document.querySelectorAll(".track i").forEach(el=>el.style.width=el.dataset.w+"%");
+    document.querySelectorAll(".track i,.mini-track i,.stage-bar i").forEach(el=>el.style.width=el.dataset.w+"%");
   }));
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
