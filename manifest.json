@@ -1,1 +1,19 @@
-{"background_color":"#000000","description":"HRV + Breath + Physiological pattern analysis se personalized Nadi Ved Wellness Report.","display":"standalone","name":"Nadi Ved — Nadi Analysis Engine","short_name":"Nadi Ved","start_url":"./index.html","theme_color":"#000000"}
+{
+  "name": "Nadi Ved — Ancient Wisdom · Modern Intelligence",
+  "short_name": "Nadi Ved",
+  "description": "Garmin HRV, neend, recovery, dosha ghadi aur early signal — Nadi Ved wellness dashboard.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#050b08",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

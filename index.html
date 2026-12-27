@@ -7,6 +7,11 @@
 <meta name="description" content="Garmin 165 auto dashboard: body growth, bimari ka early signal aur perfect sleep tracking. Sirf important cheezein, fake number nahi.">
 <meta name="theme-color" content="#04060c">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nadi Ved">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -149,6 +154,33 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
 .quality div{flex:1;background:rgba(4,10,18,.45);border:1px solid rgba(255,255,255,.15);border-radius:17px;padding:11px 5px;text-align:center}
 .quality b{display:block;font-size:15px}.quality small{color:#93a6bb;font-size:9px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;display:block;margin-top:3px;line-height:1.35}
 .card{transition:transform .4s ease,border-color .4s ease}.card:hover{transform:translateY(-2px);border-color:rgba(110,231,183,.35)}
+
+/* Dosha Ghadi — paramparik samay chakra, animated */
+.dosha-clock-wrap{display:flex;gap:18px;align-items:center;margin-top:18px}
+.dosha-clock{position:relative;width:196px;height:196px;flex:none;border-radius:50%;margin:auto;
+ background:conic-gradient(from 0deg,#f59e0b 0 30deg,#38bdf8 30deg 90deg,#34d399 90deg 150deg,#f59e0b 150deg 210deg,#38bdf8 210deg 270deg,#34d399 270deg 330deg,#f59e0b 330deg 360deg);
+ box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 44px var(--clock-glow,rgba(52,211,153,.45)),inset 0 0 34px rgba(0,0,0,.35);
+ animation:clockPulse 3.2s ease-in-out infinite}
+.dosha-clock::before{content:"";position:absolute;inset:15px;border-radius:50%;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.16),rgba(4,10,18,.88) 68%);border:1px solid rgba(255,255,255,.20);box-shadow:inset 0 0 30px rgba(0,0,0,.55)}
+.dosha-clock::after{content:"12 AM";position:absolute;top:5px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;letter-spacing:.08em;color:rgba(255,255,255,.92);text-shadow:0 1px 8px #000;z-index:3}
+@keyframes clockPulse{0%,100%{filter:saturate(1)}50%{filter:saturate(1.35) brightness(1.08)}}
+.clock-hand{position:absolute;left:50%;top:50%;width:4px;height:82px;margin-left:-2px;border-radius:99px;background:linear-gradient(#fff,rgba(255,255,255,.15));transform-origin:50% 100%;transform:translateY(-100%) rotate(0deg);transition:transform 1s cubic-bezier(.2,.8,.2,1);z-index:4;box-shadow:0 0 14px rgba(255,255,255,.85)}
+.clock-hand::before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff}
+.clock-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:5;padding:28px}
+.clock-center small{color:#aebdd0;font-size:9.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.clock-center b{font-size:27px;line-height:1.05;letter-spacing:-.03em;margin:4px 0}
+.clock-center span{color:#cbd5e1;font-size:12px;font-weight:800}
+.clock-now{flex:1;min-width:0}
+.clock-now b{font-size:18px;display:block;line-height:1.35}
+.clock-now p{color:#aebdd0;font-size:13px;line-height:1.6;margin-top:6px}
+.clock-next{margin-top:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:11px 13px;font-size:12.5px;color:#dbeafe}
+.dosha-times{display:grid;gap:9px;margin-top:16px}
+.dosha-time{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);border-radius:19px;padding:13px 14px;transition:all .45s ease;opacity:.72}
+.dosha-time .dot{width:15px;height:15px;flex:none;border-radius:50%;box-shadow:0 0 16px currentColor}
+.dosha-time b{font-size:15px}.dosha-time small{display:block;color:#93a6bb;font-size:11.5px;line-height:1.45;margin-top:2px}
+.dosha-time .hrs{margin-left:auto;text-align:right;font-weight:900;font-size:12px;white-space:nowrap;color:#e2e8f0}
+.dosha-time.on{opacity:1;transform:translateX(4px);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border-color:currentColor;box-shadow:0 12px 30px rgba(0,0,0,.28),0 0 24px -8px currentColor}
+@media(max-width:430px){.dosha-clock-wrap{flex-direction:column}.clock-now{text-align:center;width:100%}.dosha-clock{width:214px;height:214px}}
 @media(max-width:370px){.ring-wrap{width:198px;height:198px}.big-ring svg{width:198px;height:198px}.ring-val b{font-size:66px}h1{font-size:31px}.sleep-big .num{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
@@ -157,7 +189,7 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
 <div class="aurora"></div><div class="stars"></div>
 <div class="app">
   <div class="top rise">
-    <div class="avatar">NV</div>
+    <div class="avatar" aria-label="Nadi Ved logo"><img src="icon.svg" alt="Nadi Ved mandala pulse logo" width="44" height="44" style="display:block;border-radius:14px"></div>
     <div class="who"><b>NADI VED</b><small>Body Growth · Neend · Early Signal</small></div>
     <div class="sync" id="sync"><i></i><span id="sync-t">Garmin 165</span></div>
   </div>
@@ -243,6 +275,29 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
       <div class="kpi"><b id="d-nights">–</b><small>Raatein track</small></div>
     </div>
     <div class="action" id="d-action"><b>Aaj raat ka samay</b>Data aate hi lakshya banega.</div>
+  </section>
+
+
+  <section class="card glass reveal" id="dosha-ghadi">
+    <h2>🕰️ Dosha Ghadi <span class="tag">Abhi ka samay</span></h2>
+    <p class="lead">Din ke <b>24 ghante ka paramparik dosha chakra</b> — sahi samay par uthna, khana, kaam aur sona. Ye samay ki paramparik vyakhya hai, Garmin measurement nahi.</p>
+    <div class="dosha-clock-wrap">
+      <div class="dosha-clock" id="dosha-clock" role="img" aria-label="24 ghante ki Dosha Ghadi">
+        <div class="clock-hand" id="clock-hand"></div>
+        <div class="clock-center"><small>Abhi</small><b id="clock-dosha">–</b><span id="clock-time">–</span></div>
+      </div>
+      <div class="clock-now">
+        <b id="clock-title">Samay check ho raha hai…</b>
+        <p id="clock-advice">Ghadi apne aap chalti hai — manual kuch nahi.</p>
+        <div class="clock-next" id="clock-next">Agla dosha samay jald dikhega.</div>
+      </div>
+    </div>
+    <div class="dosha-times">
+      <div class="dosha-time" id="time-kapha" style="color:#34d399"><span class="dot" style="background:#34d399"></span><div><b>🌿 Kapha</b><small>Subah uthna, dhoop, walk · Shaam halka khana, sone ki taiyaari</small></div><span class="hrs">6–10 AM<br>6–10 PM</span></div>
+      <div class="dosha-time" id="time-pitta" style="color:#f59e0b"><span class="dot" style="background:#f59e0b"></span><div><b>🔥 Pitta</b><small>Dopahar sabse bada khana aur kaam · Raat gehri neend, shareer repair</small></div><span class="hrs">10 AM–2 PM<br>10 PM–2 AM</span></div>
+      <div class="dosha-time" id="time-vata" style="color:#38bdf8"><span class="dot" style="background:#38bdf8"></span><div><b>🌬️ Vata</b><small>Bhor dhyaan aur uthna · Dopahar baad halka kaam, walk, man sthir</small></div><span class="hrs">2–6 AM<br>2–6 PM</span></div>
+    </div>
+    <div class="action"><b>Benefit</b>Sahi samay ki dincharya se neend ki lay pakki hoti hai — wahi HRV aur Recovery sudharne ki neev hai.</div>
   </section>
 
   <section class="card glass signal-card reveal" id="signal">
@@ -710,6 +765,41 @@ function render(d){
 fetch("data/garmin.json",{cache:"no-store"})
   .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
   .then(render).catch(()=>render(FALLBACK));
+
+/* Dosha Ghadi — IST samay se auto, har 30 second update */
+(function(){
+  const periods=[
+    {from:0,to:2,name:"Pitta",id:"time-pitta",color:"#f59e0b",title:"🔥 Pitta samay — gehri neend, shareer repair",advice:"Ab sona sabse achha hai. Late khana aur phone neend-HRV dono bigaadte hain."},
+    {from:2,to:6,name:"Vata",id:"time-vata",color:"#38bdf8",title:"🌬️ Vata samay — bhor, dhyaan aur uthna",advice:"Halki saans, dhyaan aur subah ki taiyaari ka samay. Man sthir rakho."},
+    {from:6,to:10,name:"Kapha",id:"time-kapha",color:"#34d399",title:"🌿 Kapha samay — uthna, dhoop, walk",advice:"Bistar chhodo, dhoop aur walk se susti todegi aur raat ki neend pakki hogi."},
+    {from:10,to:14,name:"Pitta",id:"time-pitta",color:"#f59e0b",title:"🔥 Pitta samay — kaam aur sabse bada khana",advice:"Pachan sabse tez mana jata hai — din ka mukhya khana isi samay rakho."},
+    {from:14,to:18,name:"Vata",id:"time-vata",color:"#38bdf8",title:"🌬️ Vata samay — halka kaam, walk",advice:"Caffeine band rakho, halki walk karo — shaam ko man aur shareer sthir rahenge."},
+    {from:18,to:22,name:"Kapha",id:"time-kapha",color:"#34d399",title:"🌿 Kapha samay — halka khana, sone ki taiyaari",advice:"Raat ka khana halka aur jaldi, phone kam — neend gehri ayegi."},
+    {from:22,to:24,name:"Pitta",id:"time-pitta",color:"#f59e0b",title:"🔥 Pitta samay — sona, shareer repair",advice:"Ab sona sabse achha hai. Late khana aur phone neend-HRV dono bigaadte hain."}
+  ];
+  function istNow(){
+    const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).formatToParts(new Date());
+    const get=t=>Number(parts.find(p=>p.type===t).value)%24;
+    return {h:get("hour"),m:get("minute"),s:get("second")};
+  }
+  function fmt(h){const ap=h>=12?"PM":"AM";const hh=h%12||12;return hh+" "+ap;}
+  function tick(){
+    const t=istNow(),mins=t.h*60+t.m;
+    const cur=periods.find(p=>t.h>=p.from&&t.h<p.to)||periods[0];
+    const next=periods[(periods.indexOf(cur)+1)%periods.length];
+    const left=cur.to*60-mins;
+    $("clock-dosha").textContent=cur.name;
+    $("clock-dosha").style.color=cur.color;
+    $("clock-time").textContent=fmt(t.h).replace(" ",":"+String(t.m).padStart(2,"0")+" ")+" IST";
+    $("clock-title").textContent=cur.title;
+    $("clock-advice").textContent=cur.advice;
+    $("clock-next").innerHTML="Agla <b>"+next.name+"</b> samay <b>"+fmt(next.from)+"</b> se · abhi ke samay mein <b>"+Math.floor(left/60)+"h "+String(left%60).padStart(2,"0")+"m</b> bache";
+    $("dosha-clock").style.setProperty("--clock-glow",cur.color+"88");
+    $("clock-hand").style.transform="translateY(-100%) rotate("+((t.h+t.m/60+t.s/3600)*15)+"deg)";
+    ["time-kapha","time-pitta","time-vata"].forEach(id=>$(id).classList.toggle("on",id===cur.id));
+  }
+  tick();setInterval(tick,30000);
+})();
 document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{
   document.querySelectorAll("nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");
 }));
