@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>NADI VED — Body Growth · Neend · Early Signal</title>
+<title>NADI VED — Neend · Early Signal Alert · Activity</title>
 <meta name="description" content="Garmin 165 auto dashboard: body growth, bimari ka early signal aur perfect sleep tracking. Sirf important cheezein, fake number nahi.">
 <meta name="theme-color" content="#04060c">
 <link rel="manifest" href="manifest.json">
@@ -117,6 +117,17 @@ h1{font-size:35px;font-weight:800;letter-spacing:-.04em;line-height:1.05}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 28px);max-width:402px;background:rgba(8,13,22,.74);backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%);border:1px solid rgba(255,255,255,.18);border-radius:29px;box-shadow:0 24px 52px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2);z-index:9;display:flex;padding:10px 8px}
 nav a{flex:1;text-align:center;color:#93a6bb;text-decoration:none;font-size:10.5px;font-weight:900;letter-spacing:.04em;padding:6px 0;border-radius:20px;transition:all .25s ease}
 nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-gradient(145deg,rgba(16,185,129,.36),rgba(14,165,233,.26));box-shadow:0 8px 22px rgba(16,185,129,.28)}
+.alert-banner{display:none;margin-top:16px;padding:16px;border-radius:24px;border:1px solid rgba(253,224,71,.45);background:linear-gradient(135deg,rgba(245,158,11,.28),rgba(244,63,94,.20));box-shadow:0 18px 42px rgba(245,158,11,.22);animation:breathe 3.8s ease-in-out infinite}
+.alert-banner.show{display:block}.alert-banner.bad{border-color:rgba(253,164,175,.6);background:linear-gradient(135deg,rgba(244,63,94,.34),rgba(139,92,246,.22))}
+.alert-banner b{font-size:17px;display:block}.alert-banner p{color:#e2e8f0;font-size:13px;line-height:1.6;margin-top:4px}
+.alert-btn{margin-top:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:10px 15px;font-weight:900;font-size:13px}
+.card.activity-card::before{background:linear-gradient(90deg,#f59e0b,#34d399,#0ea5e9)}
+.card.dosha-card::before{background:linear-gradient(90deg,#38bdf8,#f59e0b,#34d399)}
+.dosha-bars{margin-top:14px}.dosha-row{margin-top:13px}.dosha-row .top-line{display:flex;justify-content:space-between}.dosha-row small{color:#93a6bb;font-size:11.5px;display:block;margin-top:3px}
+.act-row{display:flex;gap:11px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+.act-row:last-child{border-bottom:0}.act-ico{width:46px;height:46px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:22px;background:linear-gradient(145deg,rgba(245,158,11,.30),rgba(16,185,129,.22));border:1px solid rgba(255,255,255,.18)}
+.act-main{flex:1;min-width:0}.act-main b{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.act-main small{color:#93a6bb;font-size:11.5px;line-height:1.5;display:block;margin-top:2px}
+.act-num{text-align:right}.act-num b{font-size:17px;color:#6ee7b7}.act-num small{display:block;color:#93a6bb;font-size:9.5px;font-weight:900;text-transform:uppercase}
 @media(max-width:370px){.ring-wrap{width:198px;height:198px}.big-ring svg{width:198px;height:198px}.ring-val b{font-size:66px}h1{font-size:31px}.sleep-big .num{font-size:54px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
@@ -133,6 +144,12 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
   <p class="date rise d1" id="date">Aaj</p>
   <h1 class="rise d1" id="greet">Namaste, Haresh</h1>
   <p class="sub rise d1" id="simple">Garmin data load ho raha hai…</p>
+
+  <div class="alert-banner rise d2" id="alert-banner" role="alert">
+    <b id="alert-title">🚨 Bimari Early Signal Alert</b>
+    <p id="alert-text"></p>
+    <button class="alert-btn" id="alert-btn" type="button">🔔 Phone alert on karo</button>
+  </div>
 
   <section class="hero glass rise d2" id="home" aria-label="Aaj ka body signal">
     <p class="hero-lab">Aaj ka Body Signal</p>
@@ -200,6 +217,30 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
     <div class="action" id="growth-action"><b>Aaj ka growth kadam</b>Data aate hi salah banegi.</div>
   </section>
 
+  <section class="card glass dosha-card reveal" id="dosha">
+    <h2>✦ Vata · Pitta · Kapha <span class="tag">HRV se auto</span></h2>
+    <p class="lead">Garmin HRV, saans, dil, stress, neend aur urja ke pattern se <b>paramparik andaza</b> — diagnosis nahi.</p>
+    <div class="dosha-bars" id="dosha-bars"></div>
+    <div class="action" id="dosha-action"><b>Aaj ka santulan</b>Data aate hi salah banegi.</div>
+  </section>
+
+  <section class="card glass activity-card reveal" id="activity">
+    <h2>🏃 Activity · Exercise <span class="tag" id="activity-tag">Garmin auto</span></h2>
+    <p class="lead">Watch par record ki gayi <b>exercise, steps, distance aur calories</b> — sab Garmin se auto.</p>
+    <div class="kpis">
+      <div class="kpi"><b id="a-steps">–</b><small>Aaj steps</small></div>
+      <div class="kpi"><b id="a-week-min">–</b><small>7 din exercise</small></div>
+      <div class="kpi"><b id="a-week-dist">–</b><small>7 din distance</small></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="a-intensity">–</b><small>Intensity min</small></div>
+      <div class="kpi"><b id="a-cal">–</b><small>Active calories</small></div>
+      <div class="kpi"><b id="a-sessions">–</b><small>7 din sessions</small></div>
+    </div>
+    <div id="activity-list" style="margin-top:8px"></div>
+    <div class="action" id="activity-action"><b>Exercise salah</b>Data aate hi salah banegi.</div>
+  </section>
+
   <section class="card glass reveal" id="history">
     <h2>🗓️ Roz ka Data <span class="tag" id="history-tag">Auto save</span></h2>
     <p class="lead">Har din auto save hota hai. Neeche sirf kaam ke number — <b>Neend · HRV · Recovery</b>.</p>
@@ -215,6 +256,7 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
   <a href="#home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg>Aaj</a>
   <a href="#sleep"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 13A8.5 8.5 0 1 1 11 4a7 7 0 0 0 9 9z"/></svg>Neend</a>
   <a href="#signal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Signal</a>
+  <a href="#activity"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13" cy="4" r="2"/><path d="M13 8l-3 5 3 3v5M10 13l-3 2M13 16l4 2 1 4"/></svg>Activity</a>
   <a href="#growth"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Growth</a>
 </nav>
 
@@ -397,6 +439,83 @@ function render(d){
     :riskCls==="warn"&&baselineDays>=7?"Aaj halka din rakho, zor kam, neend poori. Kal signal phir check hoga — badhe toh dhyaan dena."
     :baselineDays<7?"Roz watch pehen kar sona. Baseline bante hi bimari ka sanket pehle milne lagega."
     :"Sab theek hai. Neend aur routine banaye rakho, yahi sabse badi suraksha hai.");
+
+  /* Bimari signal ALERT banner + phone notification (page khula ho tab) */
+  const alertOn=(riskCls==="bad"||riskCls==="warn")&&baselineDays>=7;
+  const banner=$("alert-banner");
+  if(alertOn){
+    banner.classList.add("show");banner.classList.toggle("bad",riskCls==="bad");
+    const badNames=signals.filter(x=>x.state==="bad").map(x=>x.name).join(", ");
+    $("alert-title").textContent=riskCls==="bad"?"🚨 Bimari Early Signal — Dhyaan Do":"⚠️ Bimari Early Signal — Sambhal Ke";
+    $("alert-text").textContent=(badNames?"Badle hue signal: "+badNames+". ":"")+
+      (riskCls==="bad"?"Aaj pura aaram, paani zyada, jaldi sona. Lakshan ho toh doctor.":"Aaj halka din, zor kam, neend poori.");
+    const btn=$("alert-btn");
+    const updBtn=()=>{btn.textContent=("Notification" in window&&Notification.permission==="granted")
+      ?"🔔 Phone alert ON hai":"🔔 Phone alert on karo";};
+    updBtn();
+    btn.onclick=async()=>{try{if("Notification" in window)await Notification.requestPermission();}catch(e){}updBtn();};
+    try{
+      const key="nadi-alert-"+d.date+"-"+riskText;
+      if("Notification" in window&&Notification.permission==="granted"&&!localStorage.getItem(key)){
+        new Notification("NADI VED — Bimari Early Signal",{body:$("alert-text").textContent});
+        localStorage.setItem(key,"1");
+      }
+    }catch(e){}
+  }else banner.classList.remove("show");
+
+  /* Vata Pitta Kapha — HRV pattern se auto traditional andaza */
+  let dosha=d.dosha&&num(d.dosha.vata)!==null?d.dosha:null;
+  if(!dosha&&hrv!==null&&num(d.stress)!==null&&num(d.breathPerMin)!==null&&slp!==null&&num(d.restingHr)!==null&&num(d.bodyBattery)!==null){
+    const hrvLow=clamp((65-hrv)/40,0,1),stressN=d.stress/100,breathFast=clamp((d.breathPerMin-12)/6,0,1),
+      sleepPoor=1-slp/100,rhrHigh=clamp((d.restingHr-50)/25,0,1),bbLow=1-d.bodyBattery/100,
+      actLow=d.steps?1-Math.min(d.steps/8000,1):.5;
+    const v=20+30*hrvLow+25*stressN+15*breathFast+20*sleepPoor;
+    const pi=20+20*rhrHigh+25*stressN+15*breathFast+20*bbLow;
+    const k=15+25*actLow+20*(1-stressN)+20*bbLow+10*(slp/100),tot=v+pi+k;
+    const vata=Math.round(v/tot*100),pitta=Math.round(pi/tot*100);
+    dosha={vata,pitta,kapha:100-vata-pitta,dominant:vata>=pitta&&vata>=100-vata-pitta?"Vata":pitta>=100-vata-pitta?"Pitta":"Kapha"};
+  }
+  if(dosha){
+    const rows=[["🌬️ Vata",dosha.vata,"#38bdf8","Hawa · man ki gati"],["🔥 Pitta",dosha.pitta,"#f59e0b","Aag · garam urja"],["🌿 Kapha",dosha.kapha,"#34d399","Mitti-paani · sthirta"]];
+    $("dosha-bars").innerHTML=rows.map(r=>'<div class="dosha-row"><div class="top-line"><b>'+r[0]+'</b><span style="color:'+r[2]+';font-weight:900">'+r[1]+'%</span></div><small>'+r[3]+'</small><div class="track"><i data-w="'+r[1]+'" style="background:'+r[2]+'"></i></div></div>').join("");
+    $("dosha-action").innerHTML="<b>Aaj "+dosha.dominant+" pravritti zyada</b>"+
+      (dosha.dominant==="Kapha"?"Subah halki dhoop aur sair, khana halka — susti kategi."
+      :dosha.dominant==="Vata"?"Samay par garam khana, dheemi saans aur jaldi sona — man sthir hoga."
+      :"Thanda paani, mirch-masala kam, dopahar baad caffeine band — garmi shaant hogi.");
+  }else{
+    $("dosha-bars").innerHTML='<p class="lead">Data unavailable — HRV data aate hi dosha andaza banega.</p>';
+    $("dosha-action").innerHTML="<b>Aaj ka santulan</b>Watch sync karo.";
+  }
+
+  /* Activity · Exercise — Garmin auto, fake nahi */
+  const acts=Array.isArray(d.activities)?d.activities:[];
+  const asum=d.activitySummary||{};
+  const week=asum.last7Days||{};
+  const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  $("a-steps").textContent=d.steps===null?"–":d.steps.toLocaleString("en-IN");
+  $("a-week-min").textContent=num(week.durationMin)===null?"–":Math.round(week.durationMin)+" min";
+  $("a-week-dist").textContent=num(week.distanceKm)===null?"–":Number(week.distanceKm).toFixed(1)+" km";
+  $("a-intensity").textContent=num(d.intensityMinutes)===null?"–":Math.round(d.intensityMinutes)+" min";
+  $("a-cal").textContent=num(d.activeCalories)===null?"–":Math.round(d.activeCalories)+" kcal";
+  $("a-sessions").textContent=num(week.sessions)===null?"–":week.sessions;
+  $("activity-tag").textContent=acts.length?acts.length+" exercise save":"Garmin auto";
+  const ico=t=>/run/i.test(t||"")?"🏃":/walk|hike/i.test(t||"")?"🚶":/cycl|bike/i.test(t||"")?"🚴":/swim/i.test(t||"")?"🏊":/strength|gym|weight/i.test(t||"")?"🏋️":/yoga/i.test(t||"")?"🧘":"⚡";
+  $("activity-list").innerHTML=acts.length?acts.slice(0,7).map(a=>{
+    const dt=a.date?new Date(a.date+"T00:00:00"):null;
+    const bits=[dt?dt.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}):"",
+      num(a.distanceKm)!==null?Number(a.distanceKm).toFixed(2)+" km":"",
+      num(a.avgHr)!==null?"Dil "+Math.round(a.avgHr)+" bpm":"",
+      num(a.calories)!==null?Math.round(a.calories)+" kcal":""].filter(Boolean).join(" · ");
+    return '<div class="act-row"><div class="act-ico">'+ico((a.type||"")+" "+(a.name||""))+'</div>'+
+      '<div class="act-main"><b>'+esc(a.name||"Exercise")+'</b><small>'+esc(bits)+'</small></div>'+
+      '<div class="act-num"><b>'+(num(a.durationMin)===null?"–":Math.round(a.durationMin))+'</b><small>minute</small></div></div>';
+  }).join(""):'<p class="lead" style="margin-top:14px">Exercise data unavailable — watch par exercise record karke sync karo, agle auto sync (subah 7 / shaam 7) mein yahan dikhega. Fake exercise nahi dikhayenge.</p>';
+  $("activity-action").innerHTML="<b>Exercise salah</b>"+
+    (alertOn?"Early signal alert hai — aaj exercise band, sirf aaram aur neend."
+    :rec===null?"Watch sync karo — salah asli Recovery se banegi."
+    :rec>=67?"Recovery taiyaar hai — aaj exercise chalegi. Warm-up, paani, aur baad mein protein."
+    :rec>=34?"Aaj halki exercise — sair ya halki kasrat, bhaari zor kal par."
+    :"Recovery kam hai — aaj exercise chhodo, aaram hi growth hai.");
 
   /* 3) Body growth — trend */
   const cur7=hist.slice(-7),prev7=hist.slice(-14,-7);

@@ -24,6 +24,9 @@ IST = timezone(timedelta(hours=5, minutes=30))
 MEASURED = ["hrvMs", "breathPerMin", "restingHr", "stress",
             "bodyBattery", "sleepScore", "sleepMinutes", "steps"]
 EXTRA_MEASURED = ["spo2", "hrvBaselineLow", "hrvBaselineUpper"]
+ACTIVITY_DAILY = ["activeCalories", "moderateIntensityMinutes",
+                  "vigorousIntensityMinutes", "intensityMinutes",
+                  "dailyDistanceKm", "floorsAscended"]
 
 
 def clamp(v, lo, hi):
@@ -135,6 +138,9 @@ def measured_for(day, night, hrv_day, battery_item, stress_item):
         hrv = at_path(hrv_day, "hrvSummary", "lastNightAvg")
     spo2 = (at_path(dto, "averageSpO2Value") or at_path(dto, "avgSleepSpO2")
             or at_path(day, "averageSpo2"))
+    _mod = valid(at_path(day, "moderateIntensityMinutes"), 0, 1440)
+    _vig = valid(at_path(day, "vigorousIntensityMinutes"), 0, 1440)
+    _intensity = (_mod or 0) + 2 * (_vig or 0) if (_mod is not None or _vig is not None) else None
     return {
         "hrvMs": valid(hrv, 5, 300),
         "breathPerMin": valid(respiration, 4, 40),
@@ -148,6 +154,13 @@ def measured_for(day, night, hrv_day, battery_item, stress_item):
         "spo2": valid(spo2, 50, 100),
         "hrvBaselineLow": valid(at_path(hrv_day, "baseline", "balancedLow"), 5, 300),
         "hrvBaselineUpper": valid(at_path(hrv_day, "baseline", "balancedUpper"), 5, 300),
+        # Activity daily summary — Garmin summary ke explicit fields only
+        "activeCalories": valid(at_path(day, "activeKilocalories") or at_path(day, "wellnessActiveKilocalories"), 0, 10000),
+        "moderateIntensityMinutes": valid(at_path(day, "moderateIntensityMinutes"), 0, 1440),
+        "vigorousIntensityMinutes": valid(at_path(day, "vigorousIntensityMinutes"), 0, 1440),
+        "intensityMinutes": _intensity,
+        "dailyDistanceKm": (lambda v: round(v / 1000, 2) if v and 0 < v <= 300000 else None)(at_path(day, "totalDistanceMeters")),
+        "floorsAscended": valid(at_path(day, "floorsAscended"), 0, 1000),
     }
 
 def _prior_median(prior, key):
@@ -264,7 +277,73 @@ def analyse(d, prior=None):
                           "method": "Sleep 30% + HRV 30% + Resting HR 15% + Saans 10% + Body Battery 10% + Stress 5%"}}
 
 
-def history_from_api(summaries, sleep, hrv, battery, stress):
+def _txt(obj, *keys):
+    for k in keys:
+        v = obj.get(k) if isinstance(obj, dict) else None
+        if isinstance(v, str) and v.strip():
+            return v.strip()
+    return None
+
+
+def normalize_activities(raw):
+    """Garmin search_activities ke asli exercise; field na mile toh null."""
+    items = raw if isinstance(raw, list) else []
+    if isinstance(raw, dict):
+        for k in ("activities", "activityList", "items", "results"):
+            if isinstance(raw.get(k), list):
+                items = raw[k]; break
+    out = []
+    for a in items:
+        if not isinstance(a, dict):
+            continue
+        start = _txt(a, "startTimeLocal", "startTimeGMT", "beginTimestamp", "startDate")
+        d = entry_date(a) or (start[:10] if start and len(start) >= 10 else None)
+        if not d:
+            continue
+        try:
+            date.fromisoformat(d)
+        except ValueError:
+            continue
+        atype = a.get("activityType") if isinstance(a.get("activityType"), dict) else {}
+        type_key = _txt(atype, "typeKey", "typeId") or _txt(a, "activityTypeKey", "sportTypeKey")
+        dur_s = (at_path(a, "duration") or at_path(a, "elapsedDuration")
+                 or at_path(a, "movingDuration"))
+        dist_m = at_path(a, "distance")
+        out.append({
+            "id": a.get("activityId") if isinstance(a.get("activityId"), (int, str)) else None,
+            "date": d,
+            "startTime": start,
+            "name": _txt(a, "activityName", "name") or (type_key.replace("_", " ").title() if type_key else "Exercise"),
+            "type": type_key,
+            "durationMin": round(dur_s / 60, 1) if dur_s and 0 < dur_s <= 86400 else None,
+            "distanceKm": round(dist_m / 1000, 2) if dist_m and 0 < dist_m <= 500000 else None,
+            "calories": valid(at_path(a, "calories"), 0, 20000),
+            "avgHr": valid(at_path(a, "averageHR") or at_path(a, "avgHeartRate"), 30, 230),
+            "maxHr": valid(at_path(a, "maxHR") or at_path(a, "maxHeartRate"), 30, 240),
+            "aerobicEffect": valid(at_path(a, "aerobicTrainingEffect"), 0, 5),
+            "anaerobicEffect": valid(at_path(a, "anaerobicTrainingEffect"), 0, 5),
+            "steps": int(at_path(a, "steps")) if at_path(a, "steps") and 0 < at_path(a, "steps") <= 200000 else None,
+        })
+    out.sort(key=lambda x: (x["date"], x.get("startTime") or ""), reverse=True)
+    return out[:100]
+
+
+def activity_summary(activities, today_iso):
+    """Aaj + pichhle 7 din exercise total — sirf asli activities se."""
+    today = date.fromisoformat(today_iso)
+    def agg(rows):
+        return {"sessions": len(rows),
+                "durationMin": round(sum(r["durationMin"] for r in rows if r.get("durationMin")), 1) if rows else None,
+                "distanceKm": round(sum(r["distanceKm"] for r in rows if r.get("distanceKm")), 2) if any(r.get("distanceKm") for r in rows) else None,
+                "calories": round(sum(r["calories"] for r in rows if r.get("calories"))) if any(r.get("calories") for r in rows) else None}
+    week = [a for a in activities if 0 <= (today - date.fromisoformat(a["date"])).days < 7]
+    todays = [a for a in activities if a["date"] == today_iso]
+    return {"today": agg(todays), "last7Days": agg(week),
+            "recent": activities[:10],
+            "note": "Garmin watch par record ki gayi exercise hi dikhegi; record na ho toh Data unavailable."}
+
+
+def history_from_api(summaries, sleep, hrv, battery, stress, activities=None):
     """API ke saare din history mein; har din sirf usse pehle ke baseline se."""
     days, nights, hrvs = by_date(summaries), by_date(sleep), by_date(hrv)
     bats, strs = by_date(battery), by_date(stress)
@@ -273,7 +352,8 @@ def history_from_api(summaries, sleep, hrv, battery, stress):
         m = measured_for(days.get(d, {}), nights.get(d, {}), hrvs.get(d, {}),
                          bats.get(d, {}), strs.get(d, {}))
         sc = analyse(m, entries)
-        entries.append({"date": d, **{k: m.get(k) for k in MEASURED + EXTRA_MEASURED},
+        entries.append({"date": d, **{k: m.get(k) for k in MEASURED + EXTRA_MEASURED + ACTIVITY_DAILY},
+                        "exercises": [a for a in (activities or []) if a.get("date") == d],
                         "recovery": sc["recovery"], "auraScore": sc["auraScore"],
                         "naadiScore": sc["naadiScore"], "strain": sc["strain"],
                         "chandra": sc["chandra"], "surya": sc["surya"],
@@ -302,7 +382,7 @@ def merge_history(prev, today_iso, entry, api_entries=None):
         # Top-level din bhi save karo — chahe history khaali ho ya
         # wahi date ho (pehla sync history ke bina aaya tha).
         if prev.get("date"):
-            keep = MEASURED + EXTRA_MEASURED + ["recovery", "auraScore", "naadiScore", "strain",
+            keep = MEASURED + EXTRA_MEASURED + ACTIVITY_DAILY + ["exercises", "recovery", "auraScore", "naadiScore", "strain",
                                "chandra", "surya", "dominant", "dosha", "illnessRisk", "scoreMeta"]
             merged.setdefault(str(prev["date"])[:10],
                               {"date": str(prev["date"])[:10],
@@ -366,13 +446,29 @@ def build_insights(d, scores, history, bases):
            "components": meta.get("components", {}), "deltas": meta.get("deltas", {}),
            "adverseSignals": meta.get("adverseSignals", []),
            "decision": None, "why": None, "morning": [], "simple": None, "trend": {},
-           "morningReport": None, "eveningReport": None, "analytics": {}, "lifestyle": [], "diet": None}
+           "morningReport": None, "eveningReport": None, "analytics": {}, "lifestyle": [], "diet": None, "illnessAlert": None}
     prev = [h for h in history if h.get("auraScore") is not None]
     if len(prev) >= 2 and scores["auraScore"] is not None:
         out["trend"]["auraDelta"] = scores["auraScore"] - prev[-2]["auraScore"]
     b7 = bases.get("7", {})
     if b7.get("ready") and b7.get("hrvMs") is not None and d.get("hrvMs") is not None:
         out["trend"]["hrvVs7DayAvg"] = round(d["hrvMs"] - b7["hrvMs"], 1)
+    _risk = scores.get("illnessRisk")
+    _adv = meta.get("adverseSignals", [])
+    out["illnessAlert"] = {
+        "level": "high" if _risk == "High" else "watch" if _risk == "Watch" else
+                 "baseline" if _risk == "Baseline pending" else "safe" if _risk == "Low" else "unavailable",
+        "notify": _risk in ("Watch", "High"),
+        "title": ("Bimari early signal — dhyaan do" if _risk == "High" else
+                  "Bimari early signal — sambhal ke" if _risk == "Watch" else
+                  "Early signal baseline ban raha hai" if _risk == "Baseline pending" else
+                  "Early signal safe hai" if _risk == "Low" else "Early signal data unavailable"),
+        "signals": _adv,
+        "action": ("Aaj pura aaram, paani zyada, jaldi sona. Lakshan ho toh doctor." if _risk == "High" else
+                   "Aaj halka din, zor kam, neend poori. Kal signal phir check hoga." if _risk == "Watch" else
+                   "7 din baseline poora hote hi pakka sanket milega." if _risk == "Baseline pending" else
+                   "Neend aur routine banaye rakho."),
+        "note": "Wellness early sanket hai, medical diagnosis nahi."}
     if scores["recovery"] is None:
         out["decision"] = "Insight ke liye data unavailable hai."
         out["simple"] = "Watch sync karo — data aate hi aaj ka faisla yahan ayega."
@@ -472,14 +568,15 @@ def build_insights(d, scores, history, bases):
 
 
 
-def build_output(prev, measured, today_iso, synced_at, api_entries=None, scores=None):
+def build_output(prev, measured, today_iso, synced_at, api_entries=None, scores=None, activities=None):
     if scores is None:
         prior = []
         if isinstance(prev, dict) and isinstance(prev.get("history"), list):
             prior = [h for h in prev["history"] if str(h.get("date", "")) < today_iso]
         scores = analyse(measured, prior)
     entry = {"date": today_iso,
-             **{k: measured.get(k) for k in MEASURED + EXTRA_MEASURED},
+             **{k: measured.get(k) for k in MEASURED + EXTRA_MEASURED + ACTIVITY_DAILY},
+             "exercises": [a for a in (activities or []) if a.get("date") == today_iso],
              "recovery": scores["recovery"], "auraScore": scores["auraScore"],
              "naadiScore": scores["naadiScore"], "strain": scores["strain"],
              "chandra": scores["chandra"], "surya": scores["surya"],
@@ -500,6 +597,8 @@ def build_output(prev, measured, today_iso, synced_at, api_entries=None, scores=
                         "lastDate": history[-1]["date"] if history else None,
                         "autoSave": "Roz subah 7 + shaam 7 baje IST auto sync; "
                                     "har date ka data history mein save hota hai (365 din)."},
+        "activities": (activities or [])[:30],
+        "activitySummary": activity_summary(activities or [], today_iso),
         "baselines": bases,
         "insights": build_insights(measured, scores, history, bases),
         "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = "
@@ -542,8 +641,13 @@ def main():
             stress = client.get_daily_stress(s_, e_)
         except Exception:
             stress = []
+        try:
+            raw_activities = client.search_activities(start=0, limit=100, start_date=s_, end_date=e_)
+        except Exception:
+            raw_activities = []
 
-    api_entries = history_from_api(summaries, sleep, hrv, battery, stress)
+    activities = normalize_activities(raw_activities)
+    api_entries = history_from_api(summaries, sleep, hrv, battery, stress, activities)
     chosen_scores = None
     complete = [en for en in api_entries if en["_scores"]["recovery"] is not None]
     if complete:  # sabse naya poora din — aaj adhura ho toh kal ka poora sach dikhega
@@ -564,7 +668,7 @@ def main():
         except Exception:
             prev = None
     out = build_output(prev, measured, e,
-                       datetime.now(IST).isoformat(timespec="minutes"), api_entries, chosen_scores)
+                       datetime.now(IST).isoformat(timespec="minutes"), api_entries, chosen_scores, activities)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Sync ho gaya: {e} Aura {out['auraScore']} Naadi {out['naadiScore']} "
