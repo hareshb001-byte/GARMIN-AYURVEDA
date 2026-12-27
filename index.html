@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
-<!-- build: short1 -->
+<!-- build: dash1 -->
 <title>NADI VED — Neend · HRV · Growth</title>
 <meta name="description" content="Garmin 165 auto dashboard: body growth, bimari ka early signal aur perfect sleep tracking. Sirf important cheezein, fake number nahi.">
 <meta name="theme-color" content="#04060c">
@@ -381,7 +381,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blu);outline-offset
 @media(max-width:370px){.who small{display:none}.sync{max-width:104px}.body-img{height:196px}}
 @media(prefers-reduced-motion:reduce){.body-img{animation:none}}
 
-/* ===== SHORT + JABARDAST ANIMATION (short1) ===== */
+/* ===== SHORT + JABARDAST ANIMATION (dash1) ===== */
 .app{padding:0 10px 78px}
 .top{padding:10px 2px 0;gap:8px}.avatar{width:34px;height:34px;border-radius:11px}.avatar img{width:32px;height:32px}
 .who b{font-size:14.5px}.who small{font-size:10px}.sync{max-width:104px;padding:5px 8px;font-size:9.5px}
@@ -456,6 +456,22 @@ h1{background:linear-gradient(90deg,#fff,#6ee7b7,#7dd3fc,#fff);background-size:2
 nav a.on{animation:nodeBob 2.2s ease-in-out infinite}
 @media(max-width:370px){.avatar-stage{height:142px}.body-svg{height:126px}.ring-visual{width:58px;height:58px}h1{font-size:21px}.card{padding:11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== EK DASHBOARD SAAB DATA (dash1) ===== */
+.one-dash{margin-top:10px;padding:11px 10px 10px;border-radius:20px;position:relative;overflow:hidden;animation:borderGlow 3s ease-in-out infinite}
+.one-dash h2{font-size:15.5px;display:flex;justify-content:space-between;align-items:center}
+.od-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.od{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:8px 4px 7px;text-align:center;animation:shortIn .6s cubic-bezier(.2,.9,.25,1.25) both;transition:transform .25s}
+.od:active{transform:scale(.94)}
+.od:nth-child(2){animation-delay:.05s}.od:nth-child(3){animation-delay:.1s}.od:nth-child(4){animation-delay:.15s}
+.od:nth-child(5){animation-delay:.2s}.od:nth-child(6){animation-delay:.25s}.od:nth-child(7){animation-delay:.3s}
+.od:nth-child(8){animation-delay:.35s}.od:nth-child(9){animation-delay:.4s}.od:nth-child(10){animation-delay:.45s}
+.od:nth-child(11){animation-delay:.5s}.od:nth-child(12){animation-delay:.55s}
+.od .ic{font-size:15px;line-height:1;animation:nodeBob 2.6s ease-in-out infinite;display:block}
+.od b{display:block;font-family:Sora,Inter,sans-serif;font-size:15px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.od small{display:block;color:#9fb0c4;font-size:8.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.od.flash{animation:odFlash .7s ease}
+@keyframes odFlash{0%{background:rgba(52,211,153,.35);transform:scale(1.06)}100%{background:rgba(255,255,255,.045);transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -476,6 +492,24 @@ nav a.on{animation:nodeBob 2.2s ease-in-out infinite}
     <p id="alert-text"></p>
     <button class="alert-btn" id="alert-btn" type="button">🔔 Phone alert on karo</button>
   </div>
+
+  <section class="one-dash glass rise d2" id="one-dash" aria-label="Ek dashboard saab data">
+    <h2>📊 Ek Dashboard · Saab Data <span class="tag">Garmin auto</span></h2>
+    <div class="od-grid">
+      <div class="od"><span class="ic">💚</span><b id="od-rec" style="color:#34d399">–</b><small>Recovery</small></div>
+      <div class="od"><span class="ic">🌙</span><b id="od-sleep" style="color:#a78bfa">–</b><small>Neend</small></div>
+      <div class="od"><span class="ic">❤️</span><b id="od-hrv" style="color:#6ee7b7">–</b><small>HRV</small></div>
+      <div class="od"><span class="ic">🔥</span><b id="od-strain" style="color:#f59e0b">–</b><small>Strain</small></div>
+      <div class="od"><span class="ic">👣</span><b id="od-steps" style="color:#facc15">–</b><small>Steps</small></div>
+      <div class="od"><span class="ic">🔋</span><b id="od-battery" style="color:#38bdf8">–</b><small>Battery</small></div>
+      <div class="od"><span class="ic">🫀</span><b id="od-rhr" style="color:#fb7185">–</b><small>Rest HR</small></div>
+      <div class="od"><span class="ic">🧠</span><b id="od-stress" style="color:#f472b6">–</b><small>Stress</small></div>
+      <div class="od"><span class="ic">🩸</span><b id="od-spo2" style="color:#f9a8d4">–</b><small>SpO2</small></div>
+      <div class="od"><span class="ic">🌬️</span><b id="od-rr" style="color:#7dd3fc">–</b><small>Saans</small></div>
+      <div class="od"><span class="ic">🛡️</span><b id="od-signal" style="color:#fde68a">–</b><small>Signal</small></div>
+      <div class="od"><span class="ic">⚡</span><b id="od-streak" style="color:#fb923c">–</b><small>Streak</small></div>
+    </div>
+  </section>
 
   <section class="hero glass rise d2" id="home" aria-label="Aaj ka body signal">
     <p class="hero-lab">Aaj ka Body Signal</p>
@@ -656,7 +690,7 @@ nav a.on{animation:nodeBob 2.2s ease-in-out infinite}
     <div id="history-list"></div>
   </section>
 
-  <p class="foot">Sirf Garmin Forerunner 165 · Roz subah 7 + shaam 7 baje auto sync · v short1<br>
+  <p class="foot">Sirf Garmin Forerunner 165 · Roz subah 7 + shaam 7 baje auto sync · v dash1<br>
   Jo data nahi mila wahan Data unavailable — fake number kabhi nahi.<br>
   Early Signal wellness sanket hai, medical diagnosis nahi. Lakshan ho toh doctor.</p>
 </div>
@@ -1206,6 +1240,52 @@ fetch("data/garmin.json",{cache:"no-store"})
 document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{
   document.querySelectorAll("nav a").forEach(x=>x.classList.remove("on"));a.classList.add("on");
 }));
+</script>
+
+<script>
+(function(){
+  function txt(id){var e=document.getElementById(id);return e?e.textContent.trim():"";}
+  function detailVal(keys){
+    var g=document.getElementById('detail-grid');if(!g)return "";
+    var cards=g.children;
+    for(var i=0;i<cards.length;i++){
+      var t=cards[i].textContent||"";
+      for(var k=0;k<keys.length;k++){
+        if(t.toLowerCase().indexOf(keys[k])>-1){
+          var b=cards[i].querySelector('b');
+          if(b)return b.textContent.trim().replace(/\s+/g,' ');
+        }
+      }
+    }
+    return "";
+  }
+  function set(id,val){
+    var e=document.getElementById(id);if(!e)return;
+    val=(val||"").trim();
+    if(!val||val==="Data unavailable")val="–";
+    if(e.textContent!==val){
+      e.textContent=val;
+      var tile=e.parentElement;
+      tile.classList.remove('flash');void tile.offsetWidth;tile.classList.add('flash');
+    }
+  }
+  function syncDash(){
+    set('od-rec',txt('v-rec'));
+    set('od-sleep',txt('p-sleep'));
+    set('od-hrv',txt('p-hrv'));
+    set('od-strain',txt('ring-strain-v'));
+    set('od-steps',txt('a-steps')&&txt('a-steps')!=="–"?txt('a-steps'):txt('node-steps-v'));
+    set('od-battery',txt('g-battery'));
+    set('od-rhr',detailVal(['resting','heart rate','dil ki dhadkan']));
+    set('od-stress',detailVal(['stress']));
+    set('od-spo2',detailVal(['spo2']));
+    set('od-rr',detailVal(['saans','breathing','respiratory']));
+    set('od-signal',txt('p-signal'));
+    set('od-streak',txt('streak-n'));
+  }
+  syncDash();
+  setInterval(syncDash,900);
+})();
 </script>
 </body>
 </html>
