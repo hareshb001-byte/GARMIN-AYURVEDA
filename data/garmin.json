@@ -1,66 +1,57 @@
 {
   "source": "garmin-personal-api",
   "device": "Garmin Forerunner 165",
-  "date": "2026-12-27",
+  "date": "2026-12-13",
   "syncedAt": "2026-12-27T07:48+05:30",
-  "hrvMs": 50,
-  "breathPerMin": 14.0,
-  "restingHr": 55,
-  "stress": 30,
-  "bodyBattery": 50,
-  "sleepScore": 70,
-  "sleepMinutes": null,
+  "lastSyncAttemptAt": "2026-12-27T07:48+05:30",
+  "dataDate": "2026-12-13",
+  "hrvMs": null,
+  "breathPerMin": 15.0,
+  "restingHr": null,
+  "stress": null,
+  "bodyBattery": null,
+  "sleepScore": 65.0,
+  "sleepMinutes": 334,
   "steps": null,
-  "spo2": null,
+  "spo2": 97.0,
   "hrvBaselineLow": null,
   "hrvBaselineUpper": null,
-  "sleepStart": null,
-  "sleepEnd": null,
-  "sleepStartMin": null,
-  "sleepEndMin": null,
-  "deepSleepMin": null,
-  "lightSleepMin": null,
-  "remSleepMin": null,
-  "awakeMin": null,
-  "sleepStageTotalMin": null,
-  "sleepStageCoveragePct": null,
-  "sleepStageQuality": null,
+  "sleepStart": "01:32",
+  "sleepEnd": "07:06",
+  "sleepStartMin": 92,
+  "sleepEndMin": 426,
+  "deepSleepMin": 86,
+  "lightSleepMin": 221,
+  "remSleepMin": 27,
+  "awakeMin": 0,
+  "sleepStageTotalMin": 334,
+  "sleepStageCoveragePct": 100.0,
+  "sleepStageQuality": "Pakka",
   "activeCalories": null,
   "moderateIntensityMinutes": null,
   "vigorousIntensityMinutes": null,
   "intensityMinutes": null,
   "dailyDistanceKm": null,
   "floorsAscended": null,
-  "recovery": 62,
-  "auraScore": 68,
-  "naadiScore": 71,
-  "strain": 5.9,
-  "chandra": 58,
-  "surya": 42,
-  "dominant": "Chandra",
-  "dosha": {
-    "vata": 32,
-    "pitta": 30,
-    "kapha": 38,
-    "dominant": "Kapha"
-  },
-  "illnessRisk": "Low",
+  "recovery": null,
+  "auraScore": null,
+  "naadiScore": null,
+  "strain": null,
+  "chandra": null,
+  "surya": null,
+  "dominant": null,
+  "dosha": null,
+  "illnessRisk": null,
   "scoreMeta": {
-    "confidence": "Low — baseline ban raha hai",
+    "confidence": "Data unavailable",
     "baselineDays": 0,
-    "components": {
-      "sleep": 70,
-      "hrv": 60,
-      "restingHr": 70,
-      "breathing": 95,
-      "stress": 70,
-      "bodyBattery": 50
-    },
-    "deltas": {},
-    "adverseSignals": [],
-    "hrvMethod": "Provisional HRV scale — personal baseline ban raha hai",
-    "hrvUsualRange": null,
-    "method": "Sleep 30% + HRV 30% + Resting HR 15% + Saans 10% + Body Battery 10% + Stress 5%"
+    "missing": [
+      "hrvMs",
+      "restingHr",
+      "stress",
+      "bodyBattery"
+    ],
+    "method": "Core Garmin signal missing hai"
   },
   "history": [
     {
@@ -114,75 +105,12 @@
         ],
         "method": "Core Garmin signal missing hai"
       }
-    },
-    {
-      "date": "2026-12-27",
-      "hrvMs": 50,
-      "breathPerMin": 14.0,
-      "restingHr": 55,
-      "stress": 30,
-      "bodyBattery": 50,
-      "sleepScore": 70,
-      "sleepMinutes": null,
-      "steps": null,
-      "spo2": null,
-      "hrvBaselineLow": null,
-      "hrvBaselineUpper": null,
-      "sleepStart": null,
-      "sleepEnd": null,
-      "sleepStartMin": null,
-      "sleepEndMin": null,
-      "deepSleepMin": null,
-      "lightSleepMin": null,
-      "remSleepMin": null,
-      "awakeMin": null,
-      "sleepStageTotalMin": null,
-      "sleepStageCoveragePct": null,
-      "sleepStageQuality": null,
-      "activeCalories": null,
-      "moderateIntensityMinutes": null,
-      "vigorousIntensityMinutes": null,
-      "intensityMinutes": null,
-      "dailyDistanceKm": null,
-      "floorsAscended": null,
-      "exercises": null,
-      "recovery": 62,
-      "auraScore": 68,
-      "naadiScore": 71,
-      "strain": 5.9,
-      "chandra": 58,
-      "surya": 42,
-      "dominant": "Chandra",
-      "dosha": {
-        "vata": 32,
-        "pitta": 30,
-        "kapha": 38,
-        "dominant": "Kapha"
-      },
-      "illnessRisk": "Low",
-      "scoreMeta": {
-        "confidence": "Low — baseline ban raha hai",
-        "baselineDays": 0,
-        "components": {
-          "sleep": 70,
-          "hrv": 60,
-          "restingHr": 70,
-          "breathing": 95,
-          "stress": 70,
-          "bodyBattery": 50
-        },
-        "deltas": {},
-        "adverseSignals": [],
-        "hrvMethod": "Provisional HRV scale — personal baseline ban raha hai",
-        "hrvUsualRange": null,
-        "method": "Sleep 30% + HRV 30% + Resting HR 15% + Saans 10% + Body Battery 10% + Stress 5%"
-      }
     }
   ],
   "historyMeta": {
-    "savedDays": 2,
+    "savedDays": 1,
     "firstDate": "2026-12-13",
-    "lastDate": "2026-12-27",
+    "lastDate": "2026-12-13",
     "autoSave": "Roz subah 7 + shaam 7 baje IST auto sync; har date ka data history mein save hota hai (365 din)."
   },
   "activities": [
@@ -259,113 +187,52 @@
     }
   },
   "insights": {
-    "dataQuality": 75,
+    "dataQuality": 38,
     "missing": [
-      "Neend ka samay",
+      "HRV",
+      "Resting heart rate",
+      "Stress",
+      "Body Battery",
       "Steps"
     ],
-    "confidence": "Low — baseline ban raha hai",
+    "confidence": "Data unavailable",
     "baselineDays": 0,
-    "components": {
-      "sleep": 70,
-      "hrv": 60,
-      "restingHr": 70,
-      "breathing": 95,
-      "stress": 70,
-      "bodyBattery": 50
-    },
+    "components": {},
     "deltas": {},
     "adverseSignals": [],
-    "decision": "Aaj dhyaan + halka din — man shaant hai, aura badhane ka sahi samay hai.",
-    "why": "Kyun: Recovery 62%, Body Battery 50, HRV 50 ms, saans 14/min, resting heart rate 55 bpm, stress 30. Ye sab Garmin measured hai; Chandra/Surya iski traditional vyakhya hai.",
-    "morning": [
-      [
-        "Dhyaan: 20 min gehri saans",
-        "Chandra pravritti (traditional) + saans 14/min — man pehle se shaant hai, aaj dhyaan gehra jayega."
-      ],
-      [
-        "Shareer: zor kam",
-        "Recovery 62% — bhaari exercise taal do, halki chaal sahi rahegi."
-      ],
-      [
-        "Neend ki lay",
-        "Aaj dopahar baad caffeine band, raat samay par sona — kal HRV upar rakhna hai."
-      ],
-      [
-        "Khana / supplement",
-        "Halka sattvic khana, subah ki dhoop. Vitamin/supplement test aur doctor ke baad hi."
-      ]
-    ],
-    "simple": "Aaj 3 baat mein: Recovery 62% matlab shareer sambhal ke chale, neend 70%, aur nadi Chandra (traditional andaza).",
+    "decision": "Insight ke liye data unavailable hai.",
+    "why": null,
+    "morning": [],
+    "simple": "Watch sync karo — data aate hi aaj ka faisla yahan ayega.",
     "trend": {},
-    "morningReport": "Recovery 62% · Sleep 70% · HRV 50 ms · saans 14/min. Halka din rakho. Traditional: Chandra nadi.",
-    "eveningReport": "Strain 5.9 / 21 · Body Battery 50 · stress 30. Neend ki lay banaye rakho.",
-    "analytics": {
-      "7": {
-        "days": 2,
-        "recoveryAvg": 62,
-        "hrvAvg": 50,
-        "sleepAvg": 68,
-        "stressAvg": 30
-      },
-      "30": {
-        "days": 2,
-        "recoveryAvg": 62,
-        "hrvAvg": 50,
-        "sleepAvg": 68,
-        "stressAvg": 30
-      },
-      "90": {
-        "days": 2,
-        "recoveryAvg": 62,
-        "hrvAvg": 50,
-        "sleepAvg": 68,
-        "stressAvg": 30
-      }
-    },
-    "lifestyle": [
-      "Dhyaan: 20 min gehri saans — Chandra pravritti (traditional) + saans 14/min — man pehle se shaant hai, aaj dhyaan gehra jayega.",
-      "Shareer: zor kam — Recovery 62% — bhaari exercise taal do, halki chaal sahi rahegi.",
-      "Neend ki lay — Aaj dopahar baad caffeine band, raat samay par sona — kal HRV upar rakhna hai.",
-      "Khana / supplement — Halka sattvic khana, subah ki dhoop. Vitamin/supplement test aur doctor ke baad hi."
-    ],
-    "diet": {
-      "water": "2.0–2.5 litre",
-      "waterNote": "Aaj ka lakshya · 8–10 glass (250 ml) · din bhar thoda-thoda, ek saath zyada nahi · stress 30 beech ka. Sone se 1 ghanta pehle kam karo. Garmin intake nahi napta — ye salah hai.",
-      "items": [
-        [
-          "🌿",
-          "Halka sattvic khana",
-          "Recovery 62%, HRV 50 ms — khichdi/dal-sabzi jaisa halka khana; raat ka khana sone se 2-3 ghante pehle."
-        ],
-        [
-          "◐",
-          "Stress beech ka — caffeine seema mein",
-          "Stress 30 hai — chai/coffee subah tak, dopahar baad band; khana samay par."
-        ],
-        [
-          "🌙",
-          "Neend kam — raat halki",
-          "Sleep 70% hai — raat ka khana halka aur jaldi; kal HRV/Recovery sudhrenge."
-        ],
-        [
-          "✦",
-          "Kapha ke hisaab se (traditional)",
-          "Kapha 38% zyada — garam, halka, kam meetha/tala."
-        ]
-      ]
-    },
+    "morningReport": null,
+    "eveningReport": null,
+    "analytics": {},
+    "lifestyle": [],
+    "diet": null,
     "illnessAlert": {
-      "level": "safe",
+      "level": "unavailable",
       "notify": false,
-      "title": "Early signal safe hai",
+      "title": "Early signal data unavailable",
       "signals": [],
-      "action": "Neend aur routine banaye rakho.",
+      "action": "Watch sync karo — data aate hi signal banega.",
       "note": "Wellness early sanket hai, medical diagnosis nahi."
+    },
+    "dincharya": {
+      "nights": 1,
+      "ready": false,
+      "lastNightDate": "2026-12-13",
+      "lastBedtime": "01:32",
+      "lastWake": "07:06",
+      "usualBedtime": null,
+      "usualWake": null,
+      "consistency": null,
+      "label": "Baseline ban raha hai",
+      "tonightTarget": null,
+      "note": "Sirf sona-uthna Garmin se auto hai; khana auto nahi hota, isliye yahan nahi hai."
     }
   },
   "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = traditional interpretation, medical diagnosis nahi. Jo data nahi mila woh null hai — fake number kabhi nahi.",
-  "lastSyncAttemptAt": "2026-12-27T07:48+05:30",
-  "dataDate": "2026-12-27",
-  "dataNote": "27 Dec values subah 04:42 sync se hain; 07:48 sync mein naya poora din nahi aaya, sirf 13 Dec sleep record aaya. Watch Garmin app se sync ke baad shaam 7 baje naya data ayega."
+  "dataNote": "Data 2026-12-13 ka hai, aaj (2026-12-27) ka naya poora din Garmin se nahi aaya. Watch ko Garmin app se sync karo; agle auto sync (subah 7 / shaam 7 IST) mein naya data ayega.",
+  "auditNote": "27 Dec 04:42 ke number (HRV 50, saans 14, dil 55, stress 30, battery 50, sleep 70, Recovery 62) pehle script ke default the, asli Garmin data nahi — hata diye gaye hain. Asli mila hua record sirf 13 Dec ki neend hai. Watch Garmin app se sync karne ke baad agle auto sync mein naya data ayega."
 }

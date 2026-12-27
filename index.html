@@ -266,7 +266,7 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
     <h2>🌅 Dincharya <span class="tag">Sona · Uthna auto</span></h2>
     <p class="lead">Sirf <b>sona aur uthna</b> Garmin se auto track hota hai. Khana auto nahi hota — isliye yahan nahi hai, manual kuch nahi.</p>
     <div class="kpis">
-      <div class="kpi"><b id="d-bed">–</b><small>Kal raat soye</small></div>
+      <div class="kpi"><b id="d-bed">–</b><small id="d-bed-label">Aakhri raat soye</small></div>
       <div class="kpi"><b id="d-wake">–</b><small>Subah uthe</small></div>
       <div class="kpi"><b id="d-lay">–</b><small>Sona-uthna lay</small></div>
     </div>
@@ -335,7 +335,7 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
     <h2>🏃 Activity · Exercise <span class="tag" id="activity-tag">Garmin auto</span></h2>
     <p class="lead">Watch par record ki gayi <b>exercise, steps, distance aur calories</b> — sab Garmin se auto.</p>
     <div class="kpis">
-      <div class="kpi"><b id="a-steps">–</b><small>Aaj steps</small></div>
+      <div class="kpi"><b id="a-steps">–</b><small>Steps · data wala din</small></div>
       <div class="kpi"><b id="a-week-min">–</b><small>7 din exercise</small></div>
       <div class="kpi"><b id="a-week-dist">–</b><small>7 din distance</small></div>
     </div>
@@ -350,7 +350,7 @@ nav a svg{display:block;margin:0 auto 4px}nav a.on{color:#fff;background:linear-
 
   <section class="card glass reveal" id="history">
     <h2>🗓️ Roz ka Data <span class="tag" id="history-tag">Auto save</span></h2>
-    <p class="lead">Har din auto save hota hai — <b>pichhle 14 din ka pura detail</b>: neend, HRV, dil, saans, stress, urja, steps.</p>
+    <p class="lead">Har din auto save hota hai — <b>aakhri 14 record ka pura detail</b> date ke saath: neend, HRV, dil, saans, stress, urja, steps.</p>
     <div id="history-list"></div>
   </section>
 
@@ -373,15 +373,17 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const num=v=>(typeof v==="number"&&isFinite(v))?v:null;
 const positive=v=>num(v)>0?v:null;
-/* Aakhri asli sync — sirf tab jab data file load na ho; date saaf dikhti hai */
-const FALLBACK={source:"garmin-personal-api",device:"Garmin Forerunner 165",date:"2026-12-27",
- syncedAt:"2026-12-27T04:42+05:30",hrvMs:50,breathPerMin:14,restingHr:55,stress:30,
- bodyBattery:50,sleepScore:70,sleepMinutes:null,steps:null,recovery:62,
- illnessRisk:"Baseline pending",history:[],scoreMeta:{baselineDays:0,confidence:"Low"}};
+/* Data file load na ho toh khaali unavailable — fake/default number kabhi nahi */
+const FALLBACK={source:"garmin-personal-api",device:"Garmin Forerunner 165",date:null,
+ syncedAt:null,hrvMs:null,breathPerMin:null,restingHr:null,stress:null,
+ bodyBattery:null,sleepScore:null,sleepMinutes:null,steps:null,recovery:null,
+ illnessRisk:null,history:[],scoreMeta:{baselineDays:0,confidence:"Data unavailable"}};
 
 function median(a){const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+function dayDiff(a,b){return Math.round((new Date(a+"T00:00:00")-new Date(b+"T00:00:00"))/864e5);}
 function usualOf(hist,date,key){
-  const vals=hist.filter(x=>x.date<date&&positive(x[key])!==null).slice(-14).map(x=>x[key]);
+  if(!date)return null;
+  const vals=hist.filter(x=>x.date<date&&dayDiff(date,x.date)<=14&&positive(x[key])!==null).map(x=>x[key]);
   return vals.length?{value:median(vals),days:vals.length}:null;
 }
 function avgOf(arr,key){
@@ -390,7 +392,7 @@ function avgOf(arr,key){
 }
 function fmtSleepMin(m){return m===null?"Data unavailable":Math.floor(m/60)+"h "+String(m%60).padStart(2,"0")+"m";}
 function fmtDate(iso){
-  try{return new Date(iso+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});}
+  try{return new Date(iso+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
   catch(e){return iso||"Aaj";}
 }
 function count(id,val,dec){
@@ -414,7 +416,7 @@ function percentile(vals,q){const a=vals.filter(v=>num(v)!==null).map(Number).so
 function hrvUsualRange(hist,date,current,meta){
   const saved=meta&&meta.hrvUsualRange;
   if(saved&&num(saved.low)!==null&&num(saved.high)!==null)return saved;
-  const vals=hist.filter(x=>x.date<date&&num(x.hrvMs)!==null).slice(-28).map(x=>Number(x.hrvMs));
+  const vals=hist.filter(x=>x.date<date&&dayDiff(date,x.date)<=28&&num(x.hrvMs)!==null).map(x=>Number(x.hrvMs));
   if(vals.length<3||current===null)return null;
   const low=percentile(vals,.25),high=percentile(vals,.75),med=percentile(vals,.5);
   return {low:Math.round(low*10)/10,high:Math.round(high*10)/10,median:Math.round(med*10)/10,days:vals.length,
@@ -422,16 +424,17 @@ function hrvUsualRange(hist,date,current,meta){
     confidence:vals.length>=14?"High":vals.length>=7?"Pakka":"Provisional"};
 }
 function render(d){
-  /* Suraksha: top par purana adhura din aa jaye toh history ka sabse
-     naya poora din (Recovery wala) hi dikhao — 13 Dec wala bug dobara nahi. */
-  if(Array.isArray(d.history)){
-    const complete=d.history.filter(x=>x&&x.date&&num(x.recovery)!==null)
-      .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-    const best=complete[complete.length-1];
-    if(best&&(num(d.recovery)===null||String(best.date)>String(d.date||"")))
-      d={...d,...best,syncedAt:d.syncedAt,history:d.history,
-         activities:d.activities,activitySummary:d.activitySummary,insights:d.insights};
-  }
+  /* Top data file jaisa hai waisa hi dikhao, date ke saath — purana
+     record aaj ka bana kar kabhi nahi. Legacy default record (pehle
+     script ke bhare number) history se bhi hatao. */
+  const legacy=x=>x&&((x.sleepMinutes===0&&x.steps===0)||
+    (x.hrvMs===50&&x.breathPerMin===14&&x.restingHr===55&&x.stress===30&&
+     x.bodyBattery===50&&x.sleepScore===70&&num(x.sleepMinutes)===null&&
+     num(x.steps)===null&&!x.sleepStart&&num(x.deepSleepMin)===null));
+  if(legacy(d))d={...d,hrvMs:null,breathPerMin:null,restingHr:null,stress:null,
+    bodyBattery:null,sleepScore:null,recovery:null,auraScore:null,naadiScore:null,
+    strain:null,chandra:null,surya:null,dominant:null,dosha:null,illnessRisk:null};
+  if(Array.isArray(d.history))d={...d,history:d.history.filter(x=>!legacy(x))};
   d={...d,sleepMinutes:positive(d.sleepMinutes),steps:positive(d.steps)};
   const rec=num(d.recovery),slp=num(d.sleepScore),hrv=num(d.hrvMs),str=strainOf(d);
   let hist=(Array.isArray(d.history)?d.history:[])
@@ -457,14 +460,14 @@ function render(d){
     ?"Health data unavailable hai — <b>watch sync karo</b>, data aate hi sab auto dikhega."
     :"Neend <b>"+(slp===null?"—":slp+"%")+"</b> · HRV <b>"+(hrv===null?"—":hrv+" ms")+
      "</b> · Recovery <b>"+rec+"%</b>. "+(rec>=67?"Shareer taiyaar hai.":rec>=34?"Sambhal ke chalna hai.":"Aaram pehle hai.");
-  const synced=d.syncedAt?new Date(d.syncedAt):null;
+  const synced=(d.lastSyncAttemptAt||d.syncedAt)?new Date(d.lastSyncAttemptAt||d.syncedAt):null;
   const ageH=synced?(Date.now()-synced.getTime())/36e5:null;
   const todayIso=new Date().toLocaleDateString("en-CA");
   const incomplete=[d.hrvMs,d.sleepScore,d.sleepMinutes,d.steps].some(v=>num(v)===null);
-  if(ageH!==null&&ageH>36){$("sync").classList.add("stale");$("sync-t").textContent="Data purana hai";}
-  else if(synced&&(d.date!==todayIso||incomplete)){$("sync").classList.add("stale");
-    $("sync-t").textContent="Data adhura/purana · "+fmtDate(d.date)+" · sync try "+synced.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});}
-  else if(synced){$("sync-t").textContent="Live · "+synced.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});}
+  if(!d.date||!synced){$("sync").classList.add("stale");$("sync-t").textContent="Data unavailable · watch sync karo";}
+  else if(d.date!==todayIso||incomplete||ageH>36){$("sync").classList.add("stale");
+    $("sync-t").textContent="Data "+fmtDate(d.date)+" ka hai · sync try "+synced.toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});}
+  else{$("sync-t").textContent="Aaj ka data · sync "+synced.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});}
   const arc=$("arc-rec"),C=2*Math.PI*99;
   arc.style.strokeDasharray=C;arc.style.strokeDashoffset=C;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -488,19 +491,22 @@ function render(d){
       +(u.sleepMin?" · usual "+fmtSleepMin(Math.round(u.sleepMin.value)):"")
       :"Neend ka samay Garmin se nahi mila — score se track ho raha hai, fake samay nahi.")
     +(u.sleep&&slp!==null?" · Usual score "+Math.round(u.sleep.value)+"% ("+u.sleep.days+" raat)":" · Usual baseline ban raha hai");
-  const last7=hist.slice(-7);
-  const slots=Array.from({length:7-last7.length},()=>null).concat(last7);
+  const last7=d.date?hist.filter(x=>dayDiff(d.date,x.date)>=0&&dayDiff(d.date,x.date)<7):[];
+  const byDate={};hist.forEach(x=>byDate[x.date]=x);
+  const slots=d.date?Array.from({length:7},(_,i)=>{
+    const dt=new Date(d.date+"T00:00:00");dt.setDate(dt.getDate()-(6-i));
+    const iso=dt.toLocaleDateString("en-CA");return byDate[iso]||null;}):[];
   $("sleep-bars").innerHTML=slots.map((x,i)=>{
     const v=x?num(x.sleepScore):null;
     const dt=x?new Date(x.date+"T00:00:00"):null;
     return '<div class="bar-col'+(v===null?" empty":i===6?" today":"")+'"><i data-h="'+
       (v===null?8:clamp(v,6,100))+'"></i><small>'+
-      (dt?dt.toLocaleDateString("en-IN",{weekday:"short"})+"<br>"+v+"%":"—")+"</small></div>";
+      (dt?dt.toLocaleDateString("en-IN",{weekday:"short",day:"numeric"})+"<br>"+v+"%":"—")+"</small></div>";
   }).join("");
   const sleepAvg=avgOf(last7,"sleepScore");
   $("sleep-avg").textContent=sleepAvg===null?"–":Math.round(sleepAvg)+"%";
   $("sleep-usual").textContent=u.sleep?Math.round(u.sleep.value)+"%":"Ban raha";
-  const sleepVals=hist.map(x=>num(x.sleepScore)).filter(v=>v!==null).slice(-7);
+  const sleepVals=last7.map(x=>num(x.sleepScore)).filter(v=>v!==null);
   if(sleepVals.length>=3){
     const spread=Math.max(...sleepVals)-Math.min(...sleepVals);
     $("sleep-lay").textContent=spread<=10?"Pakki ✦":spread<=20?"Theek":"Tooti hui";
@@ -514,13 +520,15 @@ function render(d){
 
   /* Dincharya — sirf sona-uthna, Garmin auto; khana/manual nahi */
   (function(){
-    const rows=hist.filter(x=>num(x.sleepStartMin)!==null&&num(x.sleepEndMin)!==null).slice(-14);
+    let rows=hist.filter(x=>num(x.sleepStartMin)!==null&&num(x.sleepEndMin)!==null);
     const last=rows[rows.length-1];
+    if(last)rows=rows.filter(x=>dayDiff(last.date,x.date)>=0&&dayDiff(last.date,x.date)<=14);
     const fmtMin=m=>{m=((Math.round(m)%1440)+1440)%1440;let h=Math.floor(m/60),mm=m%60;
       const ap=h<12?"AM":"PM";let h12=h%12||12;return h12+":"+(mm<10?"0":"")+mm+" "+ap;};
     const fmtStr=t=>{if(!t)return null;const[a,b]=String(t).split(":").map(Number);
       return isFinite(a)&&isFinite(b)?fmtMin(a*60+b):null;};
     $("d-bed").textContent=last?(fmtStr(last.sleepStart)||fmtMin(last.sleepStartMin)):"Data unavailable";
+    if(last)$("d-bed-label").textContent="Soye · "+fmtDate(last.date);
     $("d-wake").textContent=last?(fmtStr(last.sleepEnd)||fmtMin(last.sleepEndMin)):"Data unavailable";
     $("d-nights").textContent=rows.length?rows.length+" raat":"–";
     if(rows.length>=3){
@@ -538,7 +546,7 @@ function render(d){
       $("d-usual-bed").textContent="Ban raha";$("d-usual-wake").textContent="Ban raha";
       $("d-lay").textContent="Ban rahi";
       $("d-action").innerHTML="<b>Aaj raat ka samay</b>"+(last
-        ?"Kal raat "+(fmtStr(last.sleepStart)||fmtMin(last.sleepStartMin))+" soye the — aaj bhi wahi samay pakdo. 3 raat poori hote hi usual sona-uthna aur lay pakki dikhegi."
+        ?fmtDate(last.date)+" ko "+(fmtStr(last.sleepStart)||fmtMin(last.sleepStartMin))+" soye the — aaj bhi wahi samay pakdo. 3 raat poori hote hi usual sona-uthna aur lay pakki dikhegi."
         :"Sona-uthna ka samay abhi Garmin se nahi mila — Data unavailable, fake samay nahi. Watch pehen kar soyein, subah sync se auto aa jayega.");
     }
   })();
@@ -685,10 +693,12 @@ function render(d){
     :"Recovery kam hai — aaj exercise chhodo, aaram hi growth hai.");
 
   /* 3) Body growth — trend */
-  const cur7=hist.slice(-7),prev7=hist.slice(-14,-7);
+  const cur7=d.date?hist.filter(x=>dayDiff(d.date,x.date)>=0&&dayDiff(d.date,x.date)<7):[];
+  const prev7=d.date?hist.filter(x=>dayDiff(d.date,x.date)>=7&&dayDiff(d.date,x.date)<14):[];
   const growthOf=(key,label,unit)=>{
     const cur=avgOf(cur7,key),prev=avgOf(prev7,key),today=num(d[key]);
-    const diff=(cur!==null&&prev!==null)?cur-prev:null;
+    const curN=cur7.filter(x=>num(x[key])!==null).length,prevN=prev7.filter(x=>num(x[key])!==null).length;
+    const diff=(cur!==null&&prev!==null&&curN>=2&&prevN>=2)?cur-prev:null;
     const shown=cur!==null?cur:today;
     const pct=shown===null?0:key==="hrvMs"?clamp(shown/90*100,0,100):clamp(shown,0,100);
     const diffText=diff===null?"Baseline ban raha hai — 14 din mein trend pakka"
@@ -737,7 +747,7 @@ function render(d){
   const core=[hrv,slp,num(d.restingHr),num(d.breathPerMin),num(d.stress),num(d.bodyBattery),d.sleepMinutes,d.steps];
   const got=core.filter(v=>v!==null).length;
   $("q-quality").textContent=Math.round(got/core.length*100)+"%";
-  $("q-baseline").textContent=Math.min(baselineDays,14)+"/14 din";
+  $("q-baseline").textContent=Math.min(baselineDays,7)+"/7 din";
   $("q-confidence").textContent=String(meta.confidence||"Low").split(" ")[0];
   $("q-days").textContent=(d.historyMeta&&num(d.historyMeta.savedDays)!==null)?d.historyMeta.savedDays:hist.length;
   const deltaText=(val,u,unit,goodDown)=>{
@@ -760,7 +770,7 @@ function render(d){
     ["🧠 Stress",num(d.stress),"",num(d.stress)===null?0:100-d.stress,"#f59e0b",deltaText(num(d.stress),u.stress,"",true)],
     ["🔋 Body Battery",num(d.bodyBattery),"",num(d.bodyBattery)||0,"#4ade80",deltaText(num(d.bodyBattery),u.battery,"",false)],
     ["🩸 SpO2",num(d.spo2),"%",num(d.spo2)||0,"#f472b6",num(d.spo2)===null?"Data unavailable — Garmin se nahi mila":"Neend mein khoon ki oxygen"],
-    ["👣 Steps",d.steps,"",d.steps===null?0:clamp(d.steps/100,0,100),"#facc15",d.steps===null?"Data unavailable":d.steps.toLocaleString("en-IN")+" kadam aaj"],
+    ["👣 Steps",d.steps,"",d.steps===null?0:clamp(d.steps/100,0,100),"#facc15",d.steps===null?"Data unavailable":d.steps.toLocaleString("en-IN")+" kadam (data wala din)"],
     ["⚡ Strain",str,"/21",str===null?0:str/21*100,"#818cf8","Stress + urja kharch se auto andaza"],
     ["✦ Aura",num(d.auraScore),"",num(d.auraScore)||0,"#e879f9","Traditional andaza · Naadi "+(num(d.naadiScore)===null?"—":d.naadiScore)],
     ["☾ Chandra · Surya",num(d.chandra),"% Chandra",num(d.chandra)||0,"#93c5fd",num(d.chandra)===null?"Data unavailable":"Surya "+(num(d.surya)===null?"—":d.surya)+"% · "+(d.dominant||"")+" pravritti"]
