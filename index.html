@@ -32,6 +32,15 @@ h3{font-family:"Playfair Display",serif;font-size:22px;font-weight:500;margin-bo
 .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eee7d8;font-size:13px}.row:last-child{border:0}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(480px,100%);background:rgba(255,253,248,.96);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 8px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #eee7d8;text-align:center;font-size:11px;color:#8a8f82}
 nav a{color:inherit;text-decoration:none}nav b{display:block;font-size:19px;color:#7d9b76}
+.clickable{cursor:pointer}.clickable:active{transform:scale(.99)}
+.ayuBtn{display:block;width:100%;margin-top:14px;border:0;background:#2f5d4a;color:#fff;border-radius:14px;padding:13px;font:700 14px Inter;cursor:pointer}
+.hidden{display:none!important}
+.back{border:0;background:#fff;border-radius:12px;padding:9px 13px;font:700 13px Inter;color:#2f5d4a;box-shadow:0 4px 16px rgba(90,100,80,.1);cursor:pointer;margin-bottom:14px}
+.sol{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #eee7d8;font-size:13.5px;line-height:1.5}.sol:last-child{border:0}
+.sol span{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#eef2e8;display:grid;place-items:center}
+.kgrid{display:grid;gap:10px}.kcard{background:#fbf7ec;border:1px solid #eee7d8;border-radius:16px;padding:14px}
+.kcard b{font-family:"Playfair Display",serif;font-size:18px}.kcard p{color:#7c8174;font-size:12.5px;line-height:1.55;margin-top:4px}
+.tag{display:inline-block;background:#eef2e8;color:#2f5d4a;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700;margin:3px 3px 0 0}
 footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><svg viewBox="0 0 512 512" aria-label="Nadi Ved logo"><defs><linearGradient id="nvbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e3b33"/><stop offset=".55" stop-color="#17594a"/><stop offset="1" stop-color="#2f7d63"/></linearGradient><linearGradient id="nvring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d492"/><stop offset="1" stop-color="#d9a94f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#nvbg)"/><circle cx="256" cy="256" r="172" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="26"/><path d="M256 84a172 172 0 1 1-121.6 50.4" fill="none" stroke="url(#nvring)" stroke-width="26" stroke-linecap="round"/><circle cx="134" cy="134" r="20" fill="#f2d492"/><circle cx="134" cy="134" r="8" fill="#0e3b33"/><g fill="#fffaf0"><path d="M256 150c34 44 34 96 0 142-34-46-34-98 0-142Z"/><path opacity=".92" d="M160 198c52 8 88 40 100 98-56-2-92-36-100-98Z"/><path opacity=".92" d="M352 198c-52 8-88 40-100 98 56-2 92-36 100-98Z"/></g><path d="M142 326h62l24-42 38 78 28-36h76" fill="none" stroke="#f2d492" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 384c48 24 112 24 160 0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="14" stroke-linecap="round"/></svg><div><b>NADI <span>VED</span></b><small>AYURVEDA • GARMIN WELLNESS</small></div></div>
@@ -49,20 +58,85 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <section class="card mini"><div class="lab"><span class="ic">♡</span>Heart Rate</div><div class="big"><span id="hr">–</span><small> bpm</small></div><p class="mut" id="hrSub">Resting · Data unavailable</p></section>
 </div>
 
-<section class="card" id="dosha"><h3>Your Dosha Today</h3><p class="mut">Based on sleep, HRV &amp; activity · traditional estimate</p>
-<div id="doshaRows"></div><div class="note" id="doshaNote">Data unavailable — HRV aane par dosha estimate banega.</div></section>
+<section class="card clickable" id="dosha" onclick="openAyurveda()" title="Ayurveda page kholo"><h3>Your Dosha Today</h3><p class="mut">Based on sleep, HRV &amp; activity · traditional estimate</p>
+<div id="doshaRows"></div><div class="note" id="doshaNote">Data unavailable — HRV aane par dosha estimate banega.</div><button class="ayuBtn" type="button">🍃 Ayurveda Solution Dekho →</button></section>
 
 <section class="card" id="signal"><h3>Bimari Early Signal</h3><p class="mut" id="signalText">Baseline ban raha hai.</p></section>
 
 <section class="card" id="history"><h3>Roz ka Data</h3><div id="hist"></div></section>
-<footer>Nadi Ved · Asli Garmin data hi · v prologo1</footer></div>
 
-<nav><a href="#today"><b>❀</b>Today</a><a href="#signal"><b>∿</b>Rhythm</a><a href="#dosha"><b>🍃</b>Dosha</a><a href="#history"><b>◷</b>History</a></nav>
+<section id="ayurveda" class="hidden">
+<button class="back" type="button" onclick="closeAyurveda()">← Wapas Today</button>
+<h1 style="margin-top:0">Ayurveda</h1><p class="date">Garmin data ke hisaab se · aaj ka solution</p>
+
+<section class="card"><p class="eyebrow">AAJ KA SIGNAL · GARMIN SE</p>
+<h3 id="ayuTitle" style="margin-top:6px">Data load ho raha hai…</h3>
+<p class="mut" id="ayuSignal"></p>
+<div id="ayuTags" style="margin-top:10px"></div>
+<div class="note" style="margin-top:12px">Ye traditional Ayurveda interpretation hai — Garmin dosha ko seedha measure nahi karta. Pakka dosha ke liye HRV, stress aur resting HR aana zaroori hai.</div></section>
+
+<section class="card"><h3>Aaj Kya Karo · Solution</h3><p class="mut">Chhota aur simple — aaj sirf ye karo</p><div id="ayuSol"></div></section>
+
+<section class="card"><h3>Khana · Aaj</h3><div id="ayuFood"></div></section>
+
+<section class="card"><h3>Dosha Knowledge</h3><p class="mut">Teeno dosha simple me samjho</p>
+<div class="kgrid" style="margin-top:12px">
+<div class="kcard"><b>🌬 Vata</b><p><b>Sign:</b> neend kam/tuti, mann bechain, pet gas, thakaan.<br><b>Balance:</b> garam khana, tel malish, jaldi sona, slow saans.</p></div>
+<div class="kcard"><b>🔥 Pitta</b><p><b>Sign:</b> gussa, acidity, body garam, stress zyada.<br><b>Balance:</b> thanda-halka khana, mirch kam, shaam walk, jaldi sona.</p></div>
+<div class="kcard"><b>🌿 Kapha</b><p><b>Sign:</b> susti, neend zyada, weight badhna, mann bhaari.<br><b>Balance:</b> subah exercise, halka khana, din me sona nahi.</p></div>
+</div></section>
+
+<section class="card"><h3>Roz ka Simple Routine</h3>
+<div class="sol"><span>☀️</span><div><b>Subah</b> — uthkar roshni me 10 min walk, garam paani.</div></div>
+<div class="sol"><span>🍽</span><div><b>Khana</b> — time par, halka garam; raat ka khana sone se 2–3 ghante pehle.</div></div>
+<div class="sol"><span>🚶</span><div><b>Shaam</b> — 20–30 min walk, phone kam.</div></div>
+<div class="sol"><span>☾</span><div><b>Raat</b> — 10:30 tak sona, room andhera aur thanda.</div></div>
+</section>
+<p class="mut" style="text-align:center">Wellness suggestion hai, medical diagnosis nahi. Takleef zyada ho toh doctor ko dikhao.</p>
+</section>
+<footer id="foot">Nadi Ved · Asli Garmin data hi · v ayurveda1</footer></div>
+
+<nav><a href="#today" onclick="closeAyurveda()"><b>❀</b>Today</a><a href="#signal" onclick="closeAyurveda()"><b>∿</b>Rhythm</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#history" onclick="closeAyurveda()"><b>◷</b>History</a></nav>
 <script>
 const $=id=>document.getElementById(id), fmt=(v,s='')=>v==null?'–':Math.round(v)+s;
 const now=new Date(), h=now.getHours();
 $('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Haresh';
 $('date').textContent=now.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+
+function openAyurveda(){document.querySelectorAll('.wrap > section, .wrap > .grid, .wrap > h1, .wrap > .date').forEach(e=>{if(e.id!=='ayurveda')e.classList.add('hidden')});$('ayurveda').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function closeAyurveda(){document.querySelectorAll('.wrap > section, .wrap > .grid, .wrap > h1, .wrap > .date').forEach(e=>e.classList.remove('hidden'));$('ayurveda').classList.add('hidden');}
+if(location.hash==='#ayurveda')openAyurveda();
+function solRow(icon,text){return `<div class="sol"><span>${icon}</span><div>${text}</div></div>`}
+function renderAyurveda(d){
+ const sleepLow=d.sleepMinutes!=null&&d.sleepMinutes<420, sleepVeryLow=d.sleepMinutes!=null&&d.sleepMinutes<360;
+ const late=d.sleepStartMin!=null&&(d.sleepStartMin>60&&d.sleepStartMin<720);
+ const dosha=d.dosha, dom=dosha?Object.entries(dosha).sort((a,b)=>b[1]-a[1])[0][0]:null;
+ let title,signal;
+ if(dom){title=dom[0].toUpperCase()+dom.slice(1)+' zyada lag raha hai';signal='Garmin pattern (HRV, neend, stress, heart) se aaj '+title.toLowerCase()+' — neeche usi ka solution hai.';}
+ else if(sleepVeryLow){title='Neend kam — Vata badhne jaisa pattern';signal='Aaj neend sirf '+Math.floor(d.sleepMinutes/60)+'h '+String(d.sleepMinutes%60).padStart(2,'0')+'m ('+(d.sleepStart||'')+'–'+(d.sleepEnd||'')+'), score '+Math.round(d.sleepScore||0)+'%. Ayurveda me kam/tuti neend Vata ko badhati hai — mann bechain, thakaan. HRV aane par pakka dosha estimate banega.';}
+ else if(sleepLow){title='Neend thodi kam hai';signal='Neend '+Math.floor(d.sleepMinutes/60)+'h '+String(d.sleepMinutes%60).padStart(2,'0')+'m hai. Aaj body ko rest aur time par sona sabse bada solution hai.';}
+ else{title='Aaj balance theek lag raha hai';signal='Garmin data se koi bada badlav nahi dikha. Routine same rakho.';}
+ $('ayuTitle').textContent=title; $('ayuSignal').textContent=signal;
+ const tags=[];
+ if(d.sleepMinutes)tags.push('☾ Neend '+Math.floor(d.sleepMinutes/60)+'h '+String(d.sleepMinutes%60).padStart(2,'0')+'m');
+ if(d.breathPerMin)tags.push('∿ Saans '+d.breathPerMin+'/min');
+ if(d.spo2)tags.push('SpO2 '+Math.round(d.spo2)+'%');
+ tags.push(d.hrvMs!=null?'♥ HRV '+Math.round(d.hrvMs)+' ms':'♥ HRV data unavailable');
+ if(d.stress!=null)tags.push('Stress '+Math.round(d.stress));
+ $('ayuTags').innerHTML=tags.map(t=>`<span class="tag">${t}</span>`).join('');
+ const sol=[];
+ if(sleepLow||late)sol.push(solRow('☾','<b>Aaj jaldi so jao</b> — 10:30 tak bistar, phone 30 min pehle band. Neend hi aaj ki dawa hai.'));
+ sol.push(solRow('🌬','<b>Slow saans 5 min</b> — naak se saans lo, lambi saans chhodo. Mann aur Vata shaant hoga.'));
+ if(d.stress!=null&&d.stress>50)sol.push(solRow('🔥','<b>Stress zyada hai</b> — mirch/caffeine kam, shaam ko thandi hawa me walk.'));
+ if(d.steps!=null&&d.steps<4000)sol.push(solRow('🚶','<b>Steps kam hain</b> — khane ke baad 10–10 min walk karo, Kapha susti kam hogi.'));
+ else sol.push(solRow('🚶','<b>Shaam 20 min walk</b> — halki, tez nahi. Body garam aur neend gehri hogi.'));
+ sol.push(solRow('🛢','<b>Pairon me tel malish</b> — sone se pehle 5 min, Vata shaant aur neend achhi.'));
+ $('ayuSol').innerHTML=sol.join('');
+ $('ayuFood').innerHTML=
+  solRow('🍲','<b>Garam, halka khana</b> — dal, khichdi, sabzi, roti. Thanda/basi khana aaj nahi.')+
+  solRow('☕','<b>Caffeine band</b> — dopahar ke baad chai/coffee nahi, neend kharab hoti hai.')+
+  solRow('💧','<b>Garam paani</b> — din bhar ghunt-ghunt, khane ke turant baad zyada paani nahi.');
+}
 fetch('data/garmin.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  $('sync').textContent='● Synced '+(d.syncedAt?new Date(d.syncedAt).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'');
  const rec=d.recovery; $('rec').textContent=fmt(rec); $('ring').style.setProperty('--p',rec||0);
@@ -85,5 +159,6 @@ fetch('data/garmin.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const hist=(d.history||[]).slice().reverse();
  $('signalText').textContent=hist.length<7?`Baseline ban raha hai — ${hist.length}/7 din. 7 din ke baad early signal pakka hoga.`:(d.illnessRisk?('Signal: '+d.illnessRisk):'Koi bada badlav nahi dikha.');
  $('hist').innerHTML=hist.length?hist.map(x=>`<div class="row"><span>${x.date}</span><span>Neend ${fmt(x.sleepScore,'%')} · ${x.sleepMinutes?Math.floor(x.sleepMinutes/60)+'h '+String(x.sleepMinutes%60).padStart(2,'0')+'m':'–'} · HRV ${fmt(x.hrvMs)}</span></div>`).join(''):'<p class="mut">Data unavailable</p>';
+ renderAyurveda(d);
 }).catch(()=>{$('sync').textContent='Data unavailable';$('recTitle').textContent='Data load nahi hua.';});
 </script></body></html>
