@@ -79,7 +79,8 @@ def unwrap(items):
     if isinstance(items, list):
         return items
     if isinstance(items, dict):
-        for k in ("data", "items", "results", "summaries", "dailySummaries"):
+        for k in ("data", "items", "results", "summaries", "dailySummaries",
+                  "hrvSummaries", "sleepSummaries", "dailySleepSummaries"):
             if isinstance(items.get(k), list):
                 return items[k]
         return [items] if items else []
@@ -244,7 +245,7 @@ def hrv_usual_range(prior, current, day_date=None):
             "method": "Pichhle dinon ka beech wala 50% (25th–75th percentile); aaj shamil nahi"}
 
 
-def measured_for(day, night, hrv_day, battery_item, stress_item):
+def measured_for(day, night, hrv_day, battery_item, stress_item, steps_item=None):
     """Explicit Garmin fields only; weekly/highest/component values are not today."""
     dto = night.get("dailySleepDTO") if isinstance(night, dict) else None
     dto = dto if isinstance(dto, dict) else (night if isinstance(night, dict) else {})
@@ -270,13 +271,36 @@ def measured_for(day, night, hrv_day, battery_item, stress_item):
     respiration = at_path(dto, "averageRespirationValue")
     if respiration is None:
         respiration = at_path(night, "averageRespirationValue")
+    # Daily summaries v2 grouped/nested hai: movement.steps.value,
+    # heartRate.restingValue, stress.avgLevel, intensityMinutes.moderate.
+    # Purana code sirf flat totalSteps/restingHeartRate padhta tha, isliye
+    # steps/HR/stress hamesha null rahe (27 Dec diagnosis).
     stress = at_path(day, "averageStressLevel")
     if stress is None:
+        stress = at_path(day, "stress", "avgLevel")
+    if stress is None:
         stress = at_path(stress_item, "averageStressLevel")
+    if stress is None:
+        stress = at_path(stress_item, "overallStressLevel")
     battery = at_path(day, "bodyBatteryMostRecentValue")
     if battery is None:
         battery = at_path(battery_item, "bodyBatteryMostRecentValue")
+    if battery is None and isinstance(battery_item, dict):
+        # Body Battery report ka time-series: aakhri [time, level] hi
+        # sabse recent asli level hai; din ka max current nahi hota.
+        vals = battery_item.get("bodyBatteryValuesArray")
+        if isinstance(vals, list):
+            for row in reversed(vals):
+                if (isinstance(row, (list, tuple)) and len(row) >= 2
+                        and isinstance(row[1], (int, float))
+                        and not isinstance(row[1], bool)):
+                    battery = float(row[1])
+                    break
     steps = at_path(day, "totalSteps")
+    if steps is None:
+        steps = at_path(day, "movement", "steps", "value")
+    if steps is None:
+        steps = at_path(steps_item, "totalSteps")
     # HRV: last-night only. weeklyAvg is baseline, aaj ka HRV nahi.
     hrv = at_path(hrv_day, "lastNightAvg")
     if hrv is None:
@@ -288,14 +312,20 @@ def measured_for(day, night, hrv_day, battery_item, stress_item):
         spo2 = at_path(dto, "avgSleepSpO2")
     if spo2 is None:
         spo2 = at_path(day, "averageSpo2")
-    _mod = valid(at_path(day, "moderateIntensityMinutes"), 0, 1440)
-    _vig = valid(at_path(day, "vigorousIntensityMinutes"), 0, 1440)
+    _mod = valid(at_path(day, "moderateIntensityMinutes")
+                 if at_path(day, "moderateIntensityMinutes") is not None
+                 else at_path(day, "intensityMinutes", "moderate"), 0, 1440)
+    _vig = valid(at_path(day, "vigorousIntensityMinutes")
+                 if at_path(day, "vigorousIntensityMinutes") is not None
+                 else at_path(day, "intensityMinutes", "vigorous"), 0, 1440)
     _intensity = (_mod or 0) + 2 * (_vig or 0) if (_mod is not None or _vig is not None) else None
     return {
         "hrvMs": valid(hrv, 5, 300),
         "breathPerMin": valid(respiration, 4, 40),
         "restingHr": valid(at_path(day, "restingHeartRate")
                            if at_path(day, "restingHeartRate") is not None
+                           else at_path(day, "heartRate", "restingValue")
+                           if at_path(day, "heartRate", "restingValue") is not None
                            else at_path(night, "restingHeartRate"), 25, 130),
         "stress": valid(stress, 0, 100),
         "bodyBattery": valid(battery, 0, 100),
@@ -320,10 +350,13 @@ def measured_for(day, night, hrv_day, battery_item, stress_item):
         "activeCalories": valid(at_path(day, "activeKilocalories")
                                 if at_path(day, "activeKilocalories") is not None
                                 else at_path(day, "wellnessActiveKilocalories"), 0, 10000),
-        "moderateIntensityMinutes": valid(at_path(day, "moderateIntensityMinutes"), 0, 1440),
-        "vigorousIntensityMinutes": valid(at_path(day, "vigorousIntensityMinutes"), 0, 1440),
+        "moderateIntensityMinutes": _mod,
+        "vigorousIntensityMinutes": _vig,
         "intensityMinutes": _intensity,
-        "dailyDistanceKm": (lambda v: round(v / 1000, 2) if v and 0 < v <= 300000 else None)(at_path(day, "totalDistanceMeters")),
+        "dailyDistanceKm": (lambda v: round(v / 1000, 2) if v and 0 < v <= 300000 else None)(
+            at_path(day, "totalDistanceMeters")
+            if at_path(day, "totalDistanceMeters") is not None
+            else at_path(steps_item, "totalDistance")),
         "floorsAscended": valid(at_path(day, "floorsAscended"), 0, 1000),
     }
 
@@ -530,17 +563,18 @@ def has_measured(entry):
                for k in MEASURED + EXTRA_MEASURED + ACTIVITY_DAILY)
 
 
-def history_from_api(summaries, sleep, hrv, battery, stress, activities=None, today_iso=None):
+def history_from_api(summaries, sleep, hrv, battery, stress, activities=None, today_iso=None, steps=None):
     """API ke saare din history mein; har din sirf usse pehle ke baseline se."""
     days, nights, hrvs = by_date(summaries), by_date(sleep), by_date(hrv)
     bats, strs = by_date(battery), by_date(stress)
+    stps = by_date(steps)
     entries = []
-    all_dates = set(days) | set(nights) | set(hrvs) | set(bats) | set(strs)
+    all_dates = set(days) | set(nights) | set(hrvs) | set(bats) | set(strs) | set(stps)
     if today_iso:
         all_dates = {d for d in all_dates if d <= today_iso}
     for d in sorted(all_dates):
         m = measured_for(days.get(d, {}), nights.get(d, {}), hrvs.get(d, {}),
-                         bats.get(d, {}), strs.get(d, {}))
+                         bats.get(d, {}), strs.get(d, {}), stps.get(d, {}))
         if not has_measured(m):
             continue  # khaali null din history mein nahi jayega
         sc = analyse(m, entries, d)
@@ -960,7 +994,7 @@ def main():
         return 1
 
     today = datetime.now(IST).date()
-    summaries = sleep = hrv = battery = stress = None
+    summaries = sleep = hrv = battery = stress = steps = None
     with PersonalApiAuthenticator() as auth:
         token = auth.obtain_token(api_key)
     with GarminPersonalApiClient(token.access_token) as client:
@@ -986,18 +1020,29 @@ def main():
             battery = client.get_daily_body_battery(s_, e_)
         except Exception:
             battery = []
+        # Steps/stress endpoint ka cap 28 din hai — 31 din mangne par
+        # Garmin 400 deta hai aur pura source khaali ho jata tha.
+        s28 = (today - timedelta(days=27)).isoformat()
         try:
-            stress = client.get_daily_stress(s_, e_)
+            stress = client.get_daily_stress(s28, e_)
         except Exception:
             stress = []
+        try:
+            steps = client.get_daily_steps(s28, e_)
+        except Exception:
+            steps = []
         try:
             raw_activities = client.search_activities(start=0, limit=100, start_date=s_, end_date=e_)
         except Exception:
             raw_activities = []
 
     activities = normalize_activities(raw_activities)
+    print("Sources (din count): summaries", len(by_date(summaries)),
+          "sleep", len(by_date(sleep)), "hrv", len(by_date(hrv)),
+          "battery", len(by_date(battery)), "stress", len(by_date(stress)),
+          "steps", len(by_date(steps)))
     api_entries = history_from_api(summaries, sleep, hrv, battery, stress, activities,
-                                   today_iso=today.isoformat())
+                                   today_iso=today.isoformat(), steps=steps)
     prev = None
     if OUT.exists():
         try:
