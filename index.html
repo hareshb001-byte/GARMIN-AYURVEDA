@@ -41,6 +41,32 @@ nav a{color:inherit;text-decoration:none}nav b{display:block;font-size:19px;colo
 .kgrid{display:grid;gap:10px}.kcard{background:#fbf7ec;border:1px solid #eee7d8;border-radius:16px;padding:14px}
 .kcard b{font-family:"Playfair Display",serif;font-size:18px}.kcard p{color:#7c8174;font-size:12.5px;line-height:1.55;margin-top:4px}
 .tag{display:inline-block;background:#eef2e8;color:#2f5d4a;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700;margin:3px 3px 0 0}
+
+/* Doctor professional */
+#doctor{animation:up .45s ease both}
+#doctor .docHero{background:linear-gradient(145deg,#0e3b33,#17594a 58%,#2f7d63);color:#fff;border-radius:26px;padding:22px;box-shadow:0 14px 34px rgba(14,59,51,.22);margin-bottom:14px;position:relative;overflow:hidden}
+#doctor .docHero:after{content:"";position:absolute;right:-52px;top:-52px;width:170px;height:170px;border:22px solid rgba(242,212,146,.18);border-radius:50%}
+#doctor .docHero .eyebrow{color:#f2d492}
+#doctor .docHero h1{color:#fff;margin:8px 0 6px;font-size:32px;position:relative;z-index:1}
+#doctor .docHero p{color:rgba(255,255,255,.82);font-size:13px;line-height:1.55;position:relative;z-index:1}
+#doctor .docMeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+#doctor .docMeta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:6px 10px;font-size:11px;font-weight:700}
+#doctor .card{border:1px solid #eee7d8}
+#doctor .secHead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:8px}
+#doctor .secHead h3{margin:2px 0 0}
+#doctor .secNo{flex:0 0 auto;background:#eef2e8;color:#2f5d4a;border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.08em}
+#doctor .verdict{border-left:4px solid #d9a94f}
+#doctor .verdict h3{font-size:26px;line-height:1.25}
+#doctor .tag{background:#eef2e8}
+#doctor .row{padding:12px 2px}
+#doctor .row b{text-align:right;color:#23483b}
+#doctor .sol{align-items:flex-start}
+#doctor .sol span{font-weight:800;color:#2f5d4a}
+#doctor .kcard{transition:transform .2s,box-shadow .2s}
+#doctor .kcard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(90,100,80,.10)}
+#doctor .alertCard{background:#fff8ec;border-color:#f0ddba}
+#doctor .disclaimer{font-size:11.5px;color:#8a8f82;text-align:center;line-height:1.55;padding:2px 12px 8px}
+@media(max-width:420px){#doctor .docHero{padding:19px}#doctor .docHero h1{font-size:29px}#doctor .card{padding:17px;border-radius:21px}}
 footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><svg viewBox="0 0 512 512" aria-label="Nadi Ved logo"><defs><linearGradient id="nvbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e3b33"/><stop offset=".55" stop-color="#17594a"/><stop offset="1" stop-color="#2f7d63"/></linearGradient><linearGradient id="nvring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d492"/><stop offset="1" stop-color="#d9a94f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#nvbg)"/><circle cx="256" cy="256" r="172" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="26"/><path d="M256 84a172 172 0 1 1-121.6 50.4" fill="none" stroke="url(#nvring)" stroke-width="26" stroke-linecap="round"/><circle cx="134" cy="134" r="20" fill="#f2d492"/><circle cx="134" cy="134" r="8" fill="#0e3b33"/><g fill="#fffaf0"><path d="M256 150c34 44 34 96 0 142-34-46-34-98 0-142Z"/><path opacity=".92" d="M160 198c52 8 88 40 100 98-56-2-92-36-100-98Z"/><path opacity=".92" d="M352 198c-52 8-88 40-100 98 56-2 92-36 100-98Z"/></g><path d="M142 326h62l24-42 38 78 28-36h76" fill="none" stroke="#f2d492" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 384c48 24 112 24 160 0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="14" stroke-linecap="round"/></svg><div><b>NADI <span>VED</span></b><small>AYURVEDA • GARMIN WELLNESS</small></div></div>
@@ -106,15 +132,15 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 </section>
 <section id="doctor" class="hidden">
 <button class="back" type="button" onclick="closePages()">← Wapas Today</button>
-<h1 style="margin-top:0">Nadi Ved Doctor</h1><p class="date">Pura Garmin data dekh kar · aaj ka consult</p>
-<section class="card"><p class="eyebrow">DOCTOR KA VERDICT · AAJ</p>
+<div class="docHero"><p class="eyebrow">NADI VED · HEALTH CONSULT</p><h1>Nadi Ved Doctor</h1><p>Pura Garmin data dekh kar aaj ka saaf verdict, wajah aur simple plan — bina faltu gyaan.</p><div class="docMeta"><span>Garmin data based</span><span>Wellness guidance</span><span>Auto updated</span></div></div>
+<section class="card verdict"><p class="eyebrow">DOCTOR KA VERDICT · AAJ</p>
 <h3 id="docTitle" style="margin-top:6px">Data load ho raha hai…</h3>
 <p class="mut" id="docVerdict"></p><div id="docTags" style="margin-top:10px"></div></section>
-<section class="card"><h3>Pura Data · Doctor ne dekha</h3><div id="docData"></div></section>
-<section class="card"><h3>Kya Sahi · Kya Kam</h3><div id="docGoodBad"></div></section>
-<section class="card"><h3>Aaj Ka Plan</h3><p class="mut">Simple — sirf ye karo, aur gyaan ki jarurat nahi</p><div id="docPlan"></div></section>
-<section class="card"><h3>🧠 Doctor Ka Tagda Gyaan · Tumhare Data Se</h3><p class="mut">Har number ka matlab, wajah aur sudhar — simple me</p><div id="docKnowledge"><p class="mut">Data load ho raha hai…</p></div></section>
-<section class="card"><h3>📚 Har Number Ka Matlab</h3>
+<section class="card"><div class="secHead"><div><p class="eyebrow">REPORT</p><h3>Pura Data</h3><p class="mut">Doctor ne jo data dekha</p></div><span class="secNo">01</span></div><div id="docData"></div></section>
+<section class="card"><div class="secHead"><div><p class="eyebrow">ASSESSMENT</p><h3>Kya Sahi · Kya Kam</h3></div><span class="secNo">02</span></div><div id="docGoodBad"></div></section>
+<section class="card"><div class="secHead"><div><p class="eyebrow">TODAY PLAN</p><h3>Aaj Ka Plan</h3><p class="mut">Simple — sirf ye karo, aur gyaan ki jarurat nahi</p></div><span class="secNo">03</span></div><div id="docPlan"></div></section>
+<section class="card"><div class="secHead"><div><p class="eyebrow">PERSONAL INSIGHT</p><h3>Doctor Ka Tagda Gyaan</h3></div><span class="secNo">04</span></div><p class="mut">Har number ka matlab, wajah aur sudhar — simple me</p><div id="docKnowledge"><p class="mut">Data load ho raha hai…</p></div></section>
+<section class="card"><div class="secHead"><div><p class="eyebrow">KNOWLEDGE</p><h3>Har Number Ka Matlab</h3></div><span class="secNo">05</span></div>
 <div class="kgrid" style="margin-top:12px">
 <div class="kcard"><b>♥ HRV</b><p>Dil ki dhadkan ke beech ka badlav. <b>Apne usual se upar = body recovered.</b> Neeche = thakaan, kam neend, stress ya bimari ka early signal. Ek din se ghabrana nahi — 3–7 din ka trend dekho.</p></div>
 <div class="kcard"><b>☾ Neend Stages</b><p><b>Deep</b> = body repair, <b>REM</b> = dimaag/memory, <b>Light</b> = halki neend. Sirf ghante nahi, time par sona bhi zaroori — roz same time = gehri neend.</p></div>
@@ -123,12 +149,12 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="kcard"><b>∿ Saans + SpO2</b><p>Sone me saans tez ya SpO2 baar-baar kam ho toh neend ki quality kharab hoti hai. SpO2 94% se neeche baar-baar = doctor ko dikhao.</p></div>
 <div class="kcard"><b>🚶 Steps + Activity</b><p>Roz chalna dil, sugar aur neend teeno ke liye dawa hai. Khane ke baad 10 min walk sabse asaan aur tagda kaam hai.</p></div>
 </div></section>
-<section class="card"><h3>🌬 Vagus Nerve · Body Ka Brake</h3><p class="mut">Vagus nerve body ko shaant karti hai — dil slow, pet theek, mann shaant. HRV achha matlab ye brake tagda kaam kar raha hai.</p>
+<section class="card"><div class="secHead"><div><p class="eyebrow">NERVOUS SYSTEM</p><h3>Vagus Nerve · Body Ka Brake</h3></div><span class="secNo">06</span></div><p class="mut">Vagus nerve body ko shaant karti hai — dil slow, pet theek, mann shaant. HRV achha matlab ye brake tagda kaam kar raha hai.</p>
 <div class="sol"><span>🌬</span><div><b>Slow saans 5 min</b> — 4 gin kar saans lo, 6 gin kar chhodo. Sabse pakka tareeka.</div></div>
 <div class="sol"><span>🕉</span><div><b>Om / humming / gaana</b> — gala vibrate hota hai, vagus active hoti hai.</div></div>
 <div class="sol"><span>💧</span><div><b>Thanda paani muh par</b> — subah ya stress ke time, body shaant hoti hai.</div></div>
 <div class="sol"><span>🚶</span><div><b>Khane ke baad walk + jaldi sona</b> — vagus roz tagdi hoti hai, HRV sudharta hai.</div></div></section>
-<section class="card"><h3>📅 7 Din Ka Sudhar Plan</h3>
+<section class="card"><div class="secHead"><div><p class="eyebrow">7 DAY PLAN</p><h3>7 Din Ka Sudhar Plan</h3></div><span class="secNo">07</span></div>
 <div class="sol"><span>1</span><div><b>Neend fix</b> — roz 10:30 sona, 6:00 uthna. Phone 10 baje band.</div></div>
 <div class="sol"><span>2</span><div><b>Subah roshni + walk</b> — uthkar 10 min bahar, body clock set hoga.</div></div>
 <div class="sol"><span>3</span><div><b>Caffeine dopahar baad band</b> — chai/coffee sirf subah.</div></div>
@@ -136,19 +162,20 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="sol"><span>5</span><div><b>Roz 20–30 min walk</b> — tez nahi, regular. Ek din zyada, ek din zero nahi.</div></div>
 <div class="sol"><span>6</span><div><b>Slow saans 5 min</b> — sone se pehle, HRV aur neend dono sudhrenge.</div></div>
 <div class="sol"><span>7</span><div><b>Watch pehen ke sona</b> — data pura ayega, Doctor ka gyaan pakka hoga.</div></div></section>
-<section class="card"><h3>❌ Ye Galti Mat Karo</h3>
+<section class="card"><div class="secHead"><div><p class="eyebrow">AVOID</p><h3>Ye Galti Mat Karo</h3></div><span class="secNo">08</span></div>
 <div class="sol"><span>☕</span><div>Shaam ko chai/coffee — neend aur HRV dono girte hain.</div></div>
 <div class="sol"><span>📱</span><div>Bistar me phone — dimaag jaagta rehta hai, deep neend kam hoti hai.</div></div>
 <div class="sol"><span>🍽</span><div>Der raat bhaari khana — pet kaam karta hai, body repair rukti hai.</div></div>
 <div class="sol"><span>🏋️</span><div>Thakaan wale din tez exercise — recovery aur bigadti hai, halka din rakho.</div></div>
 <div class="sol"><span>📊</span><div>Ek din ke number se ghabrana — trend dekho, roz ka number upar-neeche hota hai.</div></div></section>
-<section class="card"><h3>Kab Asli Doctor Ko Dikhao</h3>
+<section class="card alertCard"><div class="secHead"><div><p class="eyebrow">RED FLAGS</p><h3>Kab Asli Doctor Ko Dikhao</h3></div><span class="secNo">09</span></div>
 <div class="sol"><span>⚠️</span><div>Seene me dard, saans phoolna, behoshi jaisa lage — turant doctor / hospital.</div></div>
 <div class="sol"><span>🌡</span><div>Bukhar 2 din se zyada, ya SpO2 baar-baar 94% se neeche — doctor ko dikhao.</div></div>
 <div class="sol"><span>☾</span><div>Neend 1 hafte se roz 5 ghante se kam — doctor se baat karo.</div></div>
 <div class="note" style="margin-top:12px">Ye page tumhare Garmin data par wellness gyaan deta hai — ye asli doctor nahi hai aur medical diagnosis nahi karta. Data jo Garmin se nahi aaya, woh "Data unavailable" hi rahega, fake number nahi.</div></section>
+<p class="disclaimer">Wellness guidance hai, medical diagnosis nahi. Data jo Garmin se nahi aaya woh Data unavailable hi rahega.</p>
 </section>
-<footer id="foot">Nadi Ved · Asli Garmin data hi · v doctor2</footer></div>
+<footer id="foot">Nadi Ved · Asli Garmin data hi · v doctor-pro1</footer></div>
 
 <nav><a href="#today" onclick="closePages()"><b>❀</b>Today</a><a href="#doctor" onclick="openDoctor();return false"><b>🩺</b>Doctor</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#signal" onclick="closePages()"><b>∿</b>Rhythm</a><a href="#history" onclick="closePages()"><b>◷</b>History</a></nav>
 <script>
