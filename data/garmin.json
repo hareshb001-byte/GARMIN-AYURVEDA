@@ -123,8 +123,8 @@
       "stress": 30,
       "bodyBattery": 50,
       "sleepScore": 70,
-      "sleepMinutes": 0,
-      "steps": 0,
+      "sleepMinutes": null,
+      "steps": null,
       "spo2": null,
       "hrvBaselineLow": null,
       "hrvBaselineUpper": null,
@@ -364,5 +364,8 @@
       "note": "Wellness early sanket hai, medical diagnosis nahi."
     }
   },
-  "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = traditional interpretation, medical diagnosis nahi. Jo data nahi mila woh null hai — fake number kabhi nahi."
+  "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = traditional interpretation, medical diagnosis nahi. Jo data nahi mila woh null hai — fake number kabhi nahi.",
+  "lastSyncAttemptAt": "2026-12-27T07:48+05:30",
+  "dataDate": "2026-12-27",
+  "dataNote": "27 Dec values subah 04:42 sync se hain; 07:48 sync mein naya poora din nahi aaya, sirf 13 Dec sleep record aaya. Watch Garmin app se sync ke baad shaam 7 baje naya data ayega."
 }

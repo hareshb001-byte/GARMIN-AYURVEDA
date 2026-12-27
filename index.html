@@ -459,10 +459,12 @@ function render(d){
      "</b> · Recovery <b>"+rec+"%</b>. "+(rec>=67?"Shareer taiyaar hai.":rec>=34?"Sambhal ke chalna hai.":"Aaram pehle hai.");
   const synced=d.syncedAt?new Date(d.syncedAt):null;
   const ageH=synced?(Date.now()-synced.getTime())/36e5:null;
+  const todayIso=new Date().toLocaleDateString("en-CA");
+  const incomplete=[d.hrvMs,d.sleepScore,d.sleepMinutes,d.steps].some(v=>num(v)===null);
   if(ageH!==null&&ageH>36){$("sync").classList.add("stale");$("sync-t").textContent="Data purana hai";}
-  else if(synced){const todayIso=new Date().toLocaleDateString("en-CA");
-    $("sync-t").textContent="Live · "+synced.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"})+
-      (d.date&&d.date!==todayIso?" · data "+new Date(d.date+"T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"");}
+  else if(synced&&(d.date!==todayIso||incomplete)){$("sync").classList.add("stale");
+    $("sync-t").textContent="Data adhura/purana · "+fmtDate(d.date)+" · sync try "+synced.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});}
+  else if(synced){$("sync-t").textContent="Live · "+synced.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});}
   const arc=$("arc-rec"),C=2*Math.PI*99;
   arc.style.strokeDasharray=C;arc.style.strokeDashoffset=C;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{

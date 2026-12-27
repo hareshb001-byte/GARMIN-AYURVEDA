@@ -70,10 +70,25 @@ def valid(v, lo, hi):
     return v if v is not None and lo <= v <= hi else None
 
 
+def unwrap(items):
+    """Garmin Personal API kabhi list, kabhi {data:[...]} deta hai.
+
+    Wrapper na khule toh daily summary/HRV history se gayab ho jata hai
+    aur sirf sleep record bachta hai — 27 Dec wala data bug yahi tha.
+    """
+    if isinstance(items, list):
+        return items
+    if isinstance(items, dict):
+        for k in ("data", "items", "results", "summaries", "dailySummaries"):
+            if isinstance(items.get(k), list):
+                return items[k]
+        return [items] if items else []
+    return []
+
+
 def latest(items):
-    if isinstance(items, list) and items:
-        return items[-1]
-    return items or {}
+    rows = unwrap(items)
+    return rows[-1] if rows else {}
 
 
 DATE_KEYS = ["calendarDate", "date", "summaryDate", "dayDate", "startDate", "localDate"]
@@ -106,11 +121,10 @@ def entry_date(obj):
 
 def by_date(items):
     out = {}
-    if isinstance(items, list):
-        for it in items:
-            d = entry_date(it)
-            if d:
-                out[d] = it
+    for it in unwrap(items):
+        d = entry_date(it)
+        if d:
+            out[d] = it
     return out
 
 
@@ -387,6 +401,7 @@ def _txt(obj, *keys):
 
 
 def normalize_activities(raw):
+    raw = unwrap(raw)
     """Garmin search_activities ke asli exercise; field na mile toh null."""
     items = raw if isinstance(raw, list) else []
     if isinstance(raw, dict):
@@ -494,6 +509,10 @@ def merge_history(prev, today_iso, entry, api_entries=None):
         if isinstance(prev.get("history"), list):
             for h in prev["history"]:
                 if isinstance(h, dict) and h.get("date"):
+                    h = dict(h)
+                    for _k in ("sleepMinutes", "steps"):
+                        if h.get(_k) == 0:
+                            h[_k] = None
                     try:
                         date.fromisoformat(str(h["date"])[:10])
                     except ValueError:
@@ -805,6 +824,8 @@ def build_output(prev, measured, today_iso, synced_at, api_entries=None, scores=
         "device": "Garmin Forerunner 165",
         "date": today_iso,
         "syncedAt": synced_at,
+        "lastSyncAttemptAt": synced_at,
+        "dataDate": today_iso,
         **{k: (round(v, 1) if isinstance(v, float) else v) for k, v in measured.items()},
         **scores,
         "history": history,
