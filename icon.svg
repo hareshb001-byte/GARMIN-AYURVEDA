@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#f6f1e7"/>
-<g fill="none" stroke="#7d9b76" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
-<path d="M256 118 C292 176 292 244 256 300 C220 244 220 176 256 118 Z"/>
-<path d="M150 178 C214 196 252 240 258 304 C196 300 158 254 150 178 Z"/>
-<path d="M362 178 C298 196 260 240 254 304 C316 300 354 254 362 178 Z"/>
-<path d="M96 282 C164 268 224 292 254 338 C188 356 122 338 96 282 Z"/>
-<path d="M416 282 C348 268 288 292 258 338 C324 356 390 338 416 282 Z"/>
-<path d="M140 392 C200 424 312 424 372 392"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5d4a"/><stop offset="1" stop-color="#7d9b76"/></linearGradient></defs>
+<rect width="512" height="512" rx="116" fill="url(#g)"/>
+<circle cx="256" cy="150" r="26" fill="#e8c98a"/>
+<g fill="#f8f3e8">
+<path d="M256 178c38 52 38 112 0 164-38-52-38-112 0-164Z"/>
+<path opacity=".88" d="M148 224c62 10 104 48 116 118-66-2-108-42-116-118Z"/>
+<path opacity=".88" d="M364 224c-62 10-104 48-116 118 66-2 108-42 116-118Z"/>
+<path opacity=".72" d="M92 300c58-8 116 8 156 54-58 22-122 2-156-54Z"/>
+<path opacity=".72" d="M420 300c-58-8-116 8-156 54 58 22 122 2 156-54Z"/>
 </g>
-<circle cx="256" cy="256" r="10" fill="#c2a173" stroke="none"/>
+<path d="M132 384c72 38 176 38 248 0" fill="none" stroke="#e8c98a" stroke-width="16" stroke-linecap="round"/>
 </svg>
