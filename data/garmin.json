@@ -2,8 +2,8 @@
   "source": "garmin-personal-api",
   "device": "Garmin Forerunner 165",
   "date": "2026-12-28",
-  "syncedAt": "2026-12-28T23:32+05:30",
-  "lastSyncAttemptAt": "2026-12-28T23:32+05:30",
+  "syncedAt": "2026-12-29T00:47+05:30",
+  "lastSyncAttemptAt": "2026-12-29T00:47+05:30",
   "dataDate": "2026-12-28",
   "hrvMs": 60.0,
   "breathPerMin": 14.0,
@@ -1829,23 +1829,7 @@
     "lastDate": "2026-12-28",
     "autoSave": "Roz subah 7 + shaam 7 baje IST auto sync; har date ka data history mein save hota hai (365 din)."
   },
-  "activities": [
-    {
-      "id": 25353685072,
-      "date": "2026-11-28",
-      "startTime": "2026-11-28 15:49:02",
-      "name": "Custom 1",
-      "type": "breathwork",
-      "durationMin": 10.9,
-      "distanceKm": null,
-      "calories": null,
-      "avgHr": 55.0,
-      "maxHr": 61.0,
-      "aerobicEffect": 0.0,
-      "anaerobicEffect": 0.0,
-      "steps": null
-    }
-  ],
+  "activities": [],
   "activitySummary": {
     "today": {
       "sessions": 0,
@@ -1859,23 +1843,7 @@
       "distanceKm": null,
       "calories": null
     },
-    "recent": [
-      {
-        "id": 25353685072,
-        "date": "2026-11-28",
-        "startTime": "2026-11-28 15:49:02",
-        "name": "Custom 1",
-        "type": "breathwork",
-        "durationMin": 10.9,
-        "distanceKm": null,
-        "calories": null,
-        "avgHr": 55.0,
-        "maxHr": 61.0,
-        "aerobicEffect": 0.0,
-        "anaerobicEffect": 0.0,
-        "steps": null
-      }
-    ],
+    "recent": [],
     "note": "Garmin watch par record ki gayi exercise hi dikhegi; record na ho toh Data unavailable."
   },
   "baselines": {
@@ -1884,39 +1852,39 @@
       "daysNeeded": 7,
       "windowDays": 14,
       "ready": true,
-      "hrvMs": 64.0,
-      "breathPerMin": 13.0,
-      "restingHr": 71.0,
-      "sleepScore": 52.0,
-      "recovery": 75,
-      "auraScore": 76
+      "hrvMs": 62.0,
+      "breathPerMin": 13.5,
+      "restingHr": 70.0,
+      "sleepScore": 70.5,
+      "recovery": 80.0,
+      "auraScore": 81.0
     },
     "30": {
-      "daysCollected": 31,
+      "daysCollected": 32,
       "daysNeeded": 14,
       "windowDays": 45,
       "ready": true,
-      "hrvMs": 55.5,
+      "hrvMs": 60.0,
       "breathPerMin": 14.0,
-      "restingHr": 68.5,
-      "sleepScore": 58.5,
-      "recovery": 68.0,
-      "auraScore": 70.0
+      "restingHr": 68.0,
+      "sleepScore": 65.0,
+      "recovery": 75,
+      "auraScore": 76
     },
     "90": {
-      "daysCollected": 31,
+      "daysCollected": 32,
       "daysNeeded": 30,
       "windowDays": 120,
       "ready": true,
-      "hrvMs": 55.5,
+      "hrvMs": 60.0,
       "breathPerMin": 14.0,
-      "restingHr": 68.5,
-      "sleepScore": 58.5,
-      "recovery": 68.0,
-      "auraScore": 70.0
+      "restingHr": 68.0,
+      "sleepScore": 65.0,
+      "recovery": 75,
+      "auraScore": 76
     },
     "anomaly": {
-      "ready": true,
+      "ready": false,
       "flags": []
     }
   },
@@ -1974,7 +1942,7 @@
     "simple": "Aaj 3 baat mein: Recovery 85% matlab shareer taiyaar hai, neend 89%, aur nadi Chandra (traditional andaza).",
     "trend": {
       "auraDelta": 10,
-      "hrvVs7DayAvg": -4.0
+      "hrvVs7DayAvg": -2.0
     },
     "morningReport": "Recovery 85% · Sleep 89% · HRV 60 ms · saans 14/min. Shareer taiyaar hai. Traditional: Chandra nadi.",
     "eveningReport": "Strain 7.2 / 21 · Body Battery 52 · stress 26. Neend ki lay banaye rakho.",
@@ -2046,5 +2014,5 @@
     }
   },
   "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = traditional interpretation, medical diagnosis nahi. Jo data nahi mila woh null hai — fake number kabhi nahi.",
-  "dataNote": "Data 2026-12-28 ka hai; aakhri sync try 2026-12-28T23:32+05:30."
+  "dataNote": "Data 2026-12-28 ka hai, aaj (2026-12-29) ka naya poora din Garmin se nahi aaya. Watch ko Garmin app se sync karo; agle auto sync (subah 7 / shaam 7 IST) mein naya data ayega."
 }
