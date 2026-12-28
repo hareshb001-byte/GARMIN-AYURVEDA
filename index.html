@@ -74,6 +74,12 @@ nav a{color:inherit;text-decoration:none}nav b{display:block;font-size:19px;colo
 .sleepSrc .stage{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:6px 0;border-bottom:1px solid #eee7d8}
 .sleepSrc .stage:last-child{border:0}
 .sleepSrc .unavail{color:#7c8174;font-size:12.5px;line-height:1.55;margin-top:8px}
+.bedBig{font-family:"Playfair Display",serif;font-size:56px;line-height:1.05;margin:8px 0 2px;color:#23483b}
+.bedBig small{font-size:18px;color:#7d9b76;font-weight:600}
+.tline{margin-top:14px;border-left:2px solid #e3dcc8;padding-left:16px}
+.tline .trow{position:relative;padding:7px 0;font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
+.tline .trow:before{content:"";position:absolute;left:-22px;top:13px;width:10px;height:10px;border-radius:50%;background:#8fae87;border:2px solid #fffdf8}
+.tline .trow b{color:#23483b;white-space:nowrap}
 footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><svg viewBox="0 0 512 512" aria-label="Nadi Ved logo"><defs><linearGradient id="nvbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e3b33"/><stop offset=".55" stop-color="#17594a"/><stop offset="1" stop-color="#2f7d63"/></linearGradient><linearGradient id="nvring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d492"/><stop offset="1" stop-color="#d9a94f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#nvbg)"/><circle cx="256" cy="256" r="172" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="26"/><path d="M256 84a172 172 0 1 1-121.6 50.4" fill="none" stroke="url(#nvring)" stroke-width="26" stroke-linecap="round"/><circle cx="134" cy="134" r="20" fill="#f2d492"/><circle cx="134" cy="134" r="8" fill="#0e3b33"/><g fill="#fffaf0"><path d="M256 150c34 44 34 96 0 142-34-46-34-98 0-142Z"/><path opacity=".92" d="M160 198c52 8 88 40 100 98-56-2-92-36-100-98Z"/><path opacity=".92" d="M352 198c-52 8-88 40-100 98 56-2 92-36 100-98Z"/></g><path d="M142 326h62l24-42 38 78 28-36h76" fill="none" stroke="#f2d492" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 384c48 24 112 24 160 0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="14" stroke-linecap="round"/></svg><div><b>NADI <span>VED</span></b><small>AYURVEDA • GARMIN + RING</small></div></div>
@@ -97,6 +103,13 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="sleepSrc"><p class="eyebrow">◯ RING SLEEP · QRING</p><div id="rSleepBody"><p class="unavail">Data unavailable — ring pehen ke so, subah QRing app kholo.</p></div></div>
 </div>
 <div class="note" id="sleepCompareNote" style="margin-top:12px">Ring ka pehla data aate hi dono neend yahi side-by-side compare hogi.</div></section>
+
+<section class="card" id="sleepPlan"><p class="eyebrow">☾ AAJ RAAT KA PLAN</p><h3 style="margin-top:4px">Aaj Sone Ka Time</h3>
+<div class="bedBig" id="bedTime">–</div>
+<p class="mut" id="bedWhy">Garmin data load ho raha hai…</p>
+<div class="tline" id="bedTimeline"></div>
+<div class="note" id="debtNote" style="margin-top:14px">Sleep debt load ho raha hai…</div>
+<p class="mut" style="margin-top:10px;font-size:11.5px">Wellness estimate hai, medical dawa nahi — body jaisa bole waisa suno.</p></section>
 
 <section class="card clickable" id="dosha" onclick="openAyurveda()" title="Ayurveda page kholo"><h3>Your Dosha Today</h3><p class="mut">Based on sleep, HRV &amp; activity · traditional estimate</p>
 <div id="doshaRows"></div><div class="note" id="doshaNote">Data unavailable — HRV aane par dosha estimate banega.</div><button class="ayuBtn" type="button">🍃 Ayurveda Solution Dekho →</button></section>
@@ -189,7 +202,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="note" style="margin-top:12px">Ye page tumhare Garmin data par wellness gyaan deta hai — ye asli doctor nahi hai aur medical diagnosis nahi karta. Data jo Garmin se nahi aaya, woh "Data unavailable" hi rahega, fake number nahi.</div></section>
 <p class="disclaimer">Wellness guidance hai, medical diagnosis nahi. Data jo Garmin se nahi aaya woh Data unavailable hi rahega.</p>
 </section>
-<footer id="foot">Nadi Ved · Garmin + Ring sleep · v ring3</footer></div>
+<footer id="foot">Nadi Ved · Garmin + Ring sleep · v sleep1</footer></div>
 
 <nav><a href="#today" onclick="closePages()"><b>❀</b>Today</a><a href="#doctor" onclick="openDoctor();return false"><b>🩺</b>Doctor</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#signal" onclick="closePages()"><b>∿</b>Rhythm</a><a href="#history" onclick="closePages()"><b>◷</b>History</a></nav>
 <script>
@@ -369,6 +382,45 @@ function renderHafta(d){
   :'Aaj lakshya se '+hm(goal-today)+' kam hai ('+Math.round(today/goal*100)+'% pura). Aaj raat 10:30 so jao, 6:00 utho — lakshya pura.';
  $('lakWeek').textContent=sleeps.length?('Is hafte lakshya pura: '+goalDays+'/'+sleeps.length+' din · hafta average '+hm(avg(sleeps))):'Is hafte ka neend data abhi nahi aaya.';
 }
+
+function clockFmt(min){min=((Math.round(min)%1440)+1440)%1440;let H=Math.floor(min/60),M=min%60;const ap=H>=12?'PM':'AM';let h12=H%12;if(h12===0)h12=12;return h12+':'+String(M).padStart(2,'0')+' '+ap;}
+function renderSleepPlan(d){
+ const goal=450, wake=360; // 6:00 AM uthna, lakshya 7h30m
+ const hist=(d.history||[]).filter(x=>x.date).slice().sort((a,b)=>a.date<b.date?-1:1);
+ const dd=d.dataDate||d.date;
+ if(dd&&d.sleepMinutes!=null&&!hist.some(x=>x.date===dd))hist.push({date:dd,sleepMinutes:d.sleepMinutes});
+ hist.sort((a,b)=>a.date<b.date?-1:1);
+ const latest=hist.length?new Date(hist[hist.length-1].date+'T00:00:00'):new Date();
+ const week=hist.filter(x=>{const t=new Date(x.date+'T00:00:00');return (latest-t)/864e5>=0&&(latest-t)/864e5<7;});
+ const sleeps=week.map(x=>x.sleepMinutes).filter(v=>v!=null&&v>0);
+ if(!sleeps.length){$('bedTime').textContent='10:30 PM';$('bedWhy').textContent='Neend data abhi nahi aaya — lakshya wala time rakha hai: 10:30 sona → 6:00 uthna (7h 30m).';
+  $('bedTimeline').innerHTML='<div class="trow"><span>☕ Chai/coffee last</span><b>2:30 PM</b></div><div class="trow"><span>☾ Sone ka time</span><b>10:30 PM</b></div><div class="trow"><span>☀️ Uthna</span><b>6:00 AM</b></div>';
+  $('debtNote').textContent='Sleep Debt: Data unavailable — pichhle 7 din me neend record nahi aaya. Watch/ring pehen ke so, debt khud ban jayega.';return;}
+ const debt=Math.round(sleeps.reduce((s,v)=>s+(goal-v),0)); // + = neend baki, - = zyada
+ let extra=0; const why=[];
+ if(debt>0){extra+=Math.min(60,Math.round(debt/4/15)*15);why.push('pichhle '+sleeps.length+' din me '+hm(debt)+' neend baki hai');}
+ if(d.stress!=null&&d.stress>50){extra+=15;why.push('aaj stress zyada ('+Math.round(d.stress)+') hai');}
+ if(d.bodyBattery!=null&&d.bodyBattery<30){extra+=15;why.push('Body Battery kam ('+Math.round(d.bodyBattery)+') hai');}
+ if(d.recovery!=null&&d.recovery<50){extra+=15;why.push('recovery kam ('+Math.round(d.recovery)+') hai');}
+ extra=Math.min(75,extra);
+ const bed=(wake-goal+1440)%1440-extra; // 22:30 se extra min pehle
+ const caffeine=bed-480; // sone se 8 ghante pehle
+ $('bedTime').innerHTML=clockFmt(bed).replace(/ (AM|PM)$/,' <small>$1</small>');
+ const nowMin=new Date().getHours()*60+new Date().getMinutes();
+ const lateNow=nowMin>bed&&nowMin<1440;
+ $('bedWhy').textContent=(why.length?('Aaj '+extra+' min jaldi sona hai — kyunki '+why.join(', ')+'.'):'Neend ka hisab sahi hai — lakshya wala time hi rakho.')
+  +' Uthna 6:00 AM, lakshya 7h 30m'+(extra?' + debt ki bharpai':'')+'.'
+  +(lateNow?' ⏰ Time ho gaya hai bhai — ab phone band karke so jao.':'');
+ $('bedTimeline').innerHTML=
+  '<div class="trow"><span>☕ Chai/coffee last (Caffeine Cutoff)</span><b>'+clockFmt(caffeine)+'</b></div>'
+  +'<div class="trow"><span>☾ Sone ka time</span><b>'+clockFmt(bed)+'</b></div>'
+  +'<div class="trow"><span>☀️ Uthna</span><b>6:00 AM</b></div>'
+  +'<p class="mut" style="margin-top:8px;font-size:12px">Caffeine aadhi hone me ~5–6 ghante lagte hain — sone se 8 ghante pehle band karoge toh sone tak asar bahut kam bachega, neend gehri hogi.</p>';
+ $('debtNote').innerHTML='<b>Sleep Debt: '+(debt>0?hm(debt)+' neend baki':debt<0?hm(-debt)+' neend zyada — superb':'zero — hisab barabar')+'</b>'
+  +' · pichhle 7 din me '+sleeps.length+'/7 din ka neend data aaya, lakshya roz 7h 30m.'
+  +(sleeps.length<7?' Baki din ka neend data nahi aaya, isliye debt sirf in '+sleeps.length+' din ka hai.':'')
+  +(debt>0?' Ek raat me pura nahi bharta — roz thoda jaldi so ke bharo.':'');
+}
 fetch('data/garmin.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{garminData=d;
  const sd=d.dataDate||d.date;
  $('sync').textContent='● Synced '+(d.syncedAt?new Date(d.syncedAt).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'data aa gaya')+(sd?' · data '+new Date(sd+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'');
@@ -392,7 +444,7 @@ fetch('data/garmin.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.
  const hist=(d.history||[]).slice().reverse();
  $('signalText').textContent=hist.length<7?`Baseline ban raha hai — ${hist.length}/7 din. 7 din ke baad early signal pakka hoga.`:(d.illnessRisk?('Signal: '+d.illnessRisk):'Koi bada badlav nahi dikha.');
  [renderHistory,renderSleepCompare].forEach(f=>{try{f();}catch(e){}});
- [renderAyurveda,renderHafta,renderDoctor].forEach(f=>{try{f(d);}catch(e){}});
+ [renderAyurveda,renderHafta,renderDoctor,renderSleepPlan].forEach(f=>{try{f(d);}catch(e){}});
 }).catch(()=>{if(!garminData){$('sync').textContent='Data unavailable';$('recTitle').textContent='Data load nahi hua.';}renderSleepCompare();});
 fetch('data/ring-sleep.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(rd=>{
  const byDate={};(rd.records||[]).map(normSleep).filter(Boolean).forEach(r=>{if(r.date)byDate[r.date]=r;});
