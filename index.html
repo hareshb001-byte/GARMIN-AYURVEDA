@@ -80,6 +80,24 @@ nav a{color:inherit;text-decoration:none}nav b{display:block;font-size:19px;colo
 .tline .trow{position:relative;padding:7px 0;font-size:13.5px;display:flex;justify-content:space-between;gap:10px}
 .tline .trow:before{content:"";position:absolute;left:-22px;top:13px;width:10px;height:10px;border-radius:50%;background:#8fae87;border:2px solid #fffdf8}
 .tline .trow b{color:#23483b;white-space:nowrap}
+
+/* Bimari Early Signal — WHOOP style glowing ring, Nadi Ved look me */
+.sigDark{background:radial-gradient(120% 140% at 50% 0%,#1a2e28 0%,#0e1d18 70%);border-radius:20px;padding:20px 16px;color:#f3efe4;text-align:center;margin-top:12px}
+.sigRing{width:150px;height:150px;margin:4px auto 12px;border-radius:50%;display:grid;place-items:center;border:10px solid var(--sig,#2fbf9b);box-shadow:0 0 34px var(--sigGlow,rgba(47,191,155,.55)),inset 0 0 26px var(--sigGlow,rgba(47,191,155,.35));transition:border-color .6s,box-shadow .6s}
+.sigRing b{font-family:"Playfair Display",serif;font-size:25px;letter-spacing:.06em;line-height:1.1}
+.sigRing small{display:block;font-size:10px;letter-spacing:.18em;color:rgba(243,239,228,.65);margin-top:4px;font-weight:700}
+.sigVerdict{font-family:"Playfair Display",serif;font-size:22px;line-height:1.3}
+.sigSub{color:rgba(243,239,228,.72);font-size:12.5px;line-height:1.55;margin-top:6px}
+.sigRows{margin-top:14px;text-align:left}
+.sigRow{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid #eee7d8;font-size:13px}
+.sigRow:last-child{border:0}
+.sigDot{width:10px;height:10px;border-radius:50%;background:#8fae87}
+.sigDot.warn{background:#e3b341;box-shadow:0 0 8px rgba(227,179,65,.7)}
+.sigDot.bad{background:#f2604c;box-shadow:0 0 10px rgba(242,96,76,.75)}
+.sigRow .nm{font-weight:600;color:#23483b}
+.sigRow .dt{display:block;color:#7c8174;font-size:12px;margin-top:2px;line-height:1.45}
+.sigRow .vl{text-align:right;font-weight:700;color:#23483b;white-space:nowrap}
+.sigRow .vl small{display:block;color:#9a9e92;font-weight:600;font-size:11px;margin-top:2px}
 footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><svg viewBox="0 0 512 512" aria-label="Nadi Ved logo"><defs><linearGradient id="nvbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e3b33"/><stop offset=".55" stop-color="#17594a"/><stop offset="1" stop-color="#2f7d63"/></linearGradient><linearGradient id="nvring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d492"/><stop offset="1" stop-color="#d9a94f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#nvbg)"/><circle cx="256" cy="256" r="172" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="26"/><path d="M256 84a172 172 0 1 1-121.6 50.4" fill="none" stroke="url(#nvring)" stroke-width="26" stroke-linecap="round"/><circle cx="134" cy="134" r="20" fill="#f2d492"/><circle cx="134" cy="134" r="8" fill="#0e3b33"/><g fill="#fffaf0"><path d="M256 150c34 44 34 96 0 142-34-46-34-98 0-142Z"/><path opacity=".92" d="M160 198c52 8 88 40 100 98-56-2-92-36-100-98Z"/><path opacity=".92" d="M352 198c-52 8-88 40-100 98 56-2 92-36 100-98Z"/></g><path d="M142 326h62l24-42 38 78 28-36h76" fill="none" stroke="#f2d492" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 384c48 24 112 24 160 0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="14" stroke-linecap="round"/></svg><div><b>NADI <span>VED</span></b><small>AYURVEDA • GARMIN + RING</small></div></div>
@@ -114,7 +132,11 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <section class="card clickable" id="dosha" onclick="openAyurveda()" title="Ayurveda page kholo"><h3>Your Dosha Today</h3><p class="mut">Based on sleep, HRV &amp; activity · traditional estimate</p>
 <div id="doshaRows"></div><div class="note" id="doshaNote">Data unavailable — HRV aane par dosha estimate banega.</div><button class="ayuBtn" type="button">🍃 Ayurveda Solution Dekho →</button></section>
 
-<section class="card" id="signal"><h3>Bimari Early Signal</h3><p class="mut" id="signalText">Baseline ban raha hai.</p></section>
+<section class="card" id="signal"><h3>Bimari Early Signal</h3><p class="mut">Tumhara normal vs aaj — body pehle signal deti hai, bimari baad me aati hai</p>
+<div class="sigDark" id="sigDark"><div class="sigRing" id="sigRing"><span><b id="sigWord">–</b><small>BASELINE vs AAJ</small></span></div>
+<p class="sigVerdict" id="sigVerdict">Data load ho raha hai…</p><p class="sigSub" id="sigSub"></p></div>
+<div class="sigRows" id="sigRows"></div>
+<p class="mut" style="margin-top:10px;font-size:11.5px" id="sigNote">Wellness estimate hai, medical diagnosis nahi — takleef lage toh asli doctor ko dikhao.</p></section>
 
 <section class="card clickable" id="doctorCard" onclick="openDoctor()"><h3>🩺 Nadi Ved Doctor</h3><p class="mut" id="docTeaser">Pura Garmin data dekh kar aaj ka gyaan — tap karo</p><button class="ayuBtn" type="button">Doctor Consult Dekho →</button></section>
 
@@ -202,7 +224,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="note" style="margin-top:12px">Ye page tumhare Garmin data par wellness gyaan deta hai — ye asli doctor nahi hai aur medical diagnosis nahi karta. Data jo Garmin se nahi aaya, woh "Data unavailable" hi rahega, fake number nahi.</div></section>
 <p class="disclaimer">Wellness guidance hai, medical diagnosis nahi. Data jo Garmin se nahi aaya woh Data unavailable hi rahega.</p>
 </section>
-<footer id="foot">Nadi Ved · Garmin + Ring sleep · v sleep1</footer></div>
+<footer id="foot">Nadi Ved · Garmin + Ring sleep · v signal1</footer></div>
 
 <nav><a href="#today" onclick="closePages()"><b>❀</b>Today</a><a href="#doctor" onclick="openDoctor();return false"><b>🩺</b>Doctor</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#signal" onclick="closePages()"><b>∿</b>Rhythm</a><a href="#history" onclick="closePages()"><b>◷</b>History</a></nav>
 <script>
@@ -421,6 +443,45 @@ function renderSleepPlan(d){
   +(sleeps.length<7?' Baki din ka neend data nahi aaya, isliye debt sirf in '+sleeps.length+' din ka hai.':'')
   +(debt>0?' Ek raat me pura nahi bharta — roz thoda jaldi so ke bharo.':'');
 }
+
+function medianOf(a){if(!a.length)return null;const b=a.slice().sort((x,y)=>x-y),m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2;}
+function renderSignal(d){
+ const dd=d.dataDate||d.date;
+ const hist=(d.history||[]).filter(x=>x.date&&x.date!==dd).slice().sort((a,b)=>a.date<b.date?-1:1);
+ const base=hist.filter(x=>{if(!dd)return true;const diff=(new Date(dd+'T00:00:00')-new Date(x.date+'T00:00:00'))/864e5;return diff>0&&diff<=28;});
+ const hm2=v=>Math.floor(v/60)+'h '+String(Math.round(v%60)).padStart(2,'0')+'m';
+ const defs=[
+  {k:'hrvMs',nm:'♥ HRV',unit:' ms',fmt:v=>Math.round(v),bad:(t,b)=>t<b*0.8?2:t<b*0.9?1:0,word:(t,b)=>t<b*0.9?'usual se neeche — thakaan/bimari ka early signal':'usual ke paas ya upar — body recovered'},
+  {k:'restingHr',nm:'💓 Resting HR',unit:' bpm',fmt:v=>Math.round(v),bad:(t,b)=>t>=b+5?2:t>=b+3?1:0,word:(t,b)=>t>=b+3?'usual se tez — body par bojh hai':'usual se tez nahi — dil shaant hai'},
+  {k:'stress',nm:'∿ Stress',unit:'',fmt:v=>Math.round(v),bad:(t,b)=>t>=b+20?2:t>=b+10?1:0,word:(t,b)=>t>=b+10?'usual se zyada — nervous system par bojh':'usual se zyada nahi — mann shaant'},
+  {k:'sleepMinutes',nm:'☾ Neend',unit:'',fmt:hm2,bad:(t,b)=>t<=b-120||t<300?2:t<=b-60||t<360?1:0,word:(t,b)=>t<=b-60?'usual se kam — neend baki hai':'usual se kam nahi — neend theek mili'},
+  {k:'breathPerMin',nm:'🌬 Saans',unit:'/min',fmt:v=>Math.round(v),bad:(t,b)=>t>=b+2?2:t>=b+1?1:0,word:(t,b)=>t>=b+1?'usual se tez — dhyan do':'usual jaisi — saans shaant'}
+ ];
+ let score=0,checked=0,weakBase=[],smallBase=[];
+ const rows=defs.map(m=>{
+  const vals=base.map(x=>x[m.k]).filter(v=>v!=null&&v>0);
+  const b=medianOf(vals),t=d[m.k];
+  if(t==null||b==null||vals.length<2){weakBase.push(m.nm.replace(/^[^ ]+ /,''));
+   return '<div class="sigRow"><span class="sigDot" style="background:#cfc7b2"></span><span><span class="nm">'+m.nm+'</span><span class="dt">'+(t==null?'Aaj ka data unavailable':'Baseline ban raha hai — abhi '+vals.length+' din ka data')+'</span></span><span class="vl">–<small>normal '+(b==null?'–':m.fmt(b)+m.unit)+'</small></span></div>';}
+  checked++;if(vals.length<7)smallBase.push(m.nm.replace(/^[^ ]+ /,''));
+  const lvl=m.bad(t,b);score+=lvl;
+  const diff=t-b,sign=diff>0?'+':diff<0?'−':'±';
+  const diffTxt=m.k==='sleepMinutes'?sign+hm2(Math.abs(diff)):sign+Math.abs(Math.round(diff))+m.unit;
+  return '<div class="sigRow"><span class="sigDot'+(lvl===2?' bad':lvl===1?' warn':'')+'"></span><span><span class="nm">'+m.nm+'</span><span class="dt">'+m.word(t,b)+' · normal '+vals.length+' din se</span></span><span class="vl">'+m.fmt(t)+m.unit+'<small>normal '+m.fmt(b)+m.unit+' · '+diffTxt+'</small></span></div>';
+ }).join('');
+ $('sigRows').innerHTML=rows;
+ let word,verdict,sub,color,glow;
+ if(!checked){word='–';verdict='Baseline ban raha hai';sub='Abhi signal pakka nahi — roz watch pehno, data bharte hi ring rang badlegi.';color='#8fae87';glow='rgba(143,174,135,.45)';}
+ else if(score>=3){word='AARAM';verdict='Body signal de rahi hai, aaram karo';sub='Kai signal ek saath kharab disha me hain — aaj halka din, jaldi sona, tez kaam kal par rakho.';color='#f2604c';glow='rgba(242,96,76,.6)';}
+ else if(score>=1){word='DHYAN';verdict='Dhyan do, aaj halka rakho';sub='Ek-do signal usual se hate hain — ghabrana nahi, bas aaj body ko halka rakho aur neend pakki karo.';color='#e3b341';glow='rgba(227,179,65,.55)';}
+ else{word='THEEK';verdict='Sab theek hai';sub='Saare signal tumhare normal ke paas hain — bimari ka koi early signal nahi dikha.';color='#2fbf9b';glow='rgba(47,191,155,.55)';}
+ $('sigWord').textContent=word;$('sigVerdict').textContent=verdict;$('sigSub').textContent=sub;
+ const ring=$('sigRing');ring.style.setProperty('--sig',color);ring.style.setProperty('--sigGlow',glow);
+ $('sigNote').textContent='Wellness estimate hai, medical diagnosis nahi — takleef lage toh asli doctor ko dikhao.'
+  +(weakBase.length?' Kuch signal ka baseline abhi ban raha hai ('+weakBase.join(', ')+') — din badhte hi pakka hoga.':'')
+  +(smallBase.length?' '+smallBase.join(', ')+' ka baseline abhi chhota hai — roz pehnoge toh pakka hoga.':'')
+  +' Skin temperature Garmin 165 me nahi hai, isliye woh signal yahan nahi hai.';
+}
 fetch('data/garmin.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{garminData=d;
  const sd=d.dataDate||d.date;
  $('sync').textContent='● Synced '+(d.syncedAt?new Date(d.syncedAt).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'data aa gaya')+(sd?' · data '+new Date(sd+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'');
@@ -441,10 +502,8 @@ fetch('data/garmin.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.
    const v=dosha?dosha[k.toLowerCase()]:null;
    return `<div class="drow"><span>${k}</span><div class="bar" style="margin:0"><i style="width:${v||0}%"></i></div><b>${v==null?'–':Math.round(v)+'%'}</b></div>`}).join('');
  if(dosha)$('doshaNote').textContent='Traditional estimate hai, medical diagnosis nahi.';
- const hist=(d.history||[]).slice().reverse();
- $('signalText').textContent=hist.length<7?`Baseline ban raha hai — ${hist.length}/7 din. 7 din ke baad early signal pakka hoga.`:(d.illnessRisk?('Signal: '+d.illnessRisk):'Koi bada badlav nahi dikha.');
  [renderHistory,renderSleepCompare].forEach(f=>{try{f();}catch(e){}});
- [renderAyurveda,renderHafta,renderDoctor,renderSleepPlan].forEach(f=>{try{f(d);}catch(e){}});
+ [renderAyurveda,renderHafta,renderDoctor,renderSleepPlan,renderSignal].forEach(f=>{try{f(d);}catch(e){}});
 }).catch(()=>{if(!garminData){$('sync').textContent='Data unavailable';$('recTitle').textContent='Data load nahi hua.';}renderSleepCompare();});
 fetch('data/ring-sleep.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(rd=>{
  const byDate={};(rd.records||[]).map(normSleep).filter(Boolean).forEach(r=>{if(r.date)byDate[r.date]=r;});
