@@ -2,17 +2,17 @@
   "source": "garmin-personal-api",
   "device": "Garmin Forerunner 165",
   "date": "2026-12-28",
-  "syncedAt": "2026-12-29T00:47+05:30",
-  "lastSyncAttemptAt": "2026-12-29T00:47+05:30",
+  "syncedAt": "2026-12-29T01:33+05:30",
+  "lastSyncAttemptAt": "2026-12-29T01:33+05:30",
   "dataDate": "2026-12-28",
   "hrvMs": 60.0,
   "breathPerMin": 14.0,
   "restingHr": 49.0,
-  "stress": 26.0,
-  "bodyBattery": 52.0,
+  "stress": 30.0,
+  "bodyBattery": 41.0,
   "sleepScore": 89.0,
   "sleepMinutes": 468,
-  "steps": 4746,
+  "steps": 5547,
   "spo2": 95.0,
   "hrvBaselineLow": null,
   "hrvBaselineUpper": null,
@@ -31,19 +31,19 @@
   "moderateIntensityMinutes": 0.0,
   "vigorousIntensityMinutes": 0.0,
   "intensityMinutes": 0,
-  "dailyDistanceKm": 3.8,
+  "dailyDistanceKm": 4.4,
   "floorsAscended": null,
-  "recovery": 85,
-  "auraScore": 86,
-  "naadiScore": 85,
-  "strain": 7.2,
-  "chandra": 73,
-  "surya": 27,
+  "recovery": 83,
+  "auraScore": 85,
+  "naadiScore": 84,
+  "strain": 8.5,
+  "chandra": 72,
+  "surya": 28,
   "dominant": "Chandra",
   "dosha": {
     "vata": 27,
-    "pitta": 30,
-    "kapha": 43,
+    "pitta": 32,
+    "kapha": 41,
     "dominant": "Kapha"
   },
   "illnessRisk": "Baseline pending",
@@ -55,8 +55,8 @@
       "hrv": 82,
       "restingHr": 100,
       "breathing": 95,
-      "stress": 74,
-      "bodyBattery": 52
+      "stress": 70,
+      "bodyBattery": 41
     },
     "deltas": {
       "restingHr": {
@@ -66,12 +66,12 @@
       },
       "stress": {
         "usual": 48.0,
-        "delta": -22.0,
+        "delta": -18.0,
         "days": 13
       },
       "bodyBattery": {
         "usual": 38.0,
-        "delta": 14.0,
+        "delta": 3.0,
         "days": 13
       }
     },
@@ -1748,11 +1748,11 @@
       "hrvMs": 60.0,
       "breathPerMin": 14.0,
       "restingHr": 49.0,
-      "stress": 26.0,
-      "bodyBattery": 52.0,
+      "stress": 30.0,
+      "bodyBattery": 41.0,
       "sleepScore": 89.0,
       "sleepMinutes": 468,
-      "steps": 4746,
+      "steps": 5547,
       "spo2": 95.0,
       "hrvBaselineLow": null,
       "hrvBaselineUpper": null,
@@ -1771,20 +1771,20 @@
       "moderateIntensityMinutes": 0.0,
       "vigorousIntensityMinutes": 0.0,
       "intensityMinutes": 0,
-      "dailyDistanceKm": 3.78,
+      "dailyDistanceKm": 4.42,
       "floorsAscended": null,
       "exercises": [],
-      "recovery": 85,
-      "auraScore": 86,
-      "naadiScore": 85,
-      "strain": 7.2,
-      "chandra": 73,
-      "surya": 27,
+      "recovery": 83,
+      "auraScore": 85,
+      "naadiScore": 84,
+      "strain": 8.5,
+      "chandra": 72,
+      "surya": 28,
       "dominant": "Chandra",
       "dosha": {
         "vata": 27,
-        "pitta": 30,
-        "kapha": 43,
+        "pitta": 32,
+        "kapha": 41,
         "dominant": "Kapha"
       },
       "illnessRisk": "Baseline pending",
@@ -1796,8 +1796,8 @@
           "hrv": 82,
           "restingHr": 100,
           "breathing": 95,
-          "stress": 74,
-          "bodyBattery": 52
+          "stress": 70,
+          "bodyBattery": 41
         },
         "deltas": {
           "restingHr": {
@@ -1807,12 +1807,12 @@
           },
           "stress": {
             "usual": 48.0,
-            "delta": -22.0,
+            "delta": -18.0,
             "days": 13
           },
           "bodyBattery": {
             "usual": 38.0,
-            "delta": 14.0,
+            "delta": 3.0,
             "days": 13
           }
         },
@@ -1821,12 +1821,66 @@
         "hrvUsualRange": null,
         "method": "Sleep 30% + HRV 30% + Resting HR 15% + Saans 10% + Body Battery 10% + Stress 5%"
       }
+    },
+    {
+      "date": "2026-12-29",
+      "hrvMs": null,
+      "breathPerMin": null,
+      "restingHr": null,
+      "stress": null,
+      "bodyBattery": null,
+      "sleepScore": null,
+      "sleepMinutes": null,
+      "steps": null,
+      "spo2": null,
+      "hrvBaselineLow": null,
+      "hrvBaselineUpper": null,
+      "sleepStart": null,
+      "sleepEnd": null,
+      "sleepStartMin": null,
+      "sleepEndMin": null,
+      "deepSleepMin": null,
+      "lightSleepMin": null,
+      "remSleepMin": null,
+      "awakeMin": null,
+      "sleepStageTotalMin": null,
+      "sleepStageCoveragePct": null,
+      "sleepStageQuality": "Data unavailable",
+      "activeCalories": null,
+      "moderateIntensityMinutes": 0.0,
+      "vigorousIntensityMinutes": 0.0,
+      "intensityMinutes": 0,
+      "dailyDistanceKm": null,
+      "floorsAscended": null,
+      "exercises": [],
+      "recovery": null,
+      "auraScore": null,
+      "naadiScore": null,
+      "strain": null,
+      "chandra": null,
+      "surya": null,
+      "dominant": null,
+      "dosha": null,
+      "illnessRisk": null,
+      "scoreMeta": {
+        "confidence": "Data unavailable",
+        "baselineDays": 0,
+        "missing": [
+          "hrvMs",
+          "breathPerMin",
+          "restingHr",
+          "stress",
+          "bodyBattery",
+          "sleepScore"
+        ],
+        "method": "Core Garmin signal missing hai"
+      }
     }
   ],
   "historyMeta": {
-    "savedDays": 32,
+    "savedDays": 33,
     "firstDate": "2026-11-27",
-    "lastDate": "2026-12-28",
+    "lastDate": "2026-12-29",
     "autoSave": "Roz subah 7 + shaam 7 baje IST auto sync; har date ka data history mein save hota hai (365 din)."
   },
   "activities": [],
@@ -1856,8 +1910,8 @@
       "breathPerMin": 13.5,
       "restingHr": 70.0,
       "sleepScore": 70.5,
-      "recovery": 80.0,
-      "auraScore": 81.0
+      "recovery": 79.0,
+      "auraScore": 80.5
     },
     "30": {
       "daysCollected": 32,
@@ -1884,7 +1938,7 @@
       "auraScore": 76
     },
     "anomaly": {
-      "ready": false,
+      "ready": true,
       "flags": []
     }
   },
@@ -1898,8 +1952,8 @@
       "hrv": 82,
       "restingHr": 100,
       "breathing": 95,
-      "stress": 74,
-      "bodyBattery": 52
+      "stress": 70,
+      "bodyBattery": 41
     },
     "deltas": {
       "restingHr": {
@@ -1909,18 +1963,18 @@
       },
       "stress": {
         "usual": 48.0,
-        "delta": -22.0,
+        "delta": -18.0,
         "days": 13
       },
       "bodyBattery": {
         "usual": 38.0,
-        "delta": 14.0,
+        "delta": 3.0,
         "days": 13
       }
     },
     "adverseSignals": [],
     "decision": "Aaj dhyaan + halka din — man shaant hai, aura badhane ka sahi samay hai.",
-    "why": "Kyun: Recovery 85%, Body Battery 52, HRV 60 ms, saans 14/min, resting heart rate 49 bpm, stress 26. Ye sab Garmin measured hai; Chandra/Surya iski traditional vyakhya hai.",
+    "why": "Kyun: Recovery 83%, Body Battery 41, HRV 60 ms, saans 14/min, resting heart rate 49 bpm, stress 30. Ye sab Garmin measured hai; Chandra/Surya iski traditional vyakhya hai.",
     "morning": [
       [
         "Dhyaan: 20 min gehri saans",
@@ -1939,34 +1993,34 @@
         "Halka sattvic khana, subah ki dhoop. Vitamin/supplement test aur doctor ke baad hi."
       ]
     ],
-    "simple": "Aaj 3 baat mein: Recovery 85% matlab shareer taiyaar hai, neend 89%, aur nadi Chandra (traditional andaza).",
+    "simple": "Aaj 3 baat mein: Recovery 83% matlab shareer taiyaar hai, neend 89%, aur nadi Chandra (traditional andaza).",
     "trend": {
-      "auraDelta": 10,
+      "auraDelta": 9,
       "hrvVs7DayAvg": -2.0
     },
-    "morningReport": "Recovery 85% · Sleep 89% · HRV 60 ms · saans 14/min. Shareer taiyaar hai. Traditional: Chandra nadi.",
-    "eveningReport": "Strain 7.2 / 21 · Body Battery 52 · stress 26. Neend ki lay banaye rakho.",
+    "morningReport": "Recovery 83% · Sleep 89% · HRV 60 ms · saans 14/min. Shareer taiyaar hai. Traditional: Chandra nadi.",
+    "eveningReport": "Strain 8.5 / 21 · Body Battery 41 · stress 30. Neend ki lay banaye rakho.",
     "analytics": {
       "7": {
         "days": 7,
-        "recoveryAvg": 80,
+        "recoveryAvg": 79,
         "hrvAvg": 62,
         "sleepAvg": 70,
-        "stressAvg": 38
+        "stressAvg": 37
       },
       "30": {
         "days": 30,
-        "recoveryAvg": 74,
+        "recoveryAvg": 73,
         "hrvAvg": 57,
         "sleepAvg": 69,
         "stressAvg": 45
       },
       "90": {
-        "days": 32,
-        "recoveryAvg": 74,
+        "days": 33,
+        "recoveryAvg": 73,
         "hrvAvg": 57,
         "sleepAvg": 69,
-        "stressAvg": 43
+        "stressAvg": 44
       }
     },
     "lifestyle": [
@@ -1977,17 +2031,22 @@
     ],
     "diet": {
       "water": "2.0–2.5 litre",
-      "waterNote": "Aaj ka lakshya · 8–10 glass (250 ml) · din bhar thoda-thoda, ek saath zyada nahi. Sone se 1 ghanta pehle kam karo. Garmin intake nahi napta — ye salah hai.",
+      "waterNote": "Aaj ka lakshya · 8–10 glass (250 ml) · din bhar thoda-thoda, ek saath zyada nahi · stress 30 beech ka. Sone se 1 ghanta pehle kam karo. Garmin intake nahi napta — ye salah hai.",
       "items": [
         [
           "☀️",
           "Recovery achhi — aam santulit khana",
-          "Recovery 85%, HRV 60 ms — protein + sabzi + aam roti/chawal; kasrat ke baad protein aur paani."
+          "Recovery 83%, HRV 60 ms — protein + sabzi + aam roti/chawal; kasrat ke baad protein aur paani."
+        ],
+        [
+          "◐",
+          "Stress beech ka — caffeine seema mein",
+          "Stress 30 hai — chai/coffee subah tak, dopahar baad band; khana samay par."
         ],
         [
           "✦",
           "Kapha ke hisaab se (traditional)",
-          "Kapha 43% zyada — garam, halka, kam meetha/tala."
+          "Kapha 41% zyada — garam, halka, kam meetha/tala."
         ]
       ]
     },
