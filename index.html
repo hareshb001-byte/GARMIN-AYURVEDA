@@ -67,9 +67,16 @@ nav a{color:inherit;text-decoration:none}nav b{display:block;font-size:19px;colo
 #doctor .alertCard{background:#fff8ec;border-color:#f0ddba}
 #doctor .disclaimer{font-size:11.5px;color:#8a8f82;text-align:center;line-height:1.55;padding:2px 12px 8px}
 @media(max-width:420px){#doctor .docHero{padding:19px}#doctor .docHero h1{font-size:29px}#doctor .card{padding:17px;border-radius:21px}}
+.sleepGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.sleepSrc{background:#fbf7ec;border:1px solid #eee7d8;border-radius:16px;padding:14px;min-width:0}
+.sleepSrc .dur{font-family:"Playfair Display",serif;font-size:27px;line-height:1.15;margin:8px 0 2px}
+.sleepSrc .when{color:#7c8174;font-size:12px;line-height:1.5}
+.sleepSrc .stage{display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:6px 0;border-bottom:1px solid #eee7d8}
+.sleepSrc .stage:last-child{border:0}
+.sleepSrc .unavail{color:#7c8174;font-size:12.5px;line-height:1.55;margin-top:8px}
 footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 </style></head><body><div class="wrap">
-<header class="top"><div class="brand"><svg viewBox="0 0 512 512" aria-label="Nadi Ved logo"><defs><linearGradient id="nvbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e3b33"/><stop offset=".55" stop-color="#17594a"/><stop offset="1" stop-color="#2f7d63"/></linearGradient><linearGradient id="nvring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d492"/><stop offset="1" stop-color="#d9a94f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#nvbg)"/><circle cx="256" cy="256" r="172" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="26"/><path d="M256 84a172 172 0 1 1-121.6 50.4" fill="none" stroke="url(#nvring)" stroke-width="26" stroke-linecap="round"/><circle cx="134" cy="134" r="20" fill="#f2d492"/><circle cx="134" cy="134" r="8" fill="#0e3b33"/><g fill="#fffaf0"><path d="M256 150c34 44 34 96 0 142-34-46-34-98 0-142Z"/><path opacity=".92" d="M160 198c52 8 88 40 100 98-56-2-92-36-100-98Z"/><path opacity=".92" d="M352 198c-52 8-88 40-100 98 56-2 92-36 100-98Z"/></g><path d="M142 326h62l24-42 38 78 28-36h76" fill="none" stroke="#f2d492" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 384c48 24 112 24 160 0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="14" stroke-linecap="round"/></svg><div><b>NADI <span>VED</span></b><small>AYURVEDA • GARMIN WELLNESS</small></div></div>
+<header class="top"><div class="brand"><svg viewBox="0 0 512 512" aria-label="Nadi Ved logo"><defs><linearGradient id="nvbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e3b33"/><stop offset=".55" stop-color="#17594a"/><stop offset="1" stop-color="#2f7d63"/></linearGradient><linearGradient id="nvring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d492"/><stop offset="1" stop-color="#d9a94f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#nvbg)"/><circle cx="256" cy="256" r="172" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="26"/><path d="M256 84a172 172 0 1 1-121.6 50.4" fill="none" stroke="url(#nvring)" stroke-width="26" stroke-linecap="round"/><circle cx="134" cy="134" r="20" fill="#f2d492"/><circle cx="134" cy="134" r="8" fill="#0e3b33"/><g fill="#fffaf0"><path d="M256 150c34 44 34 96 0 142-34-46-34-98 0-142Z"/><path opacity=".92" d="M160 198c52 8 88 40 100 98-56-2-92-36-100-98Z"/><path opacity=".92" d="M352 198c-52 8-88 40-100 98 56-2 92-36 100-98Z"/></g><path d="M142 326h62l24-42 38 78 28-36h76" fill="none" stroke="#f2d492" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 384c48 24 112 24 160 0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="14" stroke-linecap="round"/></svg><div><b>NADI <span>VED</span></b><small>AYURVEDA • GARMIN + RING</small></div></div>
 <div class="sync">GARMIN<small id="sync">Sync…</small></div></header>
 
 <h1 id="greet">Good morning, Haresh</h1><p class="date" id="date"></p>
@@ -78,11 +85,18 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div><p class="eyebrow">TODAY'S RECOVERY</p><h2 id="recTitle">Data aa raha hai…</h2><p id="recText">Garmin ka asli data load ho raha hai.</p></div></section>
 
 <div class="grid">
-<section class="card mini"><div class="lab"><span class="ic">☾</span>Sleep</div><div class="big"><span id="sleep">–</span><small> %</small></div><p class="mut" id="sleepSub">Data unavailable</p><div class="bar"><i id="sleepBar" style="width:0"></i></div></section>
+<section class="card mini"><div class="lab"><span class="ic">☾</span>Garmin Sleep</div><div class="big"><span id="sleep">–</span><small> %</small></div><p class="mut" id="sleepSub">Data unavailable</p><div class="bar"><i id="sleepBar" style="width:0"></i></div></section>
 <section class="card mini"><div class="lab"><span class="ic">♥</span>HRV</div><div class="big"><span id="hrv">–</span><small> ms</small></div><p class="mut" id="hrvSub">Data unavailable</p></section>
 <section class="card mini"><div class="lab"><span class="ic">👣</span>Steps</div><div class="big" id="steps">–</div><p class="mut" id="stepsSub">Data unavailable</p><div class="bar"><i id="stepsBar" style="width:0"></i></div></section>
 <section class="card mini"><div class="lab"><span class="ic">♡</span>Heart Rate</div><div class="big"><span id="hr">–</span><small> bpm</small></div><p class="mut" id="hrSub">Resting · Data unavailable</p></section>
 </div>
+
+<section class="card" id="sleepCompare"><h3>☾ Dono Sleep</h3><p class="mut">Garmin watch aur QRing ring — dono ka data alag-alag, mila hua nahi</p>
+<div class="sleepGrid">
+<div class="sleepSrc"><p class="eyebrow">⌚ GARMIN SLEEP</p><div id="gSleepBody"><p class="unavail">Data load ho raha hai…</p></div></div>
+<div class="sleepSrc"><p class="eyebrow">◯ RING SLEEP · QRING</p><div id="rSleepBody"><p class="unavail">Data unavailable — ring pehen ke so, subah QRing app kholo.</p></div></div>
+</div>
+<div class="note" id="sleepCompareNote" style="margin-top:12px">Ring ka pehla data aate hi dono neend yahi side-by-side compare hogi.</div></section>
 
 <section class="card clickable" id="dosha" onclick="openAyurveda()" title="Ayurveda page kholo"><h3>Your Dosha Today</h3><p class="mut">Based on sleep, HRV &amp; activity · traditional estimate</p>
 <div id="doshaRows"></div><div class="note" id="doshaNote">Data unavailable — HRV aane par dosha estimate banega.</div><button class="ayuBtn" type="button">🍃 Ayurveda Solution Dekho →</button></section>
@@ -161,7 +175,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="sol"><span>4</span><div><b>Khana halka, time par</b> — raat ka khana sone se 2–3 ghante pehle.</div></div>
 <div class="sol"><span>5</span><div><b>Roz 20–30 min walk</b> — tez nahi, regular. Ek din zyada, ek din zero nahi.</div></div>
 <div class="sol"><span>6</span><div><b>Slow saans 5 min</b> — sone se pehle, HRV aur neend dono sudhrenge.</div></div>
-<div class="sol"><span>7</span><div><b>Watch pehen ke sona</b> — data pura ayega, Doctor ka gyaan pakka hoga.</div></div></section>
+<div class="sol"><span>7</span><div><b>Ring pehen ke sona</b> — ring se sleep ayega; watch pehen sako toh HRV bhi pakka hoga.</div></div></section>
 <section class="card"><div class="secHead"><div><p class="eyebrow">AVOID</p><h3>Ye Galti Mat Karo</h3></div><span class="secNo">08</span></div>
 <div class="sol"><span>☕</span><div>Shaam ko chai/coffee — neend aur HRV dono girte hain.</div></div>
 <div class="sol"><span>📱</span><div>Bistar me phone — dimaag jaagta rehta hai, deep neend kam hoti hai.</div></div>
@@ -175,7 +189,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="note" style="margin-top:12px">Ye page tumhare Garmin data par wellness gyaan deta hai — ye asli doctor nahi hai aur medical diagnosis nahi karta. Data jo Garmin se nahi aaya, woh "Data unavailable" hi rahega, fake number nahi.</div></section>
 <p class="disclaimer">Wellness guidance hai, medical diagnosis nahi. Data jo Garmin se nahi aaya woh Data unavailable hi rahega.</p>
 </section>
-<footer id="foot">Nadi Ved · Asli Garmin data hi · v doctor-pro1</footer></div>
+<footer id="foot">Nadi Ved · Garmin + Ring sleep · v ring1</footer></div>
 
 <nav><a href="#today" onclick="closePages()"><b>❀</b>Today</a><a href="#doctor" onclick="openDoctor();return false"><b>🩺</b>Doctor</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#signal" onclick="closePages()"><b>∿</b>Rhythm</a><a href="#history" onclick="closePages()"><b>◷</b>History</a></nav>
 <script>
@@ -224,6 +238,39 @@ function renderAyurveda(d){
 }
 const hm=m=>m==null?'–':Math.floor(m/60)+'h '+String(Math.round(m%60)).padStart(2,'0')+'m';
 const avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
+let garminData=null, ringRecords=[], ringLatest=null;
+function normSleep(r){if(!r)return null;const dur=r.durationMin!=null?r.durationMin:r.sleepMinutes;
+ if(dur==null||!(dur>0))return null;
+ return {date:r.date||null,durationMin:dur,start:r.start||r.sleepStart||null,end:r.end||r.sleepEnd||null,
+  score:r.score!=null?r.score:r.sleepScore,
+  deepMin:r.deepMin!=null?r.deepMin:r.deepSleepMin,lightMin:r.lightMin!=null?r.lightMin:r.lightSleepMin,
+  remMin:r.remMin!=null?r.remMin:r.remSleepMin,awakeMin:r.awakeMin};}
+function sleepBlock(o){
+ if(!o)return '<p class="unavail">Data unavailable</p>';
+ const stages=[['Deep',o.deepMin],['Light',o.lightMin],['REM',o.remMin],['Awake',o.awakeMin]].filter(x=>x[1]!=null);
+ return '<div class="dur">'+hm(o.durationMin)+'</div>'
+  +'<p class="when">'+(o.date?o.date+'<br>':'')+((o.start||o.end)?(o.start||'–')+' – '+(o.end||'–')+'<br>':'')
+  +(o.score!=null?'Score '+Math.round(o.score)+'%':'Score data unavailable')+'</p>'
+  +(stages.length?'<div style="margin-top:8px">'+stages.map(x=>'<div class="stage"><span>'+x[0]+'</span><b>'+hm(x[1])+'</b></div>').join('')+'</div>'
+    :'<p class="unavail">Stages (Deep/REM) data unavailable</p>');}
+function compareNote(g,r){
+ if(!r)return 'Ring data abhi nahi aaya — aaj raat ring pehen ke so, subah QRing app kholo. Upar Garmin sleep asli data hai, ring me fake number nahi dikhega.';
+ if(!g)return 'Ring sleep aa gaya hai. Garmin sleep aate hi dono compare honge.';
+ if(g.date&&r.date&&g.date!==r.date)return 'Dono ki date alag hai (Garmin '+g.date+' · Ring '+r.date+') — ek hi raat dono pehnoge toh seedha compare hoga.';
+ const diff=Math.round(r.durationMin-g.durationMin);
+ if(diff===0)return 'Dono ne ek jitni neend dikhayi — '+hm(g.durationMin)+'. Superb, dono ek baat bol rahe hain.';
+ return 'Ring ne Garmin se '+hm(Math.abs(diff))+' '+(diff>0?'zyada':'kam')+' neend dikhayi. Dono device ka andaza thoda alag ho sakta hai — trend dekho, ek raat se faisla nahi.';}
+function renderSleepCompare(){
+ const g=garminData?normSleep(garminData):null;
+ if(garminData)$('gSleepBody').innerHTML=g?sleepBlock(g):'<p class="unavail">Data unavailable — watch pehen ke so, Garmin app sync karo.</p>';
+ $('rSleepBody').innerHTML=ringLatest?sleepBlock(ringLatest)
+  :'<p class="unavail"><b>Data unavailable</b><br>Ring pehen ke so, subah QRing app kholo — pehli raat ke baad yaha ring ki neend dikhegi.</p>';
+ $('sleepCompareNote').textContent=compareNote(g,ringLatest);}
+function renderHistory(){
+ if(!garminData)return;
+ const ringByDate={};ringRecords.forEach(r=>{if(r.date)ringByDate[r.date]=r;});
+ const hist=(garminData.history||[]).slice().reverse();
+ $('hist').innerHTML=hist.length?hist.map(x=>`<div class="row"><span>${x.date}</span><span>Garmin ${fmt(x.sleepScore,'%')} · ${x.sleepMinutes?hm(x.sleepMinutes):'–'}${ringByDate[x.date]?' · Ring '+hm(ringByDate[x.date].durationMin):''} · HRV ${fmt(x.hrvMs)}</span></div>`).join(''):'<p class="mut">Data unavailable</p>';}
 function renderHafta(d){
  const hist=(d.history||[]).filter(x=>x.date).slice().sort((a,b)=>a.date<b.date?-1:1);
  const latest=hist.length?new Date(hist[hist.length-1].date+'T00:00:00'):new Date();
@@ -273,6 +320,7 @@ function renderDoctor(d){
  const rows=[
   ['☾ Neend',sleep?hm(sleep)+' · score '+Math.round(score||0)+'%':'Data unavailable'],
   ['Sone–uthne ka time',(d.sleepStart||'–')+' – '+(d.sleepEnd||'–')],
+  ['◯ Ring Sleep',ringLatest?hm(ringLatest.durationMin)+' · '+(ringLatest.start||'–')+' – '+(ringLatest.end||'–')+' ('+ringLatest.date+')':'Data unavailable — ring pehen ke so'],
   ['♥ HRV',d.hrvMs!=null?Math.round(d.hrvMs)+' ms':'Data unavailable'],
   ['♡ Resting HR',d.restingHr!=null?Math.round(d.restingHr)+' bpm':'Data unavailable'],
   ['Stress',d.stress!=null?Math.round(d.stress):'Data unavailable'],
@@ -298,7 +346,7 @@ function renderDoctor(d){
  plan.push(solRow('🚶','<b>Shaam 20 min walk</b> — halki walk, neend gehri hogi.'));
  plan.push(solRow('🍲','<b>Halka garam khana</b> — raat ka khana sone se 2–3 ghante pehle, dopahar baad caffeine band.'));
  plan.push(solRow('🌬','<b>Slow saans 5 min</b> — sone se pehle, mann shaant hoga.'));
- plan.push(solRow('⌚','<b>Watch pehen ke so</b> — kal HRV/stress aayega, consult pakka hoga.'));
+ plan.push(solRow('◯','<b>Ring pehen ke so</b> — kal ring sleep ayega; watch bhi pehen sako toh HRV/stress pakka hoga.'));
  $('docPlan').innerHTML=plan.join('');
  const know=[];
  if(d.sleepMinutes!=null)know.push(solRow('☾', d.sleepMinutes<360?'<b>Neend bahut kam ('+hm(d.sleepMinutes)+')</b> — aaj HRV, mood, bhookh sab par asar padega. Aaj tez exercise nahi, jaldi sona hi dawa hai.':d.sleepMinutes<450?'<b>Neend thodi kam ('+hm(d.sleepMinutes)+')</b> — lakshya 7h30 se kam hai. 30–45 min jaldi so jao, farak dikhega.':'<b>Neend achhi ('+hm(d.sleepMinutes)+')</b> — body repair ka time mila. Same time par sona jaari rakho.'));
@@ -313,7 +361,7 @@ function renderDoctor(d){
  $('docKnowledge').innerHTML=know.join('');
 
 }
-fetch('data/garmin.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+fetch('data/garmin.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{garminData=d;
  $('sync').textContent='● Synced '+(d.syncedAt?new Date(d.syncedAt).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'');
  const rec=d.recovery; $('rec').textContent=fmt(rec); $('ring').style.setProperty('--p',rec||0);
  $('recLab').textContent=rec==null?'Data unavailable':rec>=70?'Good':rec>=50?'Theek':'Rest lo';
@@ -334,7 +382,13 @@ fetch('data/garmin.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  if(dosha)$('doshaNote').textContent='Traditional estimate hai, medical diagnosis nahi.';
  const hist=(d.history||[]).slice().reverse();
  $('signalText').textContent=hist.length<7?`Baseline ban raha hai — ${hist.length}/7 din. 7 din ke baad early signal pakka hoga.`:(d.illnessRisk?('Signal: '+d.illnessRisk):'Koi bada badlav nahi dikha.');
- $('hist').innerHTML=hist.length?hist.map(x=>`<div class="row"><span>${x.date}</span><span>Neend ${fmt(x.sleepScore,'%')} · ${x.sleepMinutes?Math.floor(x.sleepMinutes/60)+'h '+String(x.sleepMinutes%60).padStart(2,'0')+'m':'–'} · HRV ${fmt(x.hrvMs)}</span></div>`).join(''):'<p class="mut">Data unavailable</p>';
+ renderHistory(); renderSleepCompare();
  renderAyurveda(d); renderHafta(d); renderDoctor(d);
-}).catch(()=>{$('sync').textContent='Data unavailable';$('recTitle').textContent='Data load nahi hua.';});
+}).catch(()=>{$('sync').textContent='Data unavailable';$('recTitle').textContent='Data load nahi hua.';renderSleepCompare();});
+fetch('data/ring-sleep.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(rd=>{
+ ringRecords=(rd.records||[]).map(normSleep).filter(Boolean).sort((a,b)=>(a.date||'')<(b.date||'')?-1:1);
+ ringLatest=ringRecords.length?ringRecords[ringRecords.length-1]:null;
+ renderSleepCompare(); renderHistory();
+ if(garminData)renderDoctor(garminData);
+}).catch(()=>{ringRecords=[];ringLatest=null;renderSleepCompare();});
 </script></body></html>

@@ -1,0 +1,16 @@
+{
+  "source": "QRing via Apple Health",
+  "updatedAt": null,
+  "records": [],
+  "_schema": {
+    "date": "YYYY-MM-DD (wake date)",
+    "start": "HH:MM sleep start",
+    "end": "HH:MM wake time",
+    "durationMin": "total sleep minutes (number)",
+    "deepMin": "deep sleep minutes or null",
+    "lightMin": "light sleep minutes or null",
+    "remMin": "REM minutes or null",
+    "awakeMin": "awake minutes or null",
+    "score": "sleep score 0-100 or null"
+  }
+}
