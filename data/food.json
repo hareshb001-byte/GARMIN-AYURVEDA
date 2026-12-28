@@ -1,0 +1,17 @@
+{
+  "source": "Haresh khane ki photo bhejega, Muse photo dekh ke estimate karke yahan add karega",
+  "updatedAt": null,
+  "meals": [],
+  "_schema": {
+    "date": "YYYY-MM-DD (IST, jis din khaya)",
+    "time": "HH:MM 24-hour IST (photo aane ka time, ya Haresh jo bole)",
+    "meal": "Breakfast | Lunch | Dinner | Snack",
+    "items": "Photo me dikha khana, simple shabdon me (jaise: Dal, 2 roti, sabzi, salad)",
+    "kcal": "Photo se andaza calorie (number)",
+    "protein": "Protein gram andaza (number)",
+    "carbs": "Carbs gram andaza (number)",
+    "fat": "Fat gram andaza (number)",
+    "note": "Chhoti note ya khali string — andaza pakka lab number nahi hai",
+    "_rule": "Har photo = ek meal record meals array me add karo, purane record mat badlo. Fake khana kabhi mat dalo — sirf jo photo Haresh ne bheji usi ka estimate. Din ka target abhi set nahi hai, target invent mat karo. updatedAt IST time se update karo."
+  }
+}

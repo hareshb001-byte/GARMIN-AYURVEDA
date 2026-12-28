@@ -98,6 +98,26 @@ nav a{color:inherit;text-decoration:none}nav b{display:block;font-size:19px;colo
 .sigRow .dt{display:block;color:#7c8174;font-size:12px;margin-top:2px;line-height:1.45}
 .sigRow .vl{text-align:right;font-weight:700;color:#23483b;white-space:nowrap}
 .sigRow .vl small{display:block;color:#9a9e92;font-weight:600;font-size:11px;margin-top:2px}
+
+/* Khana Track — photo bhejo, Muse track karega */
+.foodBig{font-family:"Playfair Display",serif;font-size:52px;line-height:1.05;margin:8px 0 2px;color:#23483b}
+.foodBig small{font-size:17px;color:#7d9b76;font-weight:600}
+.foodMacros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.foodMacro{background:#fbf7ec;border:1px solid #eee7d8;border-radius:16px;padding:12px;text-align:center}
+.foodMacro b{font-family:"Playfair Display",serif;font-size:24px;display:block;color:#23483b}
+.foodMacro span{font-size:11px;letter-spacing:.08em;color:#7c8174;font-weight:700}
+.foodMeal{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #eee7d8}
+.foodMeal:last-child{border:0}
+.foodMeal .fic{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:linear-gradient(145deg,#f6e3c8,#eef2e8);display:grid;place-items:center;font-size:19px}
+.foodMeal .fbody{flex:1;min-width:0}
+.foodMeal .fname{font-weight:700;font-size:13.5px;color:#23483b}
+.foodMeal .fitems{color:#7c8174;font-size:12.5px;line-height:1.5;margin-top:2px}
+.foodMeal .fkcal{text-align:right;font-weight:800;color:#23483b;white-space:nowrap;font-size:14px}
+.foodMeal .fkcal small{display:block;color:#9a9e92;font-weight:600;font-size:11px;margin-top:2px}
+.foodEmpty{background:#fbf7ec;border:1.5px dashed #ddd2b8;border-radius:18px;padding:20px 16px;text-align:center;margin-top:14px}
+.foodEmpty .cam{font-size:34px}
+.foodEmpty b{display:block;font-family:"Playfair Display",serif;font-size:20px;font-weight:500;margin:8px 0 4px;color:#23483b}
+.foodEmpty p{color:#7c8174;font-size:13px;line-height:1.55}
 footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 </style></head><body><div class="wrap">
 <header class="top"><div class="brand"><svg viewBox="0 0 512 512" aria-label="Nadi Ved logo"><defs><linearGradient id="nvbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e3b33"/><stop offset=".55" stop-color="#17594a"/><stop offset="1" stop-color="#2f7d63"/></linearGradient><linearGradient id="nvring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d492"/><stop offset="1" stop-color="#d9a94f"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#nvbg)"/><circle cx="256" cy="256" r="172" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="26"/><path d="M256 84a172 172 0 1 1-121.6 50.4" fill="none" stroke="url(#nvring)" stroke-width="26" stroke-linecap="round"/><circle cx="134" cy="134" r="20" fill="#f2d492"/><circle cx="134" cy="134" r="8" fill="#0e3b33"/><g fill="#fffaf0"><path d="M256 150c34 44 34 96 0 142-34-46-34-98 0-142Z"/><path opacity=".92" d="M160 198c52 8 88 40 100 98-56-2-92-36-100-98Z"/><path opacity=".92" d="M352 198c-52 8-88 40-100 98 56-2 92-36 100-98Z"/></g><path d="M142 326h62l24-42 38 78 28-36h76" fill="none" stroke="#f2d492" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M176 384c48 24 112 24 160 0" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="14" stroke-linecap="round"/></svg><div><b>NADI <span>VED</span></b><small>AYURVEDA • GARMIN + RING</small></div></div>
@@ -128,6 +148,11 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="tline" id="bedTimeline"></div>
 <div class="note" id="debtNote" style="margin-top:14px">Sleep debt load ho raha hai…</div>
 <p class="mut" style="margin-top:10px;font-size:11.5px">Wellness estimate hai, medical dawa nahi — body jaisa bole waisa suno.</p></section>
+
+
+<section class="card" id="khana"><p class="eyebrow">🍽 KHANA TRACK</p><h3 style="margin-top:4px">Aaj Ka Khana</h3>
+<div id="foodBody"><p class="mut" style="margin-top:8px">Khana load ho raha hai…</p></div>
+<p class="mut" style="margin-top:12px;font-size:11.5px">Photo se andaza hai, pakka lab number nahi — plate me jitna dikha utna gina hai.</p></section>
 
 <section class="card clickable" id="dosha" onclick="openAyurveda()" title="Ayurveda page kholo"><h3>Your Dosha Today</h3><p class="mut">Based on sleep, HRV &amp; activity · traditional estimate</p>
 <div id="doshaRows"></div><div class="note" id="doshaNote">Data unavailable — HRV aane par dosha estimate banega.</div><button class="ayuBtn" type="button">🍃 Ayurveda Solution Dekho →</button></section>
@@ -224,7 +249,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="note" style="margin-top:12px">Ye page tumhare Garmin data par wellness gyaan deta hai — ye asli doctor nahi hai aur medical diagnosis nahi karta. Data jo Garmin se nahi aaya, woh "Data unavailable" hi rahega, fake number nahi.</div></section>
 <p class="disclaimer">Wellness guidance hai, medical diagnosis nahi. Data jo Garmin se nahi aaya woh Data unavailable hi rahega.</p>
 </section>
-<footer id="foot">Nadi Ved · Garmin + Ring sleep · v signal1</footer></div>
+<footer id="foot">Nadi Ved · Garmin + Ring sleep · v khana1</footer></div>
 
 <nav><a href="#today" onclick="closePages()"><b>❀</b>Today</a><a href="#doctor" onclick="openDoctor();return false"><b>🩺</b>Doctor</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#signal" onclick="closePages()"><b>∿</b>Rhythm</a><a href="#history" onclick="closePages()"><b>◷</b>History</a></nav>
 <script>
@@ -505,6 +530,30 @@ fetch('data/garmin.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.
  [renderHistory,renderSleepCompare].forEach(f=>{try{f();}catch(e){}});
  [renderAyurveda,renderHafta,renderDoctor,renderSleepPlan,renderSignal].forEach(f=>{try{f(d);}catch(e){}});
 }).catch(()=>{if(!garminData){$('sync').textContent='Data unavailable';$('recTitle').textContent='Data load nahi hua.';}renderSleepCompare();});
+
+function escHtml(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderFood(meals){
+ const el=$('foodBody'); if(!el)return;
+ const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+ const all=(Array.isArray(meals)?meals:[]).filter(m=>m&&m.date);
+ const todays=all.filter(m=>m.date===today);
+ const mealIcon={'Breakfast':'🌅','Lunch':'☀️','Dinner':'🌙','Snack':'🍎'};
+ if(!todays.length){
+  const last=all.length?all.slice().sort((a,b)=>(a.date+a.time)<(b.date+b.time)?1:-1)[0]:null;
+  el.innerHTML='<div class="foodEmpty"><div class="cam">📸</div><b>Khane ki photo bhejo</b><p>Bas photo chat me bhej do — main calorie aur protein track karke yahan jod dunga. Aur kuch likhne ki jarurat nahi.</p></div>'
+   +(last?'<p class="mut" style="margin-top:12px">Aakhri khana: '+escHtml(last.date)+' · '+escHtml(last.meal||'')+' · '+Math.round(last.kcal||0)+' kcal</p>':'');
+  return;
+ }
+ const sum=k=>todays.reduce((a,m)=>a+(Number(m[k])||0),0);
+ const kcal=sum('kcal'),pro=sum('protein'),carb=sum('carbs'),fat=sum('fat');
+ const rows=todays.slice().sort((a,b)=>(a.time||'')<(b.time||'')?-1:1).map(m=>
+  '<div class="foodMeal"><div class="fic">'+(mealIcon[m.meal]||'🍽')+'</div><div class="fbody"><div class="fname">'+escHtml(m.meal||'Khana')+(m.time?' · '+escHtml(m.time):'')+'</div><div class="fitems">'+escHtml(m.items||'')+(m.note?'<br>'+escHtml(m.note):'')+'</div></div><div class="fkcal">'+Math.round(m.kcal||0)+' kcal<small>Protein '+Math.round(m.protein||0)+'g</small></div></div>').join('');
+ el.innerHTML='<div class="foodBig">'+Math.round(kcal).toLocaleString('en-IN')+' <small>kcal aaj khaya</small></div>'
+  +'<p class="mut">'+todays.length+' meal track hua aaj · photo se andaza</p>'
+  +'<div class="foodMacros"><div class="foodMacro"><b>'+Math.round(pro)+'g</b><span>PROTEIN</span></div><div class="foodMacro"><b>'+Math.round(carb)+'g</b><span>CARBS</span></div><div class="foodMacro"><b>'+Math.round(fat)+'g</b><span>FAT</span></div></div>'
+  +'<div style="margin-top:8px">'+rows+'</div>';
+}
+fetch('data/food.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(fd=>{renderFood(fd.meals||[]);}).catch(()=>{renderFood([]);});
 fetch('data/ring-sleep.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(rd=>{
  const byDate={};(rd.records||[]).map(normSleep).filter(Boolean).forEach(r=>{if(r.date)byDate[r.date]=r;});
  ringRecords=Object.values(byDate).sort((a,b)=>(a.date||'')<(b.date||'')?-1:1);
