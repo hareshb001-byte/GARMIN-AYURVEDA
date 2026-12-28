@@ -2,8 +2,8 @@
   "source": "garmin-personal-api",
   "device": "Garmin Forerunner 165",
   "date": "2026-12-28",
-  "syncedAt": "2026-12-28T17:37+05:30",
-  "lastSyncAttemptAt": "2026-12-28T17:37+05:30",
+  "syncedAt": "2026-12-28T19:04+05:30",
+  "lastSyncAttemptAt": "2026-12-28T19:04+05:30",
   "dataDate": "2026-12-28",
   "hrvMs": 60.0,
   "breathPerMin": 14.0,
@@ -2046,5 +2046,5 @@
     }
   },
   "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = traditional interpretation, medical diagnosis nahi. Jo data nahi mila woh null hai — fake number kabhi nahi.",
-  "dataNote": "Data 2026-12-28 ka hai; aakhri sync try 2026-12-28T17:37+05:30."
+  "dataNote": "Data 2026-12-28 ka hai; aakhri sync try 2026-12-28T19:04+05:30."
 }
