@@ -11,6 +11,7 @@
     "lightMin": "light sleep minutes or null",
     "remMin": "REM minutes or null",
     "awakeMin": "awake minutes or null",
-    "score": "sleep score 0-100 or null"
+    "score": "sleep score 0-100 or null",
+    "_rule": "Ek date = ek ring record. Ye file Garmin data (data/garmin.json) se bilkul alag hai — dono pehen ke soye toh dono ka sleep alag-alag save hoga, koi overwrite nahi. Naya record records array me date ke hisaab se add karo, purani date ka record sirf usi date ke naye asli data se badlo."
   }
 }

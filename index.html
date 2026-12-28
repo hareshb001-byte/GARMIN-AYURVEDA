@@ -91,7 +91,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <section class="card mini"><div class="lab"><span class="ic">♡</span>Heart Rate</div><div class="big"><span id="hr">–</span><small> bpm</small></div><p class="mut" id="hrSub">Resting · Data unavailable</p></section>
 </div>
 
-<section class="card" id="sleepCompare"><h3>☾ Dono Sleep</h3><p class="mut">Garmin watch aur QRing ring — dono ka data alag-alag, mila hua nahi</p>
+<section class="card" id="sleepCompare"><h3>☾ Dono Sleep</h3><p class="mut">Watch + ring dono pehno toh dono ka data ayega — alag-alag save, ek dusre ko overwrite nahi karega</p>
 <div class="sleepGrid">
 <div class="sleepSrc"><p class="eyebrow">⌚ GARMIN SLEEP</p><div id="gSleepBody"><p class="unavail">Data load ho raha hai…</p></div></div>
 <div class="sleepSrc"><p class="eyebrow">◯ RING SLEEP · QRING</p><div id="rSleepBody"><p class="unavail">Data unavailable — ring pehen ke so, subah QRing app kholo.</p></div></div>
@@ -189,7 +189,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="note" style="margin-top:12px">Ye page tumhare Garmin data par wellness gyaan deta hai — ye asli doctor nahi hai aur medical diagnosis nahi karta. Data jo Garmin se nahi aaya, woh "Data unavailable" hi rahega, fake number nahi.</div></section>
 <p class="disclaimer">Wellness guidance hai, medical diagnosis nahi. Data jo Garmin se nahi aaya woh Data unavailable hi rahega.</p>
 </section>
-<footer id="foot">Nadi Ved · Garmin + Ring sleep · v ring1</footer></div>
+<footer id="foot">Nadi Ved · Garmin + Ring sleep · v ring2</footer></div>
 
 <nav><a href="#today" onclick="closePages()"><b>❀</b>Today</a><a href="#doctor" onclick="openDoctor();return false"><b>🩺</b>Doctor</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#signal" onclick="closePages()"><b>∿</b>Rhythm</a><a href="#history" onclick="closePages()"><b>◷</b>History</a></nav>
 <script>
@@ -267,40 +267,15 @@ function renderSleepCompare(){
   :'<p class="unavail"><b>Data unavailable</b><br>Ring pehen ke so, subah QRing app kholo — pehli raat ke baad yaha ring ki neend dikhegi.</p>';
  $('sleepCompareNote').textContent=compareNote(g,ringLatest);}
 function renderHistory(){
- if(!garminData)return;
  const ringByDate={};ringRecords.forEach(r=>{if(r.date)ringByDate[r.date]=r;});
- const hist=(garminData.history||[]).slice().reverse();
- $('hist').innerHTML=hist.length?hist.map(x=>`<div class="row"><span>${x.date}</span><span>Garmin ${fmt(x.sleepScore,'%')} · ${x.sleepMinutes?hm(x.sleepMinutes):'–'}${ringByDate[x.date]?' · Ring '+hm(ringByDate[x.date].durationMin):''} · HRV ${fmt(x.hrvMs)}</span></div>`).join(''):'<p class="mut">Data unavailable</p>';}
-function renderHafta(d){
- const hist=(d.history||[]).filter(x=>x.date).slice().sort((a,b)=>a.date<b.date?-1:1);
- const latest=hist.length?new Date(hist[hist.length-1].date+'T00:00:00'):new Date();
- const week=hist.filter(x=>{const t=new Date(x.date+'T00:00:00');return (latest-t)/864e5>=0&&(latest-t)/864e5<7;});
- const sleeps=week.map(x=>x.sleepMinutes).filter(v=>v!=null);
- const scores=week.map(x=>x.sleepScore).filter(v=>v!=null);
- const hrvs=week.map(x=>x.hrvMs).filter(v=>v!=null);
- const steps=week.map(x=>x.steps).filter(v=>v!=null);
- const goal=450, goalDays=sleeps.filter(v=>v>=goal).length;
- $('haftaSub').textContent='Pichhle 7 din · '+week.length+'/7 din ka asli data'+(week.length<7?' · roz sync se bharta jayega':'');
- const rows=[
-  ['☾ Neend average',sleeps.length?hm(avg(sleeps)):'Data unavailable'],
-  ['Neend score average',scores.length?Math.round(avg(scores))+'%':'Data unavailable'],
-  ['Sabse achhi neend',sleeps.length?hm(Math.max(...sleeps)):'Data unavailable'],
-  ['Sabse kam neend',sleeps.length?hm(Math.min(...sleeps)):'Data unavailable'],
-  ['♥ HRV average',hrvs.length?Math.round(avg(hrvs))+' ms':'Data unavailable'],
-  ['👣 Steps average',steps.length?Math.round(avg(steps)).toLocaleString('en-IN'):'Data unavailable'],
-  ['🎯 Lakshya pura',sleeps.length?goalDays+'/'+sleeps.length+' din':'Data unavailable']
- ];
- $('haftaBody').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')
-  +(sleeps.length&&avg(sleeps)<goal?`<div class="note" style="margin-top:12px">Hafta ki neend lakshya se kam hai — roz ${hm(goal-avg(sleeps))} zyada sona hai. Aaj 10:30 so jao.</div>`:'')
-  +(sleeps.length&&avg(sleeps)>=goal?`<div class="note" style="margin-top:12px">Superb bhai — hafta ki neend lakshya par hai. Same routine rakho.</div>`:'');
- const today=d.sleepMinutes;
- $('lakToday').textContent=today==null?'–':hm(today);
- $('lakBar').style.width=today==null?'0':Math.min(100,today/goal*100)+'%';
- $('lakText').textContent=today==null?'Aaj ki neend data unavailable — sync ke baad dikhega.'
-  :today>=goal?'🎯 Aaj lakshya pura ho gaya bhai. Superb!'
-  :'Aaj lakshya se '+hm(goal-today)+' kam hai ('+Math.round(today/goal*100)+'% pura). Aaj raat 10:30 so jao, 6:00 utho — lakshya pura.';
- $('lakWeek').textContent=sleeps.length?('Is hafte lakshya pura: '+goalDays+'/'+sleeps.length+' din · hafta average '+hm(avg(sleeps))):'Is hafte ka neend data abhi nahi aaya.';
-}
+ const gByDate={};((garminData&&garminData.history)||[]).forEach(x=>{if(x.date)gByDate[x.date]=x;});
+ const dates=[...new Set([...Object.keys(gByDate),...Object.keys(ringByDate)])].sort().reverse();
+ if(!dates.length){if(garminData)$('hist').innerHTML='<p class="mut">Data unavailable</p>';return;}
+ $('hist').innerHTML=dates.map(dt=>{const x=gByDate[dt],r=ringByDate[dt];
+  const g=x?('Garmin '+(x.sleepMinutes?hm(x.sleepMinutes):'–')):'Garmin –';
+  const rr=r?('Ring '+hm(r.durationMin)):'Ring –';
+  const diff=(x&&x.sleepMinutes&&r)?' · farak '+hm(Math.abs(Math.round(r.durationMin-x.sleepMinutes))):'';
+  return `<div class="row"><span>${dt}</span><span>${g} · ${rr}${diff}${x?' · HRV '+fmt(x.hrvMs):''}</span></div>`;}).join('');}
 function renderDoctor(d){
  const hist=(d.history||[]).filter(x=>x.date);
  const sleep=d.sleepMinutes, score=d.sleepScore;
@@ -386,7 +361,8 @@ fetch('data/garmin.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{garminDa
  renderAyurveda(d); renderHafta(d); renderDoctor(d);
 }).catch(()=>{$('sync').textContent='Data unavailable';$('recTitle').textContent='Data load nahi hua.';renderSleepCompare();});
 fetch('data/ring-sleep.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(rd=>{
- ringRecords=(rd.records||[]).map(normSleep).filter(Boolean).sort((a,b)=>(a.date||'')<(b.date||'')?-1:1);
+ const byDate={};(rd.records||[]).map(normSleep).filter(Boolean).forEach(r=>{if(r.date)byDate[r.date]=r;});
+ ringRecords=Object.values(byDate).sort((a,b)=>(a.date||'')<(b.date||'')?-1:1);
  ringLatest=ringRecords.length?ringRecords[ringRecords.length-1]:null;
  renderSleepCompare(); renderHistory();
  if(garminData)renderDoctor(garminData);
