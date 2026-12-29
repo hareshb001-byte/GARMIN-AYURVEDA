@@ -2,8 +2,8 @@
   "source": "garmin-personal-api",
   "device": "Garmin Forerunner 165",
   "date": "2026-12-28",
-  "syncedAt": "2026-12-29T23:32+05:30",
-  "lastSyncAttemptAt": "2026-12-29T23:32+05:30",
+  "syncedAt": "2026-12-30T00:53+05:30",
+  "lastSyncAttemptAt": "2026-12-30T00:53+05:30",
   "dataDate": "2026-12-28",
   "hrvMs": 60.0,
   "breathPerMin": 14.0,
@@ -1911,31 +1911,31 @@
       "auraScore": 80.5
     },
     "30": {
-      "daysCollected": 32,
+      "daysCollected": 33,
       "daysNeeded": 14,
       "windowDays": 45,
       "ready": true,
       "hrvMs": 60.0,
       "breathPerMin": 14.0,
-      "restingHr": 68.0,
+      "restingHr": 67.5,
       "sleepScore": 65.0,
       "recovery": 75,
       "auraScore": 76
     },
     "90": {
-      "daysCollected": 32,
+      "daysCollected": 33,
       "daysNeeded": 30,
       "windowDays": 120,
       "ready": true,
       "hrvMs": 60.0,
       "breathPerMin": 14.0,
-      "restingHr": 68.0,
+      "restingHr": 67.5,
       "sleepScore": 65.0,
       "recovery": 75,
       "auraScore": 76
     },
     "anomaly": {
-      "ready": true,
+      "ready": false,
       "flags": []
     }
   },
@@ -2070,5 +2070,5 @@
     }
   },
   "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = traditional interpretation, medical diagnosis nahi. Jo data nahi mila woh null hai — fake number kabhi nahi.",
-  "dataNote": "Data 2026-12-28 ka hai, aaj (2026-12-29) ka naya poora din Garmin se nahi aaya. Watch ko Garmin app se sync karo; agle auto sync (subah 7 / shaam 7 IST) mein naya data ayega."
+  "dataNote": "Data 2026-12-28 ka hai, aaj (2026-12-30) ka naya poora din Garmin se nahi aaya. Watch ko Garmin app se sync karo; agle auto sync (subah 7 / shaam 7 IST) mein naya data ayega."
 }
