@@ -2,8 +2,8 @@
   "source": "garmin-personal-api",
   "device": "Garmin Forerunner 165",
   "date": "2026-12-28",
-  "syncedAt": "2026-12-30T19:48+05:30",
-  "lastSyncAttemptAt": "2026-12-30T19:48+05:30",
+  "syncedAt": "2026-12-30T20:43+05:30",
+  "lastSyncAttemptAt": "2026-12-30T20:43+05:30",
   "dataDate": "2026-12-28",
   "hrvMs": 60.0,
   "breathPerMin": 14.0,
@@ -1878,11 +1878,11 @@
       "hrvMs": null,
       "breathPerMin": null,
       "restingHr": 73.0,
-      "stress": null,
-      "bodyBattery": 78.0,
+      "stress": 58.0,
+      "bodyBattery": 30.0,
       "sleepScore": null,
       "sleepMinutes": null,
-      "steps": 119,
+      "steps": 3595,
       "spo2": null,
       "hrvBaselineLow": null,
       "hrvBaselineUpper": null,
@@ -1901,7 +1901,7 @@
       "moderateIntensityMinutes": 0.0,
       "vigorousIntensityMinutes": 0.0,
       "intensityMinutes": 0,
-      "dailyDistanceKm": 0.1,
+      "dailyDistanceKm": 2.86,
       "floorsAscended": null,
       "exercises": [],
       "recovery": null,
@@ -1919,7 +1919,6 @@
         "missing": [
           "hrvMs",
           "breathPerMin",
-          "stress",
           "sleepScore"
         ],
         "method": "Core Garmin signal missing hai"
@@ -2055,7 +2054,7 @@
         "recoveryAvg": 79,
         "hrvAvg": 62,
         "sleepAvg": 70,
-        "stressAvg": 38
+        "stressAvg": 41
       },
       "30": {
         "days": 30,
