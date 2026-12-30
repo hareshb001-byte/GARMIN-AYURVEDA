@@ -2,8 +2,8 @@
   "source": "garmin-personal-api",
   "device": "Garmin Forerunner 165",
   "date": "2026-12-28",
-  "syncedAt": "2026-12-30T22:38+05:30",
-  "lastSyncAttemptAt": "2026-12-30T22:38+05:30",
+  "syncedAt": "2026-12-31T00:50+05:30",
+  "lastSyncAttemptAt": "2026-12-31T00:50+05:30",
   "dataDate": "2026-12-28",
   "hrvMs": 60.0,
   "breathPerMin": 14.0,
@@ -1878,11 +1878,11 @@
       "hrvMs": null,
       "breathPerMin": null,
       "restingHr": 73.0,
-      "stress": 58.0,
-      "bodyBattery": 30.0,
+      "stress": 57.0,
+      "bodyBattery": 27.0,
       "sleepScore": null,
       "sleepMinutes": null,
-      "steps": 3595,
+      "steps": 4142,
       "spo2": null,
       "hrvBaselineLow": null,
       "hrvBaselineUpper": null,
@@ -1901,7 +1901,7 @@
       "moderateIntensityMinutes": 0.0,
       "vigorousIntensityMinutes": 0.0,
       "intensityMinutes": 0,
-      "dailyDistanceKm": 2.86,
+      "dailyDistanceKm": 3.3,
       "floorsAscended": null,
       "exercises": [],
       "recovery": null,
@@ -1923,12 +1923,66 @@
         ],
         "method": "Core Garmin signal missing hai"
       }
+    },
+    {
+      "date": "2026-12-31",
+      "hrvMs": null,
+      "breathPerMin": null,
+      "restingHr": null,
+      "stress": null,
+      "bodyBattery": null,
+      "sleepScore": null,
+      "sleepMinutes": null,
+      "steps": null,
+      "spo2": null,
+      "hrvBaselineLow": null,
+      "hrvBaselineUpper": null,
+      "sleepStart": null,
+      "sleepEnd": null,
+      "sleepStartMin": null,
+      "sleepEndMin": null,
+      "deepSleepMin": null,
+      "lightSleepMin": null,
+      "remSleepMin": null,
+      "awakeMin": null,
+      "sleepStageTotalMin": null,
+      "sleepStageCoveragePct": null,
+      "sleepStageQuality": "Data unavailable",
+      "activeCalories": null,
+      "moderateIntensityMinutes": 0.0,
+      "vigorousIntensityMinutes": 0.0,
+      "intensityMinutes": 0,
+      "dailyDistanceKm": null,
+      "floorsAscended": null,
+      "exercises": [],
+      "recovery": null,
+      "auraScore": null,
+      "naadiScore": null,
+      "strain": null,
+      "chandra": null,
+      "surya": null,
+      "dominant": null,
+      "dosha": null,
+      "illnessRisk": null,
+      "scoreMeta": {
+        "confidence": "Data unavailable",
+        "baselineDays": 0,
+        "missing": [
+          "hrvMs",
+          "breathPerMin",
+          "restingHr",
+          "stress",
+          "bodyBattery",
+          "sleepScore"
+        ],
+        "method": "Core Garmin signal missing hai"
+      }
     }
   ],
   "historyMeta": {
-    "savedDays": 34,
+    "savedDays": 35,
     "firstDate": "2026-11-27",
-    "lastDate": "2026-12-30",
+    "lastDate": "2026-12-31",
     "autoSave": "Roz subah 7 + shaam 7 baje IST auto sync; har date ka data history mein save hota hai (365 din)."
   },
   "activities": [],
@@ -1962,25 +2016,25 @@
       "auraScore": 80.5
     },
     "30": {
-      "daysCollected": 33,
+      "daysCollected": 34,
       "daysNeeded": 14,
       "windowDays": 45,
       "ready": true,
       "hrvMs": 60.0,
       "breathPerMin": 14.0,
-      "restingHr": 67.5,
+      "restingHr": 68.0,
       "sleepScore": 65.0,
       "recovery": 75,
       "auraScore": 76
     },
     "90": {
-      "daysCollected": 33,
+      "daysCollected": 34,
       "daysNeeded": 30,
       "windowDays": 120,
       "ready": true,
       "hrvMs": 60.0,
       "breathPerMin": 14.0,
-      "restingHr": 67.5,
+      "restingHr": 68.0,
       "sleepScore": 65.0,
       "recovery": 75,
       "auraScore": 76
@@ -2054,17 +2108,17 @@
         "recoveryAvg": 79,
         "hrvAvg": 62,
         "sleepAvg": 70,
-        "stressAvg": 41
+        "stressAvg": 40
       },
       "30": {
         "days": 30,
         "recoveryAvg": 73,
         "hrvAvg": 57,
         "sleepAvg": 69,
-        "stressAvg": 45
+        "stressAvg": 46
       },
       "90": {
-        "days": 34,
+        "days": 35,
         "recoveryAvg": 73,
         "hrvAvg": 57,
         "sleepAvg": 69,
@@ -2121,5 +2175,5 @@
     }
   },
   "note": "Measured = Garmin sensor data. Aura/Naadi/Chandra-Surya = traditional interpretation, medical diagnosis nahi. Jo data nahi mila woh null hai — fake number kabhi nahi.",
-  "dataNote": "Data 2026-12-28 ka hai, aaj (2026-12-30) ka naya poora din Garmin se nahi aaya. Watch ko Garmin app se sync karo; agle auto sync (subah 7 / shaam 7 IST) mein naya data ayega."
+  "dataNote": "Data 2026-12-28 ka hai, aaj (2026-12-31) ka naya poora din Garmin se nahi aaya. Watch ko Garmin app se sync karo; agle auto sync (subah 7 / shaam 7 IST) mein naya data ayega."
 }
