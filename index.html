@@ -141,7 +141,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="sigRows" id="sigRows"></div>
 <p class="mut" style="margin-top:10px;font-size:11.5px" id="sigNote">Wellness estimate hai, medical diagnosis nahi — takleef lage toh asli doctor ko dikhao.</p></section>
 
-<section class="card clickable" id="doctorCard" onclick="openDoctor()"><h3>🩺 Nadi Ved Doctor</h3><p class="mut" id="docTeaser">Pura Garmin data dekh kar aaj ka gyaan — tap karo</p><button class="ayuBtn" type="button">Doctor Consult Dekho →</button></section>
+<section class="card clickable" id="doctorCard" onclick="openDoctor()"><h3>🩺 Nadi Ved Doctor</h3><p class="mut" id="docTeaser">Ring sleep + pura Garmin data dekh kar aaj ka gyaan — tap karo</p><button class="ayuBtn" type="button">Doctor Consult Dekho →</button></section>
 
 <section class="card" id="hafta"><h3>📅 Hafta Report</h3><p class="mut" id="haftaSub">Pichhle 7 din · asli Garmin data se</p><div id="haftaBody"><p class="mut">Data load ho raha hai…</p></div></section>
 
@@ -184,7 +184,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 </section>
 <section id="doctor" class="hidden">
 <button class="back" type="button" onclick="closePages()">← Wapas Today</button>
-<div class="docHero"><p class="eyebrow">NADI VED · HEALTH CONSULT</p><h1>Nadi Ved Doctor</h1><p>Pura Garmin data dekh kar aaj ka saaf verdict, wajah aur simple plan — bina faltu gyaan.</p><div class="docMeta"><span>Garmin data based</span><span>Wellness guidance</span><span>Auto updated</span></div></div>
+<div class="docHero"><p class="eyebrow">NADI VED · HEALTH CONSULT</p><h1>Nadi Ved Doctor</h1><p>Ring sleep (main) + pura Garmin data dekh kar aaj ka saaf verdict, wajah aur simple plan — bina faltu gyaan.</p><div class="docMeta"><span>Ring sleep main</span><span>Garmin data</span><span>Wellness guidance</span><span>Auto updated</span></div></div>
 <section class="card verdict"><p class="eyebrow">DOCTOR KA VERDICT · AAJ</p>
 <h3 id="docTitle" style="margin-top:6px">Data load ho raha hai…</h3>
 <p class="mut" id="docVerdict"></p><div id="docTags" style="margin-top:10px"></div></section>
@@ -213,7 +213,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="sol"><span>4</span><div><b>Khana halka, time par</b> — raat ka khana sone se 2–3 ghante pehle.</div></div>
 <div class="sol"><span>5</span><div><b>Roz 20–30 min walk</b> — tez nahi, regular. Ek din zyada, ek din zero nahi.</div></div>
 <div class="sol"><span>6</span><div><b>Slow saans 5 min</b> — sone se pehle, HRV aur neend dono sudhrenge.</div></div>
-<div class="sol"><span>7</span><div><b>Ring pehen ke sona</b> — ring se sleep ayega; watch pehen sako toh HRV bhi pakka hoga.</div></div></section>
+<div class="sol"><span>7</span><div><b>Ring pehen ke sona</b> — ring hi main hai neend ke liye; din me watch pehno HRV/stress ke liye.</div></div></section>
 <section class="card"><div class="secHead"><div><p class="eyebrow">AVOID</p><h3>Ye Galti Mat Karo</h3></div><span class="secNo">08</span></div>
 <div class="sol"><span>☕</span><div>Shaam ko chai/coffee — neend aur HRV dono girte hain.</div></div>
 <div class="sol"><span>📱</span><div>Bistar me phone — dimaag jaagta rehta hai, deep neend kam hoti hai.</div></div>
@@ -224,10 +224,10 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="sol"><span>⚠️</span><div>Seene me dard, saans phoolna, behoshi jaisa lage — turant doctor / hospital.</div></div>
 <div class="sol"><span>🌡</span><div>Bukhar 2 din se zyada, ya SpO2 baar-baar 94% se neeche — doctor ko dikhao.</div></div>
 <div class="sol"><span>☾</span><div>Neend 1 hafte se roz 5 ghante se kam — doctor se baat karo.</div></div>
-<div class="note" style="margin-top:12px">Ye page tumhare Garmin data par wellness gyaan deta hai — ye asli doctor nahi hai aur medical diagnosis nahi karta. Data jo Garmin se nahi aaya, woh "Data unavailable" hi rahega, fake number nahi.</div></section>
-<p class="disclaimer">Wellness guidance hai, medical diagnosis nahi. Data jo Garmin se nahi aaya woh Data unavailable hi rahega.</p>
+<div class="note" style="margin-top:12px">Ye page tumhare ring sleep + Garmin data par wellness gyaan deta hai — ye asli doctor nahi hai aur medical diagnosis nahi karta. Data jo nahi aaya, woh "Data unavailable" hi rahega, fake number nahi.</div></section>
+<p class="disclaimer">Wellness guidance hai, medical diagnosis nahi. Data jo nahi aaya woh Data unavailable hi rahega.</p>
 </section>
-<footer id="foot">Nadi Ved · Garmin + Ring sleep · v khana0</footer></div>
+<footer id="foot">Nadi Ved · Garmin + Ring sleep · v doctor-ring1</footer></div>
 
 <nav><a href="#today" onclick="closePages()"><b>❀</b>Today</a><a href="#doctor" onclick="openDoctor();return false"><b>🩺</b>Doctor</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#signal" onclick="closePages()"><b>∿</b>Rhythm</a><a href="#history" onclick="closePages()"><b>◷</b>History</a></nav>
 <script>
@@ -315,64 +315,83 @@ function renderHistory(){
   const diff=(x&&x.sleepMinutes&&r)?' · farak '+hm(Math.abs(Math.round(r.durationMin-x.sleepMinutes))):'';
   return `<div class="row"><span>${dt}</span><span>${g} · ${rr}${diff}${x?' · HRV '+fmt(x.hrvMs):''}</span></div>`;}).join('');}
 function renderDoctor(d){
- const hist=(d.history||[]).filter(x=>x.date);
- const sleep=d.sleepMinutes, score=d.sleepScore;
+ const hist=(d.history||[]).filter(x=>x.date).slice().sort((a,b)=>a.date<b.date?1:-1);
+ const dd=d.dataDate||d.date;
+ if(dd&&!hist.some(x=>x.date===dd))hist.unshift(Object.assign({date:dd},d));
+ const mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const df=dt=>{if(!dt)return '';const a=String(dt).slice(0,10).split('-');return a.length===3?(+a[2])+' '+mon[(+a[1])-1]+' '+a[0]:dt;};
+ const age=dt=>{if(!dt)return 999;const t=new Date(String(dt).slice(0,10)+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((n-t)/864e5);};
+ const latest=key=>{for(const x of hist){if(x[key]!=null&&x[key]!==''&&!(key==='steps'&&!(x[key]>0)))return{v:x[key],date:x.date};}return null;};
+ const ring=ringLatest?normSleep(ringLatest):null;
+ const gSleepRec=hist.find(x=>x.sleepMinutes!=null&&x.sleepMinutes>0);
+ const gSleep=gSleepRec?normSleep(gSleepRec):null;
+ const main=ring||gSleep, mainSrc=ring?'Ring Sleep (QRing)':'Garmin Sleep';
+ const sleep=main?main.durationMin:null, score=main?main.score:null;
+ const hrv=latest('hrvMs'),rhr=latest('restingHr'),stress=latest('stress'),bb=latest('bodyBattery'),
+       steps=latest('steps'),breath=latest('breathPerMin'),spo2=latest('spo2'),rec=latest('recovery');
  let title,verdict;
- if(sleep!=null&&sleep<360){title='Aaj sabse badi dawa: neend';verdict='Doctor ne pura data dekha — neend sirf '+hm(sleep)+' (score '+Math.round(score||0)+'%) hai, lakshya 7h 30m se '+hm(450-sleep)+' kam. Baaki sab baad me, aaj raat jaldi sona hi ilaaj hai.';}
- else if(sleep!=null&&sleep<450){title='Neend thodi kam, body theek hai';verdict='Neend '+hm(sleep)+' hai, lakshya se '+hm(450-sleep)+' kam. Aaj time par so jao, kal fresh uthoge.';}
- else if(sleep!=null){title='Superb bhai, body sahi track par hai';verdict='Neend '+hm(sleep)+' lakshya par hai. Same routine rakho, yahi growth hai.';}
- else{title='Data adhura hai';verdict='Aaj ka neend data Garmin se nahi aaya. Watch pehen ke so, subah sync ke baad pura consult milega.';}
- if(d.hrvMs==null)verdict+=' HRV/stress/steps abhi Garmin se nahi aaye — woh aate hi consult aur pakka hoga.';
+ if(sleep!=null&&sleep<360){title='Aaj sabse badi dawa: neend';verdict='Doctor ne saab data dekha — '+mainSrc+' me neend sirf '+hm(sleep)+(score!=null?' (score '+Math.round(score)+'%)':'')+', lakshya 7h 30m se '+hm(450-sleep)+' kam. Baaki sab baad me, aaj raat ring pehen ke jaldi sona hi ilaaj hai.';}
+ else if(sleep!=null&&sleep<450){title='Neend thodi kam, body theek hai';verdict=mainSrc+' me neend '+hm(sleep)+' hai, lakshya se '+hm(450-sleep)+' kam. Aaj ring pehen ke time par so jao, kal fresh uthoge.';}
+ else if(sleep!=null){title='Superb bhai, body sahi track par hai';verdict=mainSrc+' me neend '+hm(sleep)+(score!=null?' (score '+Math.round(score)+'%)':'')+' lakshya par hai. '+(ring?'Ring wali neend hi main hai':'Ring data nahi aaya, isliye watch sleep backup se liya hai')+' — same routine rakho, yahi growth hai.';}
+ else{title='Neend data abhi nahi aaya';verdict='Ring sleep abhi nahi aaya. Aaj raat sirf ring pehen ke so (watch ki jarurat nahi), subah QRing app kholo — fir Doctor pura consult dega.';}
+ if(main&&age(main.date)>=2)verdict+=' Dhyan do: ye neend '+df(main.date)+' ki hai, purana data hai, aaj ka nahi.';
+ if(!hrv)verdict+=' HRV abhi Garmin se nahi aaya — din me watch pehno, woh aate hi consult aur pakka hoga.';
+ else if(age(hrv.date)>=2)verdict+=' HRV '+df(hrv.date)+' ka hai (purana), naya HRV din me watch pehenne se ayega.';
  $('docTitle').textContent=title;$('docVerdict').textContent=verdict;
  $('docTeaser').textContent=title+' — tap karke pura consult dekho';
  const tags=[];
- if(sleep)tags.push('☾ Neend '+hm(sleep)); if(score!=null)tags.push('Score '+Math.round(score)+'%');
- tags.push(d.hrvMs!=null?'♥ HRV '+Math.round(d.hrvMs)+' ms':'♥ HRV unavailable');
- if(d.spo2)tags.push('SpO2 '+Math.round(d.spo2)+'%'); if(d.breathPerMin)tags.push('∿ Saans '+d.breathPerMin+'/min');
+ if(sleep)tags.push((ring?'◯ Ring Neend ':'☾ Watch Neend (backup) ')+hm(sleep)+(main&&main.date?' · '+df(main.date):''));
+ if(score!=null)tags.push('Score '+Math.round(score)+'%');
+ tags.push(hrv?'♥ HRV '+Math.round(hrv.v)+' ms · '+df(hrv.date):'♥ HRV unavailable');
+ if(rhr)tags.push('♡ RHR '+Math.round(rhr.v)+' · '+df(rhr.date));
+ if(stress)tags.push('Stress '+Math.round(stress.v)+' · '+df(stress.date));
+ if(bb)tags.push('🔋 Battery '+Math.round(bb.v)+' · '+df(bb.date));
  $('docTags').innerHTML=tags.map(t=>`<span class="tag">${t}</span>`).join('');
+ const withDate=(o,txt)=>o?txt+' · '+df(o.date)+(age(o.date)>=2?' (purana)':''):'Data unavailable';
+ const stageTxt=o=>o?[['Deep',o.deepMin],['Light',o.lightMin],['REM',o.remMin],['Awake',o.awakeMin]].filter(x=>x[1]!=null).map(x=>x[0]+' '+hm(x[1])).join(' · '):'';
  const rows=[
-  ['☾ Neend',sleep?hm(sleep)+' · score '+Math.round(score||0)+'%':'Data unavailable'],
-  ['Sone–uthne ka time',(d.sleepStart||'–')+' – '+(d.sleepEnd||'–')],
-  ['◯ Ring Sleep',ringLatest?hm(ringLatest.durationMin)+' · '+(ringLatest.start||'–')+' – '+(ringLatest.end||'–')+' ('+ringLatest.date+')':'Data unavailable — ring pehen ke so'],
-  ['♥ HRV',d.hrvMs!=null?Math.round(d.hrvMs)+' ms':'Data unavailable'],
-  ['♡ Resting HR',d.restingHr!=null?Math.round(d.restingHr)+' bpm':'Data unavailable'],
-  ['Stress',d.stress!=null?Math.round(d.stress):'Data unavailable'],
-  ['🔋 Body Battery',d.bodyBattery!=null?Math.round(d.bodyBattery):'Data unavailable'],
-  ['👣 Steps',d.steps!=null?d.steps.toLocaleString('en-IN'):'Data unavailable'],
-  ['∿ Saans',d.breathPerMin?d.breathPerMin+'/min':'Data unavailable'],
-  ['SpO2',d.spo2?Math.round(d.spo2)+'%':'Data unavailable'],
-  ['Recovery',d.recovery!=null?Math.round(d.recovery):'Data unavailable'],
-  ['📅 Data ke din',hist.length+' din save · baseline '+(hist.length>=7?'ready':hist.length+'/7 ban raha hai')]
+  ['◯ Ring Sleep — main',ring?hm(ring.durationMin)+(ring.score!=null?' · score '+Math.round(ring.score)+'%':'')+' · '+(ring.start||'–')+' – '+(ring.end||'–')+' · '+df(ring.date)+(age(ring.date)>=2?' (purana)':'')+(stageTxt(ring)?' · '+stageTxt(ring):''):'Data unavailable — raat ko ring pehen ke so'],
+  ['☾ Garmin Sleep',gSleep?hm(gSleep.durationMin)+(gSleep.score!=null?' · score '+Math.round(gSleep.score)+'%':'')+' · '+(gSleep.start||'–')+' – '+(gSleep.end||'–')+' · '+df(gSleep.date)+(age(gSleep.date)>=2?' (purana)':''):'Data unavailable — ring battery na rahe toh watch backup hai'],
+  ['♥ HRV (Garmin)',withDate(hrv,hrv?Math.round(hrv.v)+' ms':'')],
+  ['♡ Resting HR (Garmin)',withDate(rhr,rhr?Math.round(rhr.v)+' bpm':'')],
+  ['Stress (Garmin)',withDate(stress,stress?Math.round(stress.v):'')],
+  ['🔋 Body Battery (Garmin)',withDate(bb,bb?Math.round(bb.v):'')],
+  ['👣 Steps (Garmin)',withDate(steps,steps?Math.round(steps.v).toLocaleString('en-IN'):'')],
+  ['∿ Saans (Garmin)',withDate(breath,breath?breath.v+'/min':'')],
+  ['SpO2 (Garmin)',withDate(spo2,spo2?Math.round(spo2.v)+'%':'')],
+  ['Recovery',withDate(rec,rec?Math.round(rec.v):'')],
+  ['📅 Data ke din',hist.length+' din save · Garmin aakhri sync '+(d.syncedAt?df(d.syncedAt):'Data unavailable')]
  ];
  $('docData').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
  const gb=[];
- if(sleep!=null&&sleep>=450)gb.push(solRow('✅','<b>Neend sahi</b> — lakshya pura, body repair ho rahi hai.'));
- if(sleep!=null&&sleep<450)gb.push(solRow('⚠️','<b>Neend kam</b> — '+hm(450-sleep)+' kam hai, thakaan aur Vata badhega.'));
- if(d.spo2&&d.spo2>=95)gb.push(solRow('✅','<b>SpO2 sahi</b> — '+Math.round(d.spo2)+'%, oxygen theek hai.'));
- if(d.spo2&&d.spo2<95)gb.push(solRow('⚠️','<b>SpO2 kam</b> — '+Math.round(d.spo2)+'%, baar-baar aisa ho toh doctor ko dikhao.'));
- if(d.stress!=null&&d.stress>50)gb.push(solRow('⚠️','<b>Stress zyada</b> — '+Math.round(d.stress)+', aaj halka rakho.'));
- if(d.steps!=null&&d.steps<4000)gb.push(solRow('⚠️','<b>Steps kam</b> — khane ke baad walk karo.'));
- if(d.hrvMs==null)gb.push(solRow('ℹ️','<b>HRV data nahi aaya</b> — watch pehen ke so, Garmin app sync rakho.'));
+ if(sleep!=null&&sleep>=450)gb.push(solRow('✅','<b>Ring neend sahi</b> ('+hm(sleep)+', '+df(main.date)+') — lakshya pura, body repair ho rahi hai.'));
+ if(sleep!=null&&sleep<450)gb.push(solRow('⚠️','<b>Neend kam</b> ('+hm(sleep)+', '+df(main.date)+') — '+hm(450-sleep)+' kam hai, thakaan badhegi.'));
+ if(!ring)gb.push(solRow('ℹ️','<b>Ring sleep nahi aaya</b> — raat ko sirf ring pehen ke so, watch ki jarurat nahi.'));
+ if(spo2&&spo2.v>=95)gb.push(solRow('✅','<b>SpO2 sahi</b> — '+Math.round(spo2.v)+'% ('+df(spo2.date)+'), oxygen theek hai.'));
+ if(spo2&&spo2.v<95)gb.push(solRow('⚠️','<b>SpO2 kam</b> — '+Math.round(spo2.v)+'% ('+df(spo2.date)+'), baar-baar aisa ho toh doctor ko dikhao.'));
+ if(stress&&stress.v>50)gb.push(solRow('⚠️','<b>Stress zyada</b> — '+Math.round(stress.v)+' ('+df(stress.date)+'), aaj halka rakho.'));
+ if(steps&&steps.v<4000)gb.push(solRow('⚠️','<b>Steps kam</b> — '+Math.round(steps.v).toLocaleString('en-IN')+' ('+df(steps.date)+'), khane ke baad walk karo.'));
+ if(!hrv)gb.push(solRow('ℹ️','<b>HRV data nahi aaya</b> — din me watch pehno, Garmin app sync rakho. Raat ko watch nahi chahiye.'));
  $('docGoodBad').innerHTML=gb.join('')||solRow('✅','Koi badi kamzori nahi dikhi.');
  const plan=[];
- plan.push(solRow('☾','<b>Aaj 10:30 so jao</b> — phone 30 min pehle band, room andhera.'));
+ plan.push(solRow('☾','<b>Aaj 10:30 so jao</b> — sirf ring pehen ke, phone 30 min pehle band, room andhera.'));
  plan.push(solRow('🚶','<b>Shaam 20 min walk</b> — halki walk, neend gehri hogi.'));
  plan.push(solRow('🍲','<b>Halka garam khana</b> — raat ka khana sone se 2–3 ghante pehle, dopahar baad caffeine band.'));
  plan.push(solRow('🌬','<b>Slow saans 5 min</b> — sone se pehle, mann shaant hoga.'));
- plan.push(solRow('◯','<b>Ring pehen ke so</b> — kal ring sleep ayega; watch bhi pehen sako toh HRV/stress pakka hoga.'));
+ plan.push(solRow('◯','<b>Ring pehle, watch backup</b> — ring comfortable hai, battery na rahe toh watch pehen ke so. Subah QRing/Garmin app kholo, din me watch HRV/stress ke liye.'));
  $('docPlan').innerHTML=plan.join('');
  const know=[];
- if(d.sleepMinutes!=null)know.push(solRow('☾', d.sleepMinutes<360?'<b>Neend bahut kam ('+hm(d.sleepMinutes)+')</b> — aaj HRV, mood, bhookh sab par asar padega. Aaj tez exercise nahi, jaldi sona hi dawa hai.':d.sleepMinutes<450?'<b>Neend thodi kam ('+hm(d.sleepMinutes)+')</b> — lakshya 7h30 se kam hai. 30–45 min jaldi so jao, farak dikhega.':'<b>Neend achhi ('+hm(d.sleepMinutes)+')</b> — body repair ka time mila. Same time par sona jaari rakho.'));
- if(d.hrvMs!=null)know.push(solRow('♥','<b>HRV '+Math.round(d.hrvMs)+' ms</b> — apne usual se tulna karo. Upar hai toh aaj body ready hai, neeche hai toh halka din rakho.'));
- else know.push(solRow('♥','<b>HRV abhi nahi aaya</b> — watch pehen ke so jao aur Garmin app sync karo. HRV aate hi recovery ka pakka pata chalega.'));
- if(d.restingHr!=null)know.push(solRow('💓','<b>Resting HR '+Math.round(d.restingHr)+'</b> — usual se zyada rahe kai din toh thakaan/bimari ka signal samjho.'));
- if(d.stress!=null)know.push(solRow('🔥', d.stress>50?'<b>Stress zyada ('+Math.round(d.stress)+')</b> — slow saans, walk, caffeine kam. Aaj body par bojh zyada hai.':'<b>Stress theek ('+Math.round(d.stress)+')</b> — nervous system shaant hai, routine jaari rakho.'));
- if(d.bodyBattery!=null)know.push(solRow('🔋','<b>Body Battery '+Math.round(d.bodyBattery)+'</b> — kam hai toh aaj energy bacha kar rakho, zyada hai toh kaam/exercise ka din hai.'));
- if(d.steps!=null)know.push(solRow('🚶', d.steps<4000?'<b>Steps kam ('+Math.round(d.steps)+')</b> — khane ke baad 10–10 min walk se aaj hi sudhar hoga.':'<b>Steps achhe ('+Math.round(d.steps)+')</b> — dil aur neend dono ko fayda milega.'));
- if(d.spo2!=null)know.push(solRow('∿','<b>SpO2 '+Math.round(d.spo2)+'%</b> — '+(d.spo2>=95?'theek hai, saans sahi chal rahi hai.':'kam hai, baar-baar aisa ho toh doctor ko dikhao.')));
- if(d.breathPerMin!=null)know.push(solRow('🌬','<b>Saans '+d.breathPerMin+'/min</b> — usual se tez ho kai din toh thakaan/bimari ka early signal ho sakta hai.'));
+ if(sleep!=null)know.push(solRow('◯',sleep<360?'<b>Ring neend bahut kam ('+hm(sleep)+', '+df(main.date)+')</b> — aaj mood, bhookh sab par asar padega. Tez exercise nahi, jaldi sona hi dawa hai.':sleep<450?'<b>Ring neend thodi kam ('+hm(sleep)+', '+df(main.date)+')</b> — lakshya 7h30 se kam hai. 30–45 min jaldi so jao, farak dikhega.':'<b>Ring neend achhi ('+hm(sleep)+', '+df(main.date)+')</b> — body repair ka time mila. Same time par sona jaari rakho.'));
+ else know.push(solRow('◯','<b>Ring neend abhi nahi aayi</b> — aaj raat ring pehen ke so, subah QRing app kholo.'));
+ if(hrv)know.push(solRow('♥','<b>HRV '+Math.round(hrv.v)+' ms ('+df(hrv.date)+')</b> — apne usual se tulna karo. Upar hai toh body ready hai, neeche hai toh halka din rakho.'));
+ else know.push(solRow('♥','<b>HRV abhi nahi aaya</b> — din me watch pehno aur Garmin app sync karo. Raat ko watch pehenne ki jarurat nahi.'));
+ if(rhr)know.push(solRow('💓','<b>Resting HR '+Math.round(rhr.v)+' ('+df(rhr.date)+')</b> — usual se zyada rahe kai din toh thakaan/bimari ka signal samjho.'));
+ if(stress)know.push(solRow('🔥',stress.v>50?'<b>Stress zyada ('+Math.round(stress.v)+', '+df(stress.date)+')</b> — slow saans, walk, caffeine kam.':'<b>Stress theek ('+Math.round(stress.v)+', '+df(stress.date)+')</b> — nervous system shaant hai, routine jaari rakho.'));
+ if(bb)know.push(solRow('🔋','<b>Body Battery '+Math.round(bb.v)+' ('+df(bb.date)+')</b> — kam hai toh energy bacha kar rakho, zyada hai toh kaam/exercise ka din hai.'));
+ if(steps)know.push(solRow('🚶',steps.v<4000?'<b>Steps kam ('+Math.round(steps.v).toLocaleString('en-IN')+', '+df(steps.date)+')</b> — khane ke baad 10–10 min walk se sudhar hoga.':'<b>Steps achhe ('+Math.round(steps.v).toLocaleString('en-IN')+', '+df(steps.date)+')</b> — dil aur neend dono ko fayda milega.'));
+ if(spo2)know.push(solRow('∿','<b>SpO2 '+Math.round(spo2.v)+'% ('+df(spo2.date)+')</b> — '+(spo2.v>=95?'theek hai, saans sahi chal rahi hai.':'kam hai, baar-baar aisa ho toh doctor ko dikhao.')));
+ if(breath)know.push(solRow('🌬','<b>Saans '+breath.v+'/min ('+df(breath.date)+')</b> — usual se tez ho kai din toh thakaan/bimari ka early signal ho sakta hai.'));
  $('docKnowledge').innerHTML=know.join('');
-
 }
 function renderHafta(d){
  const hist=(d.history||[]).filter(x=>x.date).slice().sort((a,b)=>a.date<b.date?-1:1);
