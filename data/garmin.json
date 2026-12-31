@@ -2,8 +2,8 @@
   "source": "garmin-personal-api",
   "device": "Garmin Forerunner 165",
   "date": "2026-12-28",
-  "syncedAt": "2026-12-31T18:55+05:30",
-  "lastSyncAttemptAt": "2026-12-31T18:55+05:30",
+  "syncedAt": "2026-12-31T19:48+05:30",
+  "lastSyncAttemptAt": "2026-12-31T19:48+05:30",
   "dataDate": "2026-12-28",
   "hrvMs": 60.0,
   "breathPerMin": 14.0,
@@ -1928,12 +1928,12 @@
       "date": "2026-12-31",
       "hrvMs": null,
       "breathPerMin": null,
-      "restingHr": 71.0,
-      "stress": 35.0,
-      "bodyBattery": 80.0,
+      "restingHr": 74.0,
+      "stress": 52.0,
+      "bodyBattery": 39.0,
       "sleepScore": null,
       "sleepMinutes": null,
-      "steps": 34,
+      "steps": 2488,
       "spo2": null,
       "hrvBaselineLow": null,
       "hrvBaselineUpper": null,
@@ -1952,7 +1952,7 @@
       "moderateIntensityMinutes": 0.0,
       "vigorousIntensityMinutes": 0.0,
       "intensityMinutes": 0,
-      "dailyDistanceKm": 0.03,
+      "dailyDistanceKm": 1.98,
       "floorsAscended": null,
       "exercises": [],
       "recovery": null,
@@ -2105,7 +2105,7 @@
         "recoveryAvg": 79,
         "hrvAvg": 62,
         "sleepAvg": 70,
-        "stressAvg": 40
+        "stressAvg": 42
       },
       "30": {
         "days": 30,
@@ -2119,7 +2119,7 @@
         "recoveryAvg": 73,
         "hrvAvg": 57,
         "sleepAvg": 69,
-        "stressAvg": 44
+        "stressAvg": 45
       }
     },
     "lifestyle": [
