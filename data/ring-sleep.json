@@ -1,6 +1,6 @@
 {
   "source": "QRing via Apple Health",
-  "updatedAt": "2027-01-01T09:28+05:30",
+  "updatedAt": "2027-01-02T07:12+05:30",
   "records": [
     {
       "date": "2026-12-29",
@@ -45,6 +45,17 @@
       "remMin": null,
       "awakeMin": 38,
       "score": 42
+    },
+    {
+      "date": "2027-01-02",
+      "start": "00:14",
+      "end": "06:00",
+      "durationMin": 309,
+      "deepMin": 36,
+      "lightMin": 273,
+      "remMin": null,
+      "awakeMin": 37,
+      "score": 38
     }
   ],
   "_schema": {

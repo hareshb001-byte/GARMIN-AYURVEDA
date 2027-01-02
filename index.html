@@ -107,7 +107,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <h1 id="greet">Good morning, Haresh</h1><p class="date" id="date"></p>
 
 <section class="card rec" id="today"><div class="ring" id="ring"><i><span><b id="rec">–</b><small id="recLab">Recovery</small></span></i></div>
-<div><p class="eyebrow">TODAY'S RECOVERY</p><h2 id="recTitle">Data aa raha hai…</h2><p id="recText">Garmin ka asli data load ho raha hai.</p></div></section>
+<div><p class="eyebrow" id="recEyebrow">RECOVERY</p><h2 id="recTitle">Data aa raha hai…</h2><p id="recText">Garmin ka asli data load ho raha hai.</p></div></section>
 
 <div class="grid">
 <section class="card mini"><div class="lab"><span class="ic">☾</span>Garmin Sleep</div><div class="big"><span id="sleep">–</span><small> %</small></div><p class="mut" id="sleepSub">Data unavailable</p><div class="bar"><i id="sleepBar" style="width:0"></i></div></section>
@@ -116,7 +116,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <section class="card mini"><div class="lab"><span class="ic">♡</span>Heart Rate</div><div class="big"><span id="hr">–</span><small> bpm</small></div><p class="mut" id="hrSub">Resting · Data unavailable</p></section>
 </div>
 
-<section class="card" id="sleepCompare"><h3>☾ Dono Sleep</h3><p class="mut">Watch + ring dono pehno toh dono ka data ayega — alag-alag save, ek dusre ko overwrite nahi karega</p>
+<section class="card" id="sleepCompare"><h3>☾ Dono Sleep</h3><p class="mut">Ring sleep main hai, watch backup — dono alag-alag save, ek dusre ko overwrite nahi karega. Har neend ke saath uski date hai.</p>
 <div class="sleepGrid">
 <div class="sleepSrc"><p class="eyebrow">⌚ GARMIN SLEEP</p><div id="gSleepBody"><p class="unavail">Data load ho raha hai…</p></div></div>
 <div class="sleepSrc"><p class="eyebrow">◯ RING SLEEP · QRING</p><div id="rSleepBody"><p class="unavail">Data unavailable — ring pehen ke so, subah QRing app kholo.</p></div></div>
@@ -227,7 +227,7 @@ footer{text-align:center;color:#9a9e92;font-size:11px;margin-top:8px}
 <div class="note" style="margin-top:12px">Ye page tumhare ring sleep + Garmin data par wellness gyaan deta hai — ye asli doctor nahi hai aur medical diagnosis nahi karta. Data jo nahi aaya, woh "Data unavailable" hi rahega, fake number nahi.</div></section>
 <p class="disclaimer">Wellness guidance hai, medical diagnosis nahi. Data jo nahi aaya woh Data unavailable hi rahega.</p>
 </section>
-<footer id="foot">Nadi Ved · Garmin + Ring sleep · v doctor-ring1</footer></div>
+<footer id="foot">Nadi Ved · Garmin + Ring sleep · v fresh-data1</footer></div>
 
 <nav><a href="#today" onclick="closePages()"><b>❀</b>Today</a><a href="#doctor" onclick="openDoctor();return false"><b>🩺</b>Doctor</a><a href="#ayurveda" onclick="openAyurveda();return false"><b>🍃</b>Ayurveda</a><a href="#signal" onclick="closePages()"><b>∿</b>Rhythm</a><a href="#history" onclick="closePages()"><b>◷</b>History</a></nav>
 <script>
@@ -286,8 +286,10 @@ function normSleep(r){if(!r)return null;const dur=r.durationMin!=null?r.duration
 function sleepBlock(o){
  if(!o)return '<p class="unavail">Data unavailable</p>';
  const stages=[['Deep',o.deepMin],['Light',o.lightMin],['REM',o.remMin],['Awake',o.awakeMin]].filter(x=>x[1]!=null);
+ const ageD=o.date?Math.round((new Date().setHours(0,0,0,0)-new Date(o.date+'T00:00:00'))/864e5):0;
+ const dateLab=o.date?(o.date+(ageD===1?' · kal ka, aaj ka nahi':ageD>=2?' · purana data, aaj ka nahi':'')):'';
  return '<div class="dur">'+hm(o.durationMin)+'</div>'
-  +'<p class="when">'+(o.date?o.date+'<br>':'')+((o.start||o.end)?(o.start||'–')+' – '+(o.end||'–')+'<br>':'')
+  +'<p class="when">'+(dateLab?dateLab+'<br>':'')+((o.start||o.end)?(o.start||'–')+' – '+(o.end||'–')+'<br>':'')
   +(o.score!=null?'Score '+Math.round(o.score)+'%':'Score data unavailable')+'</p>'
   +(stages.length?'<div style="margin-top:8px">'+stages.map(x=>'<div class="stage"><span>'+x[0]+'</span><b>'+hm(x[1])+'</b></div>').join('')+'</div>'
     :'<p class="unavail">Stages (Deep/REM) data unavailable</p>');}
@@ -313,7 +315,8 @@ function renderHistory(){
   const g=x?('Garmin '+(x.sleepMinutes?hm(x.sleepMinutes):'–')):'Garmin –';
   const rr=r?('Ring '+hm(r.durationMin)):'Ring –';
   const diff=(x&&x.sleepMinutes&&r)?' · farak '+hm(Math.abs(Math.round(r.durationMin-x.sleepMinutes))):'';
-  return `<div class="row"><span>${dt}</span><span>${g} · ${rr}${diff}${x?' · HRV '+fmt(x.hrvMs):''}</span></div>`;}).join('');}
+  const st=x?(x.steps!=null&&x.steps>0?Math.round(x.steps).toLocaleString('en-IN'):'Data unavailable'):'–';
+  return `<div class="row"><span>${dt}</span><span>${g} · ${rr}${diff}${x?' · HRV '+fmt(x.hrvMs):''} · 👣 Steps ${st}</span></div>`;}).join('');}
 function renderDoctor(d){
  const hist=(d.history||[]).filter(x=>x.date).slice().sort((a,b)=>a.date<b.date?1:-1);
  const dd=d.dataDate||d.date;
@@ -347,11 +350,11 @@ function renderDoctor(d){
  if(stress)tags.push('Stress '+Math.round(stress.v)+' · '+df(stress.date));
  if(bb)tags.push('🔋 Battery '+Math.round(bb.v)+' · '+df(bb.date));
  $('docTags').innerHTML=tags.map(t=>`<span class="tag">${t}</span>`).join('');
- const withDate=(o,txt)=>o?txt+' · '+df(o.date)+(age(o.date)>=2?' (purana)':''):'Data unavailable';
+ const withDate=(o,txt)=>o?txt+' · '+df(o.date)+(age(o.date)===1?' (kal ka, aaj ka nahi)':age(o.date)>=2?' (purana, aaj ka nahi)':''):'Data unavailable';
  const stageTxt=o=>o?[['Deep',o.deepMin],['Light',o.lightMin],['REM',o.remMin],['Awake',o.awakeMin]].filter(x=>x[1]!=null).map(x=>x[0]+' '+hm(x[1])).join(' · '):'';
  const rows=[
-  ['◯ Ring Sleep — main',ring?hm(ring.durationMin)+(ring.score!=null?' · score '+Math.round(ring.score)+'%':'')+' · '+(ring.start||'–')+' – '+(ring.end||'–')+' · '+df(ring.date)+(age(ring.date)>=2?' (purana)':'')+(stageTxt(ring)?' · '+stageTxt(ring):''):'Data unavailable — raat ko ring pehen ke so'],
-  ['☾ Garmin Sleep',gSleep?hm(gSleep.durationMin)+(gSleep.score!=null?' · score '+Math.round(gSleep.score)+'%':'')+' · '+(gSleep.start||'–')+' – '+(gSleep.end||'–')+' · '+df(gSleep.date)+(age(gSleep.date)>=2?' (purana)':''):'Data unavailable — ring battery na rahe toh watch backup hai'],
+  ['◯ Ring Sleep — main',ring?hm(ring.durationMin)+(ring.score!=null?' · score '+Math.round(ring.score)+'%':'')+' · '+(ring.start||'–')+' – '+(ring.end||'–')+' · '+df(ring.date)+(age(ring.date)===1?' (kal ka, aaj ka nahi)':age(ring.date)>=2?' (purana, aaj ka nahi)':'')+(stageTxt(ring)?' · '+stageTxt(ring):''):'Data unavailable — raat ko ring pehen ke so'],
+  ['☾ Garmin Sleep',gSleep?hm(gSleep.durationMin)+(gSleep.score!=null?' · score '+Math.round(gSleep.score)+'%':'')+' · '+(gSleep.start||'–')+' – '+(gSleep.end||'–')+' · '+df(gSleep.date)+(age(gSleep.date)===1?' (kal ka, aaj ka nahi)':age(gSleep.date)>=2?' (purana, aaj ka nahi)':''):'Data unavailable — ring battery na rahe toh watch backup hai'],
   ['♥ HRV (Garmin)',withDate(hrv,hrv?Math.round(hrv.v)+' ms':'')],
   ['♡ Resting HR (Garmin)',withDate(rhr,rhr?Math.round(rhr.v)+' bpm':'')],
   ['Stress (Garmin)',withDate(stress,stress?Math.round(stress.v):'')],
@@ -507,23 +510,38 @@ function renderSignal(d){
 fetch('data/garmin.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{garminData=d;
  const sd=d.dataDate||d.date;
  $('sync').textContent='● Synced '+(d.syncedAt?new Date(d.syncedAt).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'data aa gaya')+(sd?' · data '+new Date(sd+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):'');
- const rec=d.recovery; $('rec').textContent=fmt(rec); $('ring').style.setProperty('--p',rec||0);
+ const histDesc=(d.history||[]).filter(x=>x.date).slice().sort((a,b)=>a.date<b.date?1:-1);
+ const latRec=key=>{for(const x of histDesc){if(x[key]!=null&&x[key]!==''&&!(typeof x[key]==='number'&&!(x[key]>0)))return x;}return null;};
+ const monN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const dLab=dt=>{if(!dt)return 'Data unavailable';const a=dt.split('-'),ageD=Math.round((new Date().setHours(0,0,0,0)-new Date(dt+'T00:00:00'))/864e5);
+  return (+a[2])+' '+monN[(+a[1])-1]+(ageD===0?' · aaj':ageD===1?' · kal ka, aaj ka nahi':' · purana, aaj ka nahi');};
+ const recR=latRec('recovery'), rec=recR?recR.recovery:null;
+ $('rec').textContent=fmt(rec); $('ring').style.setProperty('--p',rec||0);
+ $('recEyebrow').textContent='RECOVERY · '+(recR?dLab(recR.date).toUpperCase():'DATA UNAVAILABLE');
  $('recLab').textContent=rec==null?'Data unavailable':rec>=70?'Good':rec>=50?'Theek':'Rest lo';
- $('recTitle').textContent=rec==null?'Recovery data abhi nahi aaya.':rec>=70?'Body is ready to restore.':'Aaj halka rakho, rest lo.';
- $('recText').textContent=rec==null?'HRV / stress Garmin se aate hi recovery banega. Neend ka data neeche hai.':'Balanced HRV and rest will help your mind stay clear.';
- $('sleep').textContent=fmt(d.sleepScore);
- if(d.sleepMinutes){const H=Math.floor(d.sleepMinutes/60),M=d.sleepMinutes%60;
-  $('sleepSub').textContent=H+'h '+String(M).padStart(2,'0')+'m · '+(d.sleepStart||'')+' – '+(d.sleepEnd||'');
-  $('sleepBar').style.width=Math.min(100,d.sleepScore||0)+'%';}
- $('hrv').textContent=fmt(d.hrvMs); if(d.hrvMs!=null)$('hrvSub').textContent='Garmin overnight HRV';
- $('steps').textContent=d.steps==null?'–':d.steps.toLocaleString('en-IN');
- if(d.steps!=null){$('stepsSub').textContent=Math.round(d.steps/80)+'% of 8,000';$('stepsBar').style.width=Math.min(100,d.steps/80)+'%';}
- $('hr').textContent=fmt(d.restingHr); if(d.restingHr!=null)$('hrSub').textContent='Resting heart rate';
+ $('recTitle').textContent=rec==null?'Recovery data abhi nahi aaya.':rec>=70?'Body is ready to restore.':'Halka rakho, rest lo.';
+ $('recText').textContent=rec==null?'HRV / stress Garmin se aate hi recovery banega. Neend ka data neeche hai.'
+  :'Ye recovery '+dLab(recR.date)+' ki hai. Aaj ka naya HRV watch pehen ke Garmin app sync karne se ayega.';
+ const slR=latRec('sleepMinutes');
+ $('sleep').textContent=slR?fmt(slR.sleepScore):'–';
+ if(slR){$('sleepSub').textContent=hm(slR.sleepMinutes)+' · '+(slR.sleepStart||'')+' – '+(slR.sleepEnd||'')+' · '+dLab(slR.date);
+  $('sleepBar').style.width=Math.min(100,slR.sleepScore||0)+'%';}
+ else $('sleepSub').textContent='Data unavailable';
+ const hrvR=latRec('hrvMs');
+ $('hrv').textContent=hrvR?fmt(hrvR.hrvMs):'–';
+ $('hrvSub').textContent=hrvR?('Garmin overnight HRV · '+dLab(hrvR.date)):'Data unavailable';
+ const stR=latRec('steps');
+ $('steps').textContent=stR?Math.round(stR.steps).toLocaleString('en-IN'):'–';
+ if(stR){$('stepsSub').textContent=Math.round(stR.steps/80)+'% of 8,000 · '+dLab(stR.date);$('stepsBar').style.width=Math.min(100,stR.steps/80)+'%';}
+ else $('stepsSub').textContent='Data unavailable';
+ const hrR=latRec('restingHr');
+ $('hr').textContent=hrR?fmt(hrR.restingHr):'–';
+ $('hrSub').textContent=hrR?('Resting heart rate · '+dLab(hrR.date)):'Resting · Data unavailable';
  const dosha=d.dosha;
  $('doshaRows').innerHTML=['Vata','Pitta','Kapha'].map(k=>{
    const v=dosha?dosha[k.toLowerCase()]:null;
    return `<div class="drow"><span>${k}</span><div class="bar" style="margin:0"><i style="width:${v||0}%"></i></div><b>${v==null?'–':Math.round(v)+'%'}</b></div>`}).join('');
- if(dosha)$('doshaNote').textContent='Traditional estimate hai, medical diagnosis nahi.';
+ if(dosha)$('doshaNote').textContent='Traditional estimate hai, medical diagnosis nahi. Ye hisaab '+(sd?dLab(sd):'')+' ke data par hai.';
  [renderHistory,renderSleepCompare].forEach(f=>{try{f();}catch(e){}});
  [renderAyurveda,renderHafta,renderDoctor,renderSleepPlan,renderSignal].forEach(f=>{try{f(d);}catch(e){}});
 }).catch(()=>{if(!garminData){$('sync').textContent='Data unavailable';$('recTitle').textContent='Data load nahi hua.';}renderSleepCompare();});
